@@ -724,19 +724,31 @@
               </div>
 
               <!-- Summon Trigger Buttons -->
-              <div class="grid grid-cols-3 gap-2 w-full pt-1">
-                <button id="btnGacha1" class="pixel-btn bg-[#2a3a6b] hover:bg-[#394f91] p-2 rounded flex flex-col items-center gap-1">
-                  <span class="font-extrabold text-xs text-white">1회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 100</span>
-                </button>
-                <button id="btnGacha10" class="pixel-btn bg-[#48286e] hover:bg-[#5f3591] p-2 rounded flex flex-col items-center gap-1 border-yellow-400">
-                  <span class="font-extrabold text-xs text-yellow-300">10회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 900 (10% 할인)</span>
-                </button>
-                <button id="btnGacha30" class="pixel-btn bg-[#6d2745] hover:bg-[#8f335b] p-2 rounded flex flex-col items-center gap-1 border-rose-400">
-                  <span class="font-extrabold text-xs text-rose-300">30회 대량</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 2,500</span>
-                </button>
+              <div class="flex flex-col gap-2 w-full pt-1">
+                <div class="grid grid-cols-3 gap-2 w-full">
+                  <button id="btnGacha1" class="pixel-btn bg-[#2a3a6b] hover:bg-[#394f91] p-2 rounded flex flex-col items-center gap-1">
+                    <span class="font-extrabold text-xs text-white">1회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 100</span>
+                  </button>
+                  <button id="btnGacha10" class="pixel-btn bg-[#48286e] hover:bg-[#5f3591] p-2 rounded flex flex-col items-center gap-1 border-yellow-400">
+                    <span class="font-extrabold text-xs text-yellow-300">10회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 900</span>
+                  </button>
+                  <button id="btnGacha30" class="pixel-btn bg-[#6d2745] hover:bg-[#8f335b] p-2 rounded flex flex-col items-center gap-1 border-rose-400">
+                    <span class="font-extrabold text-xs text-rose-300">30회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 2,500</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 w-full">
+                  <button id="btnGacha100" class="pixel-btn bg-gradient-to-r from-[#58215c] to-[#7c2754] hover:brightness-110 p-2 rounded flex flex-col items-center gap-0.5 border-fuchsia-400/70">
+                    <span class="font-extrabold text-xs text-fuchsia-200">100회 대량 (20% 할인)</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 8,000</span>
+                  </button>
+                  <button id="btnGacha1000" class="pixel-btn bg-gradient-to-r from-amber-700 via-orange-700 to-rose-700 hover:brightness-110 p-2 rounded flex flex-col items-center gap-0.5 border-amber-300">
+                    <span class="font-black text-xs text-amber-200">1,000회 초대량 (25% 할인)</span>
+                    <span class="text-[10px] text-cyan-200 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 75,000</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -779,19 +791,31 @@
               </div>
 
               <!-- Relic Trigger Buttons -->
-              <div class="grid grid-cols-3 gap-2 w-full pt-1">
-                <button id="btnRelicGacha1" class="pixel-btn bg-[#2a3a6b] hover:bg-[#394f91] p-2 rounded flex flex-col items-center gap-1">
-                  <span class="font-extrabold text-xs text-white">1회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 100</span>
-                </button>
-                <button id="btnRelicGacha10" class="pixel-btn bg-[#48286e] hover:bg-[#5f3591] p-2 rounded flex flex-col items-center gap-1 border-amber-400">
-                  <span class="font-extrabold text-xs text-yellow-300">10회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 900 (10% 할인)</span>
-                </button>
-                <button id="btnRelicGacha30" class="pixel-btn bg-[#6d2745] hover:bg-[#8f335b] p-2 rounded flex flex-col items-center gap-1 border-rose-400">
-                  <span class="font-extrabold text-xs text-rose-300">30회 대량</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 2,500</span>
-                </button>
+              <div class="flex flex-col gap-2 w-full pt-1">
+                <div class="grid grid-cols-3 gap-2 w-full">
+                  <button id="btnRelicGacha1" class="pixel-btn bg-[#2a3a6b] hover:bg-[#394f91] p-2 rounded flex flex-col items-center gap-1">
+                    <span class="font-extrabold text-xs text-white">1회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 100</span>
+                  </button>
+                  <button id="btnRelicGacha10" class="pixel-btn bg-[#48286e] hover:bg-[#5f3591] p-2 rounded flex flex-col items-center gap-1 border-amber-400">
+                    <span class="font-extrabold text-xs text-yellow-300">10회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 900</span>
+                  </button>
+                  <button id="btnRelicGacha30" class="pixel-btn bg-[#6d2745] hover:bg-[#8f335b] p-2 rounded flex flex-col items-center gap-1 border-rose-400">
+                    <span class="font-extrabold text-xs text-rose-300">30회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 2,500</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 w-full">
+                  <button id="btnRelicGacha100" class="pixel-btn bg-gradient-to-r from-[#58215c] to-[#7c2754] hover:brightness-110 p-2 rounded flex flex-col items-center gap-0.5 border-fuchsia-400/70">
+                    <span class="font-extrabold text-xs text-fuchsia-200">100회 대량 (20% 할인)</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 8,000</span>
+                  </button>
+                  <button id="btnRelicGacha1000" class="pixel-btn bg-gradient-to-r from-amber-700 via-orange-700 to-rose-700 hover:brightness-110 p-2 rounded flex flex-col items-center gap-0.5 border-amber-300">
+                    <span class="font-black text-xs text-amber-200">1,000회 초대량 (25% 할인)</span>
+                    <span class="text-[10px] text-cyan-200 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 75,000</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -6047,7 +6071,8 @@
       game.totalGachaPulls += pulls;
       audio.playGachaFanfare();
 
-      const rates = GACHA_RATES_BY_LEVEL[game.gachaLevel - 1] || GACHA_RATES_BY_LEVEL[0];
+      const startGachaLvl = game.gachaLevel;
+      let rates = GACHA_RATES_BY_LEVEL[game.gachaLevel - 1] || GACHA_RATES_BY_LEVEL[0];
       const results = [];
       const types = ['weapon', 'armor', 'helmet', 'ring'];
 
@@ -6080,10 +6105,13 @@
         if (game.gachaExp >= maxExp && game.gachaLevel < 10) {
           game.gachaExp = 0;
           game.gachaLevel++;
-          displayToast(` 소환 레벨 업! Lv.${game.gachaLevel} 달성 (고급 등급 확률 대폭 증가)`);
+          rates = GACHA_RATES_BY_LEVEL[game.gachaLevel - 1] || GACHA_RATES_BY_LEVEL[0];
         } else if (game.gachaLevel >= 10 && game.gachaExp > maxExp) {
           game.gachaExp = maxExp;
         }
+      }
+      if (game.gachaLevel > startGachaLvl) {
+        displayToast(`소환 레벨 업! Lv.${startGachaLvl} → Lv.${game.gachaLevel} 달성!`);
       }
 
       // Gacha pulls tracked in game.totalGachaPulls
@@ -6098,29 +6126,73 @@
       const grid = document.getElementById('gachaResultGrid');
       grid.innerHTML = '';
 
-      results.forEach(it => {
-        const tier = TIERS[it.tier - 1];
-        const itemBox = document.createElement('div');
-        itemBox.className = `pixel-box p-1 bg-[#19132e] flex flex-col items-center justify-center text-center border-2`;
-        itemBox.style.borderColor = tier.border;
+      if (results.length > 60) {
+        // 대량 소환(100회/1,000회) 시 동일 항목 합산 및 높은 등급 순 정렬
+        const grouped = new Map();
+        results.forEach(it => {
+          const key = it.isRelic ? `r_${it.relic.key}` : `g_${it.type}_${it.tier}`;
+          if (!grouped.has(key)) {
+            grouped.set(key, { ...it, count: 0, hasNew: false });
+          }
+          const g = grouped.get(key);
+          g.count++;
+          if (it.isNew) g.hasNew = true;
+        });
+        const sorted = Array.from(grouped.values()).sort((a, b) => (b.tier - a.tier) || (b.count - a.count));
+        sorted.forEach(it => {
+          const tier = TIERS[it.tier - 1];
+          const itemBox = document.createElement('div');
+          itemBox.className = `pixel-box p-1 bg-[#19132e] flex flex-col items-center justify-center text-center border-2 relative`;
+          itemBox.style.borderColor = tier.border;
+          if (it.isRelic) {
+            itemBox.innerHTML = `
+              <span class="absolute top-0.5 right-0.5 bg-amber-500/90 text-slate-950 text-[8px] font-black px-1 rounded font-mono">×${formatNumber(it.count)}</span>
+              <span class="text-base">${it.icon}</span>
+              <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${it.hasNew ? '신규!' : `+${formatNumber(it.count)} 조각`}</span>
+              <span class="text-[8px] text-slate-300 truncate w-full">${it.name}</span>
+            `;
+          } else {
+            const name = GEAR_NAMES[it.type][it.tier - 1];
+            const icon = EQUIP_TYPES[it.type].icon;
+            itemBox.innerHTML = `
+              <span class="absolute top-0.5 right-0.5 bg-cyan-400/90 text-slate-950 text-[8px] font-black px-1 rounded font-mono">×${formatNumber(it.count)}</span>
+              <span class="text-base">${icon}</span>
+              <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${tier.name}</span>
+              <span class="text-[8px] text-slate-300 truncate w-full">${name}</span>
+            `;
+          }
+          grid.appendChild(itemBox);
+        });
+      } else {
+        results.forEach(it => {
+          const tier = TIERS[it.tier - 1];
+          const itemBox = document.createElement('div');
+          itemBox.className = `pixel-box p-1 bg-[#19132e] flex flex-col items-center justify-center text-center border-2`;
+          itemBox.style.borderColor = tier.border;
 
-        if (it.isRelic) {
-          itemBox.innerHTML = `
-            <span class="text-base">${it.icon}</span>
-            <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${it.isNew ? '신규 획득!' : '+1 조각'}</span>
-            <span class="text-[8px] text-slate-300 truncate w-full">${it.name}</span>
-          `;
-        } else {
-          const name = GEAR_NAMES[it.type][it.tier - 1];
-          const icon = EQUIP_TYPES[it.type].icon;
-          itemBox.innerHTML = `
-            <span class="text-base">${icon}</span>
-            <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${tier.name}</span>
-            <span class="text-[8px] text-slate-300 truncate w-full">${name}</span>
-          `;
-        }
-        grid.appendChild(itemBox);
-      });
+          if (it.isRelic) {
+            itemBox.innerHTML = `
+              <span class="text-base">${it.icon}</span>
+              <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${it.isNew ? '신규 획득!' : '+1 조각'}</span>
+              <span class="text-[8px] text-slate-300 truncate w-full">${it.name}</span>
+            `;
+          } else {
+            const name = GEAR_NAMES[it.type][it.tier - 1];
+            const icon = EQUIP_TYPES[it.type].icon;
+            itemBox.innerHTML = `
+              <span class="text-base">${icon}</span>
+              <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${tier.name}</span>
+              <span class="text-[8px] text-slate-300 truncate w-full">${name}</span>
+            `;
+          }
+          grid.appendChild(itemBox);
+        });
+      }
+
+      const againBtn = document.getElementById('btnGachaAgain');
+      if (againBtn) {
+        againBtn.textContent = `한 번 더 (${formatNumber(pulls)}회 / ${formatNumber(cost)})`;
+      }
 
       modal.classList.remove('hidden');
 
@@ -6141,6 +6213,8 @@
     document.getElementById('btnGacha1').addEventListener('click', () => performGacha(1, 100));
     document.getElementById('btnGacha10').addEventListener('click', () => performGacha(10, 900));
     document.getElementById('btnGacha30').addEventListener('click', () => performGacha(30, 2500));
+    document.getElementById('btnGacha100').addEventListener('click', () => performGacha(100, 8000));
+    document.getElementById('btnGacha1000').addEventListener('click', () => performGacha(1000, 75000));
 
     // Gacha Sub-Tab Switcher Listeners
     document.getElementById('btnGachaSubGear').addEventListener('click', () => {
@@ -6168,8 +6242,9 @@
       game.totalGachaPulls += pulls;
       audio.playGachaFanfare();
 
-      const rLvl = game.relicGachaLevel || 1;
-      const rates = RELIC_RATES_BY_LEVEL[rLvl - 1] || RELIC_RATES_BY_LEVEL[0];
+      const startRLvl = game.relicGachaLevel || 1;
+      let curRLvl = startRLvl;
+      let rates = RELIC_RATES_BY_LEVEL[curRLvl - 1] || RELIC_RATES_BY_LEVEL[0];
       const results = [];
 
       for (let i = 0; i < pulls; i++) {
@@ -6217,14 +6292,18 @@
 
         // Relic Gacha EXP
         game.relicGachaExp = (game.relicGachaExp || 0) + 1;
-        const maxExp = RELIC_GACHA_EXP_TABLE[rLvl - 1] || 9999;
-        if (game.relicGachaExp >= maxExp && (game.relicGachaLevel || 1) < 10) {
+        const maxExp = RELIC_GACHA_EXP_TABLE[curRLvl - 1] || 9999;
+        if (game.relicGachaExp >= maxExp && curRLvl < 10) {
           game.relicGachaExp = 0;
-          game.relicGachaLevel = (game.relicGachaLevel || 1) + 1;
-          displayToast(` 유물 소환 레벨 업! Lv.${game.relicGachaLevel} 달성 (전설/신화 유물 확률 증가)`);
-        } else if ((game.relicGachaLevel || 1) >= 10 && game.relicGachaExp > maxExp) {
+          curRLvl++;
+          game.relicGachaLevel = curRLvl;
+          rates = RELIC_RATES_BY_LEVEL[curRLvl - 1] || RELIC_RATES_BY_LEVEL[0];
+        } else if (curRLvl >= 10 && game.relicGachaExp > maxExp) {
           game.relicGachaExp = maxExp;
         }
+      }
+      if (curRLvl > startRLvl) {
+        displayToast(`유물 소환 레벨 업! Lv.${startRLvl} → Lv.${curRLvl} 달성!`);
       }
 
       showGachaResultsModal(results, pulls, cost, true);
@@ -6235,6 +6314,8 @@
     document.getElementById('btnRelicGacha1').addEventListener('click', () => performRelicGacha(1, 100));
     document.getElementById('btnRelicGacha10').addEventListener('click', () => performRelicGacha(10, 900));
     document.getElementById('btnRelicGacha30').addEventListener('click', () => performRelicGacha(30, 2500));
+    document.getElementById('btnRelicGacha100').addEventListener('click', () => performRelicGacha(100, 8000));
+    document.getElementById('btnRelicGacha1000').addEventListener('click', () => performRelicGacha(1000, 75000));
 
     // Relic Gacha Rates Modal
     function openRelicRatesModal() {
