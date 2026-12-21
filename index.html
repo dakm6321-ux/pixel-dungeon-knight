@@ -3187,8 +3187,9 @@
       // Smooth mathematical curve scaling up to Stage 5000
       const stgFactor = game.stage - 1;
       const stageMultiplier = Math.pow(1.022, stgFactor) * (1 + stgFactor * 0.12);
+      const atkMultiplier = Math.pow(1.008, stgFactor) * (1 + stgFactor * 0.025);
       const baseHp = (50 + game.stage * 12) * stageMultiplier * (isBoss ? 7.0 : 1.0);
-      const baseAtk = (5 + game.stage * 1.8) * stageMultiplier * (isBoss ? 2.4 : 1.0);
+      const baseAtk = (5 + game.stage * 1.0) * atkMultiplier * (isBoss ? 2.0 : 1.0);
 
       const m = {
         x: isBoss ? (canvas.width - 55) : (canvas.width - 25 - Math.random() * 25),
@@ -3609,11 +3610,13 @@
         } else {
           // Within attack range -> Stop scrolling & Auto Attack
           if (hero.attackTimer <= 0) {
+            const MAX_REAL_ATK_SPD = 12.5; // 1 / 0.08s floor
+            const atkSpdOverflowMult = stats.atkSpeed > MAX_REAL_ATK_SPD ? (stats.atkSpeed / MAX_REAL_ATK_SPD) : 1.0;
             hero.attackDuration = Math.max(0.08, 1.0 / stats.atkSpeed);
             hero.attackTimer = hero.attackDuration;
             const isCrit = Math.random() * 100 < stats.critRate;
             const critMult = isCrit ? stats.critDmg / 100 : 1.0;
-            const dmg = Math.floor(stats.atk * critMult * (0.9 + Math.random() * 0.2));
+            const dmg = Math.floor(stats.atk * critMult * atkSpdOverflowMult * (0.9 + Math.random() * 0.2));
             applyDamageToMonster(target, dmg, isCrit);
           }
         }
@@ -3657,7 +3660,7 @@
             }
 
             if (hero.hp <= 0) {
-              handleHeroDefeat();
+              handleHeroDefeat('damage', mDmg, m.name);
             }
           }
         }
@@ -3673,8 +3676,7 @@
         const txtTimer = document.getElementById('txtBossTimer');
         if (txtTimer) txtTimer.textContent = `${Math.ceil(bossTimer)}s`;
         if (bossTimer <= 0) {
-          displayToast('시간 초과! 보스 공략에 실패하여 이전 스테이지로 후퇴합니다.');
-          handleHeroDefeat();
+          handleHeroDefeat('timeout');
         }
       }
 
@@ -3777,7 +3779,7 @@
     }
 
     // Hero Defeat -> Retreat to safe stage
-    function handleHeroDefeat() {
+    function handleHeroDefeat(reason = 'damage', lethalDmg = 0, killerName = '') {
       hero.hp = hero.maxHp;
       hero.shield = 0;
       hero.x = HERO_FIXED_X;
@@ -3792,7 +3794,14 @@
       }
       game.killCount = 0;
       game.autoStage = false;
-      displayToast('! 용사가 쓰러져 이전 스테이지에서 재정비합니다.');
+      if (reason === 'timeout') {
+        displayToast('시간 초과! 보스 공략에 실패하여 이전 스테이지로 후퇴합니다.');
+      } else if (lethalDmg > 0) {
+        const who = killerName || '몬스터';
+        displayToast(`${who}에게 ${formatNumber(lethalDmg)} 피해를 입고 쓰러져 후퇴합니다.`);
+      } else {
+        displayToast('용사가 쓰러져 이전 스테이지에서 재정비합니다.');
+      }
       updateUI();
     }
 
@@ -4288,6 +4297,7 @@
                 기본 Lv.${game.stats.atkSpeed} (${(1.0 + (game.stats.atkSpeed - 1) * 0.03).toFixed(2)}/초) 
                 ${rHermes > 0 ? ` + 헤르메스(+${15 + (rHermes - 1) * 10}%)` : ''}
                 ${isBerserk ? ' <b class="text-rose-400">[광폭화]</b>' : ''}
+                ${stats.atkSpeed > 12.5 ? `<br><b class="text-cyan-300">실제 12.5회/초 · 초과분 피해 ×${(stats.atkSpeed / 12.5).toFixed(1)}배</b>` : ''}
               </span>
             </div>
             <span class="font-mono font-extrabold text-sm text-yellow-300">${stats.atkSpeed}회/초</span>
