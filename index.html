@@ -1338,6 +1338,7 @@
       lock: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
       map: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/></svg>',
       wind: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>',
+      wing: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-6 8-9 18-8-3 4-5 7-6 10-4-1-8 1-12 6 0-3 0-6 0-8z" fill="currentColor" fill-opacity="0.22"/><path d="M6 12c3-2 7-3 12-3"/></svg>',
     };
     function svgIcon(name, cls = 'w-4 h-4 inline-block shrink-0') {
       const tpl = SVG_ICONS[name] || SVG_ICONS.sparkle;
@@ -1645,6 +1646,7 @@
         meteor: { id: 'meteor', name: '메테오 스트라이크', level: 0, cd: 9.0, curCd: 0, unlocked: false },
         berserk: { id: 'berserk', name: '버서커 광폭화', level: 0, cd: 14.0, curCd: 0, unlocked: false, duration: 0 },
         shield: { id: 'shield', name: '신성한 가호', level: 0, cd: 18.0, curCd: 0, unlocked: false, shieldHp: 0 },
+        holyWings: { id: 'holyWings', name: '천사의 성날개', level: 0, cd: 16.0, curCd: 0, unlocked: false, duration: 0 },
       },
 
       // Equipment: Equipped & Inventory
@@ -1721,12 +1723,16 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           const defaultStats = { ...game.stats };
+          const defaultSkills = { ...game.skills };
           game = { ...game, ...parsed };
           game.stats = { ...defaultStats, ...(parsed.stats || {}) };
           if (!Number.isFinite(game.stats.moveSpeed) || game.stats.moveSpeed < 1) {
             game.stats.moveSpeed = 1;
           }
-          if (parsed.skills) game.skills = { ...game.skills, ...parsed.skills };
+          game.skills = { ...defaultSkills, ...(parsed.skills || {}) };
+          if (game.skills.holyWings && !Number.isFinite(game.skills.holyWings.duration)) {
+            game.skills.holyWings.duration = 0;
+          }
           if (parsed.equipped) game.equipped = { ...game.equipped, ...parsed.equipped };
           if (parsed.inventory) game.inventory = parsed.inventory;
           if (parsed.quests) game.quests = parsed.quests;
@@ -1985,6 +1991,8 @@
       frame: 0,
       slashFx: null,
       comboStep: 0,
+      holyHitCount: 0,
+      holyWingFlare: 0,
     };
 
     let enemies = [];
@@ -2204,6 +2212,48 @@
       const tailWaveL = Math.sin(frame * (isMoving ? 0.65 : 0.22) - 0.9) * (isMoving ? 6.5 : 2.5);
       const tailWaveR = Math.sin(frame * (isMoving ? 0.65 : 0.22) - 0.4) * (isMoving ? 5.2 : 2.2);
       const legSwing = isMoving ? Math.sin(runCycle) * 0.6 : 0;
+
+      // 0. Holy Wings Buff (Angelic golden-white wings unfurl behind back; flare wide on every 4th hit!)
+      const hasHolyWings = !!(game.skills && game.skills.holyWings && game.skills.holyWings.duration > 0);
+      if (hasHolyWings || hero.holyWingFlare > 0) {
+        const flare = Math.max(0, Math.min(1, hero.holyWingFlare || 0));
+        const flap = Math.sin(frame * 0.45) * 0.14;
+        const wingScale = 1.0 + flare * 0.48;
+        ctx.save();
+        ctx.translate(-3, -23 + bob);
+        const wGlow = ctx.createRadialGradient(0, -4, 4, 0, -4, 34 * wingScale);
+        wGlow.addColorStop(0, `rgba(254, 240, 138, ${0.32 + flare * 0.35})`);
+        wGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = wGlow;
+        ctx.beginPath();
+        ctx.arc(0, -4, 34 * wingScale, 0, Math.PI * 2);
+        ctx.fill();
+
+        [-1, 1].forEach((side) => {
+          ctx.save();
+          ctx.scale(side * wingScale, wingScale);
+          ctx.rotate(-0.22 + flap + flare * 0.18);
+          const wg = ctx.createLinearGradient(0, 0, -28, -22);
+          wg.addColorStop(0, '#ffffff');
+          wg.addColorStop(0.55, '#fef08a');
+          wg.addColorStop(1, '#fbbf24');
+          ctx.fillStyle = wg;
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.78)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(0, 2);
+          ctx.quadraticCurveTo(-14, -18, -32, -24);
+          ctx.quadraticCurveTo(-24, -12, -29, -8);
+          ctx.quadraticCurveTo(-19, -4, -24, 3);
+          ctx.quadraticCurveTo(-12, 3, -15, 9);
+          ctx.quadraticCurveTo(-6, 6, 0, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        });
+        ctx.restore();
+      }
 
       // 1. Layered Royal Cape with Gold Hem
       const capeGrad = ctx.createLinearGradient(-4, -22 + bob, -29, 3 + bob);
@@ -3573,6 +3623,14 @@
         const healVal = Math.floor(stats.maxHp * (0.25 + sLvl * 0.03));
         hero.shield = shieldVal;
         hero.hp = Math.min(stats.maxHp, hero.hp + healVal);
+
+      } else if (skillKey === 'holyWings') {
+        const hwLvl = Math.max(1, sk.level);
+        sk.duration = 8.0 + Math.min(6.0, hwLvl * 0.25); // 8.25s ~ 14.0s
+        hero.holyHitCount = 0;
+        hero.holyWingFlare = 0.85;
+        screenShake = 5;
+        shockwaves.push({ x: hero.x, y: hero.y - 22, r: 8, maxR: 48, color: '#fde047', alpha: 0.9 });
       }
 
       updateSkillsUI();
@@ -3814,6 +3872,12 @@
       if (game.skills.berserk.duration > 0) {
         game.skills.berserk.duration -= dt;
       }
+      if (game.skills.holyWings && game.skills.holyWings.duration > 0) {
+        game.skills.holyWings.duration = Math.max(0, game.skills.holyWings.duration - dt);
+      }
+      if (hero.holyWingFlare > 0) {
+        hero.holyWingFlare = Math.max(0, hero.holyWingFlare - dt * 2.4);
+      }
 
       // 2. Skill Cooldowns & Auto Skill
       Object.keys(game.skills).forEach(k => {
@@ -3882,6 +3946,30 @@
             const critMult = isCrit ? stats.critDmg / 100 : 1.0;
             const dmg = Math.floor(stats.atk * critMult * atkSpdOverflowMult * (0.9 + Math.random() * 0.2));
             applyDamageToMonster(target, dmg, isCrit);
+
+            // 천사의 성날개: 버프 중 기본공격 4타마다 등 뒤 날개 강타 발동
+            if (game.skills && game.skills.holyWings && game.skills.holyWings.duration > 0 && game.skills.holyWings.level > 0) {
+              hero.holyHitCount = (hero.holyHitCount || 0) + 1;
+              if (hero.holyHitCount >= 4) {
+                hero.holyHitCount = 0;
+                hero.holyWingFlare = 1.0;
+                const hwLvl = game.skills.holyWings.level;
+                const wingMult = (550 + hwLvl * 110) / 100;
+                const wingCrit = Math.random() * 100 < stats.critRate;
+                const wingCritMult = wingCrit ? stats.critDmg / 100 : 1.0;
+                const wingDmg = Math.floor(stats.atk * wingMult * wingCritMult);
+                screenShake = Math.max(screenShake, 5);
+                projectiles.push({
+                  x: hero.x - 4,
+                  y: hero.y - 24,
+                  vx: 15.0,
+                  type: 'holyWing',
+                  damage: wingDmg,
+                  life: 0.9,
+                });
+                shockwaves.push({ x: hero.x + 4, y: hero.y - 24, r: 6, maxR: 42, color: '#fef08a', alpha: 0.85 });
+              }
+            }
           }
         }
       }
@@ -3971,6 +4059,19 @@
             }
           });
           if (p.life <= 0 || p.x > canvas.width + 50) {
+            projectiles.splice(i, 1);
+          }
+        } else if (p.type === 'holyWing') {
+          p.x += p.vx * (dt * 60);
+          let hitAny = false;
+          [...enemies].forEach(m => {
+            if (Math.abs(p.x - m.x) < 34) {
+              applyDamageToMonster(m, p.damage, true);
+              shockwaves.push({ x: m.x, y: m.y - 16, r: 5, maxR: 36, color: '#fde047', alpha: 0.9 });
+              hitAny = true;
+            }
+          });
+          if (hitAny || p.life <= 0 || p.x > canvas.width + 60) {
             projectiles.splice(i, 1);
           }
         } else if (p.type === 'meteor') {
@@ -4121,6 +4222,30 @@
           ctx.beginPath();
           ctx.arc(-2, 0, 19, -Math.PI * 0.35, Math.PI * 0.35);
           ctx.stroke();
+          ctx.restore();
+        } else if (p.type === 'holyWing') {
+          ctx.save();
+          ctx.translate(Math.floor(p.x), Math.floor(p.y));
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 12;
+          const lg = ctx.createLinearGradient(-38, 0, 18, 0);
+          lg.addColorStop(0, 'rgba(253, 224, 71, 0)');
+          lg.addColorStop(0.55, '#fde047');
+          lg.addColorStop(1, '#ffffff');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.moveTo(22, 0);
+          ctx.lineTo(-8, -7);
+          ctx.lineTo(-38, 0);
+          ctx.lineTo(-8, 7);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath();
+          ctx.moveTo(10, -2); ctx.lineTo(-10, -14); ctx.lineTo(-4, -2); ctx.closePath();
+          ctx.moveTo(10, 2); ctx.lineTo(-10, 14); ctx.lineTo(-4, 2); ctx.closePath();
+          ctx.fill();
+          ctx.shadowBlur = 0;
           ctx.restore();
         } else if (p.type === 'meteor') {
           // Ground target warning reticle
@@ -4626,12 +4751,21 @@
           </div>
 
           <!-- Shield Skill Info -->
-          <div class="flex items-center justify-between py-0.5">
+          <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
             <div class="flex items-center gap-1.5">
               <span></span>
               <span class="text-slate-200">신성한 가호 (보호막/치유)</span>
             </div>
             <span class="font-mono font-bold text-emerald-300">Lv.${game.skills.shield.level}</span>
+          </div>
+
+          <!-- Holy Wings Skill Info -->
+          <div class="flex items-center justify-between py-0.5">
+            <div class="flex items-center gap-1.5">
+              <span></span>
+              <span class="text-slate-200">천사의 성날개 (4타 강타)</span>
+            </div>
+            <span class="font-mono font-bold text-yellow-300">Lv.${(game.skills.holyWings ? game.skills.holyWings.level : 0)}${game.skills.holyWings && game.skills.holyWings.duration > 0 ? ' <b class="text-[9px] text-amber-300">[활성]</b>' : ''}</span>
           </div>
         </div>
 
@@ -4867,7 +5001,7 @@
         },
         { 
           key: 'berserk', 
-          icon: '', 
+          icon: svgIcon('flame', 'w-5 h-5 text-rose-400'), 
           baseCost: 3500, 
           mult: 1.55,
           getDesc: (lvl) => {
@@ -4883,7 +5017,7 @@
         },
         { 
           key: 'shield', 
-          icon: '', 
+          icon: svgIcon('shield', 'w-5 h-5 text-emerald-400'), 
           baseCost: 8000, 
           mult: 1.65,
           getDesc: (lvl) => {
@@ -4894,6 +5028,21 @@
             return `
               <div>신성한 가호: <b class="text-cyan-300">실드 +${formatNumber(sHp)} (${sPct}%)</b> + <b class="text-emerald-300">힐 +${formatNumber(hHp)} (${hPct}%)</b></div>
               <div class="text-[9px] text-slate-400 mt-0.5">다음 Lv.${lvl + 1}: <span class="text-emerald-400">실드 ${sPct + 5}%, 힐 ${hPct + 3}%</span></div>
+            `;
+          }
+        },
+        {
+          key: 'holyWings',
+          icon: svgIcon('wing', 'w-5 h-5 text-yellow-300'),
+          baseCost: 15000,
+          mult: 1.65,
+          getDesc: (lvl) => {
+            const dur = (8.0 + Math.min(6.0, lvl * 0.25)).toFixed(2);
+            const multPct = 550 + lvl * 110;
+            const dmg = Math.floor(stats.atk * (multPct / 100));
+            return `
+              <div>${dur}초간 기본공격 <b>4타마다</b> 성스러운 날개 일격: <b class="text-yellow-300 font-mono">${multPct}% (${formatNumber(dmg)})</b></div>
+              <div class="text-[9px] text-slate-400 mt-0.5">다음 Lv.${lvl + 1}: <span class="text-emerald-400 font-mono">${(8.0 + Math.min(6.0, (lvl + 1) * 0.25)).toFixed(2)}초 · ${multPct + 110}% 피해</span></div>
             `;
           }
         },
