@@ -505,8 +505,8 @@
     <!-- ========================================== -->
     <section class="flex-1 min-h-0 flex flex-col bg-gradient-to-b from-[#120d24] to-[#0b0816] border-t border-white/10 z-10 overflow-hidden">
       
-      <!-- Tab Navigation Buttons (6 Columns with Relics) -->
-      <nav class="grid grid-cols-6 bg-[#0b0818]/95 backdrop-blur-md border-b border-white/10 text-xs font-bold shrink-0">
+      <!-- Tab Navigation Buttons (7 Columns with Relics & Pets) -->
+      <nav class="grid grid-cols-7 bg-[#0b0818]/95 backdrop-blur-md border-b border-white/10 text-xs font-bold shrink-0">
         <button data-tab="stats" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors pixel-tab-active">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" fill="currentColor"/><rect x="11" y="8" width="3" height="9" fill="currentColor"/><rect x="16" y="5" width="3" height="12" fill="currentColor"/></svg>
           <span class="text-[9px] sm:text-[10px]">스텟</span>
@@ -523,6 +523,11 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg>
           <span class="text-[9px] sm:text-[10px]">유물</span>
           <span id="relicBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        </button>
+        <button data-tab="pet" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors text-slate-400 relative">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="6"/><path d="M9 8l-2-4 4 2"/><path d="M15 8l2-4-4 2"/><circle cx="10" cy="12" r="1" fill="currentColor"/><circle cx="14" cy="12" r="1" fill="currentColor"/></svg>
+          <span class="text-[9px] sm:text-[10px]">펫</span>
+          <span id="petBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         </button>
         <button data-tab="gacha" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors text-slate-400 relative">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
@@ -669,6 +674,32 @@
             <!-- Dynamically populated via JS -->
           </div>
 
+        </div>
+
+        <!-- ===================================== -->
+        <!-- TAB: 펫 (PETS - COMPANION & OWNED EFFECTS) -->
+        <!-- ===================================== -->
+        <div id="tab-pet" class="tab-pane hidden flex flex-col gap-2.5">
+          <!-- Pet Overview & Batch Upgrade Bar -->
+          <div class="pixel-box p-2.5 bg-[#112028] flex items-center justify-between gap-2 border-emerald-500/40">
+            <div>
+              <div class="font-extrabold text-xs text-emerald-300 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="6"/><path d="M9 8l-2-4 4 2"/><path d="M15 8l2-4-4 2"/></svg>
+                <span>동행 펫 보감</span>
+                <span class="text-[10px] text-slate-400 font-normal">(보유+장착 ×2.5)</span>
+              </div>
+              <div class="text-[10px] text-slate-300 mt-0.5 flex items-center gap-2">
+                <span>보유: <b id="txtPetCountBadge" class="text-cyan-300 font-mono">0 / 6마리</b></span>
+                <span id="txtPetEquippedName" class="text-amber-300 font-bold">미장착</span>
+              </div>
+            </div>
+            <button id="btnUpgradeAllPets" class="pixel-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] px-2.5 py-1.5 rounded whitespace-nowrap">
+              모든 펫 일괄 강화
+            </button>
+          </div>
+
+          <!-- Pet Inventory List -->
+          <div id="petInventoryList" class="flex flex-col gap-2"></div>
         </div>
 
         <!-- ===================================== -->
@@ -881,14 +912,10 @@
               </div>
             </div>
 
-            <!-- Owned Pets List -->
-            <div class="pixel-box p-2.5 bg-[#101827] border-emerald-500/25 flex flex-col gap-2">
-              <div class="flex items-center justify-between text-xs border-b border-white/10 pb-1">
-                <span class="font-extrabold text-emerald-300">보유 펫 목록 (동행 1마리 장착)</span>
-                <span id="txtPetEquippedName" class="text-[10px] text-amber-300 font-bold">미장착</span>
-              </div>
-              <div id="petInventoryList" class="flex flex-col gap-1.5"></div>
-            </div>
+            <!-- Quick Link to Dedicated Pet Tab -->
+            <button id="btnJumpToPetTab" class="pixel-btn w-full py-2 bg-[#162a34] hover:bg-[#1e3a48] border-emerald-400/40 text-emerald-200 font-bold text-xs flex items-center justify-center gap-1.5">
+              <span>펫 탭에서 장착 · 일괄 강화하기</span>
+            </button>
           </div>
 
         </div>
@@ -1349,7 +1376,7 @@
           </div>
           <div class="text-[10px] text-slate-300/90 bg-black/30 rounded-lg p-2 border border-white/10 leading-relaxed">
             <div class="text-rose-300 font-bold">초기화: 현재 스테이지(1층), 골드, 기본 스탯 레벨</div>
-            <div class="text-emerald-300 font-bold">유지: 장비, 각성, 유물, 스킬, 보석, 업적, 최고 기록</div>
+            <div class="text-emerald-300 font-bold">유지: 장비, 각성, 유물, 펫, 스킬, 보석, 업적, 최고 기록</div>
           </div>
           <button id="btnConfirmPrestige" class="pixel-btn w-full py-2.5 bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-slate-950 font-black text-xs">
             환생하기 (+0 별의 정수 획득)
@@ -2417,6 +2444,19 @@
       const eqEl = document.getElementById('txtPetEquippedName');
       const eqCfg = game.equippedPet ? PETS_DATA.find(x => x.key === game.equippedPet) : null;
       if (eqEl) eqEl.textContent = eqCfg ? `동행중: ${eqCfg.name}` : '미장착';
+      let ownedCount = 0;
+      let anyUpgradeable = false;
+      PETS_DATA.forEach(cfg => {
+        const st = (game.pets && game.pets[cfg.key]) ? game.pets[cfg.key] : { level: 0, count: 0 };
+        if (st.level > 0) {
+          ownedCount++;
+          if (st.level < PET_MAX_LEVEL && st.count >= getPetUpgradeNeed(st.level)) anyUpgradeable = true;
+        }
+      });
+      const cntEl = document.getElementById('txtPetCountBadge');
+      if (cntEl) cntEl.textContent = `${ownedCount} / ${PETS_DATA.length}마리`;
+      const pBadge = document.getElementById('petBadge');
+      if (pBadge) pBadge.classList.toggle('hidden', !anyUpgradeable);
 
       const listEl = document.getElementById('petInventoryList');
       if (!listEl) return;
@@ -2479,6 +2519,39 @@
           updateUI();
         });
       });
+    }
+
+    function upgradeAllPets() {
+      if (!game.pets) return;
+      let totalLevelsGained = 0;
+      let petsUpgraded = 0;
+      PETS_DATA.forEach(cfg => {
+        const st = game.pets[cfg.key];
+        if (!st || st.level <= 0 || st.level >= PET_MAX_LEVEL) return;
+        let gained = 0;
+        while (st.level < PET_MAX_LEVEL) {
+          const need = getPetUpgradeNeed(st.level);
+          if ((st.count || 0) >= need) {
+            st.count -= need;
+            st.level++;
+            gained++;
+          } else {
+            break;
+          }
+        }
+        if (gained > 0) {
+          petsUpgraded++;
+          totalLevelsGained += gained;
+        }
+      });
+      if (totalLevelsGained > 0) {
+        audio.playUpgrade();
+        saveGame();
+        updateUI();
+        displayToast(`펫 일괄 강화 완료! (${petsUpgraded}종 / 총 +${totalLevelsGained}레벨)`);
+      } else {
+        displayToast('강화 가능한 펫 조각이 부족합니다.');
+      }
     }
 
     function performPetGacha(pulls, cost) {
@@ -4321,7 +4394,7 @@
         hero.holyHitCount = 0;
         hero.holyWingFlare = 0.85;
         screenShake = 5;
-        shockwaves.push({ x: hero.x, y: hero.y - 22, r: 8, maxR: 48, color: '#fde047', alpha: 0.9 });
+        shockwaves.push({ x: hero.x, y: hero.y - 22, r: 8, maxR: 48, color: '#fde047', life: 0.35, maxLife: 0.35 });
       }
 
       updateSkillsUI();
@@ -4667,7 +4740,7 @@
                   damage: wingDmg,
                   life: 0.9,
                 });
-                shockwaves.push({ x: hero.x + 4, y: hero.y - 24, r: 6, maxR: 42, color: '#fef08a', alpha: 0.85 });
+                shockwaves.push({ x: hero.x + 4, y: hero.y - 24, r: 6, maxR: 42, color: '#fef08a', life: 0.35, maxLife: 0.35 });
               }
             }
           }
@@ -4690,8 +4763,8 @@
             if (pCfg.key === 'pet_fairy') {
               const healAmt = Math.max(1, Math.floor(stats.maxHp * (0.03 + Math.min(0.10, lv * 0.0015))));
               hero.hp = Math.min(stats.maxHp, hero.hp + healAmt);
-              floatingTexts.push({ x: hero.x, y: hero.y - 54, text: `+${formatNumber(healAmt)}`, color: '#6ee7b7', life: 0.9, vy: -22, size: 12 });
-              shockwaves.push({ x: hero.x, y: hero.y - 22, r: 6, maxR: 38, color: '#34d399', alpha: 0.75 });
+              damageNumbers.push({ x: hero.x, y: hero.y - 54, text: `+${formatNumber(healAmt)}`, color: '#6ee7b7', life: 0.9, vy: -0.7, alpha: 1, size: 12 });
+              shockwaves.push({ x: hero.x, y: hero.y - 22, r: 6, maxR: 38, color: '#34d399', life: 0.4, maxLife: 0.4 });
             } else if (pCfg.key === 'pet_slime') {
               projectiles.push({ type: 'petBolt', x: px, y: py, vx: 8.5, damage: Math.floor(stats.atk * (0.8 + lv * 0.08)), color: '#fbbf24', life: 1.6 });
             } else if (pCfg.key === 'pet_dragon') {
@@ -4808,12 +4881,12 @@
               if (!p.hitList.includes(m) && Math.abs(p.x - m.x) < 28) {
                 p.hitList.push(m);
                 applyDamageToMonster(m, p.damage, p.isCrit);
-                shockwaves.push({ x: m.x, y: m.y - 14, r: 4, maxR: 26, color: p.color, alpha: 0.75 });
+                shockwaves.push({ x: m.x, y: m.y - 14, r: 4, maxR: 26, color: p.color, life: 0.3, maxLife: 0.3 });
               }
             } else if (!hit && Math.abs(p.x - m.x) < 26) {
               hit = true;
               applyDamageToMonster(m, p.damage, p.isCrit);
-              shockwaves.push({ x: m.x, y: m.y - 14, r: 4, maxR: p.aoe ? 48 : 28, color: p.color, alpha: 0.85 });
+              shockwaves.push({ x: m.x, y: m.y - 14, r: 4, maxR: p.aoe ? 48 : 28, color: p.color, life: 0.35, maxLife: 0.35 });
               if (p.aoe) {
                 [...enemies].forEach(o => {
                   if (o !== m && Math.abs(o.x - m.x) < 70) {
@@ -4832,7 +4905,7 @@
           [...enemies].forEach(m => {
             if (Math.abs(p.x - m.x) < 34) {
               applyDamageToMonster(m, p.damage, true);
-              shockwaves.push({ x: m.x, y: m.y - 16, r: 5, maxR: 36, color: '#fde047', alpha: 0.9 });
+              shockwaves.push({ x: m.x, y: m.y - 16, r: 5, maxR: 36, color: '#fde047', life: 0.35, maxLife: 0.35 });
               hitAny = true;
             }
           });
@@ -5341,6 +5414,7 @@
       renderEquipTab();
       renderRelicTab();
       renderGachaTab();
+      renderPetTabUI();
       updateSkillsUI();
       updateQuestsUI();
       if (typeof updateMainScreenInfo === 'function') {
@@ -6830,6 +6904,13 @@
     document.getElementById('btnPetGacha30').addEventListener('click', () => performPetGacha(30, 3800));
     document.getElementById('btnPetGacha100').addEventListener('click', () => performPetGacha(100, 12000));
     document.getElementById('btnPetGacha1000').addEventListener('click', () => performPetGacha(1000, 110000));
+    const btnUpAllPets = document.getElementById('btnUpgradeAllPets');
+    if (btnUpAllPets) btnUpAllPets.addEventListener('click', upgradeAllPets);
+    const btnJumpPet = document.getElementById('btnJumpToPetTab');
+    if (btnJumpPet) btnJumpPet.addEventListener('click', () => {
+      const petNavBtn = document.querySelector('.tab-btn[data-tab="pet"]');
+      if (petNavBtn) petNavBtn.click();
+    });
 
     // Relic Gacha Pull Function
     function performRelicGacha(pulls, cost) {
