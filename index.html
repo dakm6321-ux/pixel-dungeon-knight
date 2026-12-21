@@ -561,6 +561,30 @@
             </div>
           </div>
 
+          <!-- Prestige (Rebirth) & Permanent Star-Essence Bar -->
+          <div class="pixel-box px-2.5 py-2 border-purple-400/35 bg-gradient-to-r from-indigo-950/90 via-purple-950/75 to-fuchsia-950/70 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-amber-400/15 border border-amber-400/35 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-amber-200 whitespace-nowrap">별의 정수</span>
+                  <span id="txtPrestigeCount" class="text-[9px] text-purple-200 bg-purple-500/25 border border-purple-400/35 px-1.5 py-0.2 rounded-full whitespace-nowrap">환생 0회</span>
+                </div>
+                <div id="txtPrestigeEssence" class="text-xs font-black text-amber-300 font-mono truncate">0</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnOpenPrestigeUpgrades" class="pixel-btn px-2.5 py-1.5 bg-gradient-to-b from-violet-600 to-purple-800 hover:from-violet-500 hover:to-purple-700 text-white text-[10px] font-extrabold whitespace-nowrap">
+                영구 강화
+              </button>
+              <button id="btnOpenRebirth" class="pixel-btn px-2.5 py-1.5 bg-gradient-to-b from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-[10px] font-black whitespace-nowrap">
+                환생 <span id="txtRebirthPreview" class="font-mono">+0</span>
+              </button>
+            </div>
+          </div>
+
           <!-- Stats List Container -->
           <div id="statsList" class="flex flex-col gap-2 text-xs">
             <!-- Dynamically populated via JS -->
@@ -1629,6 +1653,21 @@
       gachaLevel: 1,
       gachaExp: 0,
 
+      // Prestige (Rebirth) & Permanent Star-Essence Upgrades
+      prestige: {
+        count: 0,
+        essence: 0,
+        totalEssence: 0,
+        upgrades: {
+          finalDmg: 0,
+          bossDmg: 0,
+          maxHpMult: 0,
+          dmgReduce: 0,
+          goldMult: 0,
+          startGold: 0,
+        },
+      },
+
       // Stats Level
       stats: {
         atk: 1,
@@ -1733,6 +1772,17 @@
           if (game.skills.holyWings && !Number.isFinite(game.skills.holyWings.duration)) {
             game.skills.holyWings.duration = 0;
           }
+          const defaultPrestige = {
+            count: 0, essence: 0, totalEssence: 0,
+            upgrades: { finalDmg: 0, bossDmg: 0, maxHpMult: 0, dmgReduce: 0, goldMult: 0, startGold: 0 },
+          };
+          const pp = parsed.prestige || {};
+          game.prestige = {
+            count: Math.max(0, Math.floor(Number(pp.count) || 0)),
+            essence: Math.max(0, Math.floor(Number(pp.essence) || 0)),
+            totalEssence: Math.max(0, Math.floor(Number(pp.totalEssence) || 0)),
+            upgrades: { ...defaultPrestige.upgrades, ...(pp.upgrades || {}) },
+          };
           if (parsed.equipped) game.equipped = { ...game.equipped, ...parsed.equipped };
           if (parsed.inventory) game.inventory = parsed.inventory;
           if (parsed.quests) game.quests = parsed.quests;
@@ -1860,6 +1910,162 @@
     /* ============================================================
      * COMBAT POWER & STATS CALCULATION
      * ============================================================ */
+    // Prestige (환생 & 별의 정수 영구 강화) Helpers
+    const PRESTIGE_MIN_STAGE = 100;
+    const PRESTIGE_UPGRADES_DATA = [
+      { key: 'finalDmg',  name: '최종 공격력 배율', icon: 'sword',   baseCost: 10, mult: 1.45, maxLvl: 0,  desc: (l) => `공격력 +${l * 15}%`, next: (l) => `+${(l + 1) * 15}%` },
+      { key: 'bossDmg',   name: '보스 추가 피해',   icon: 'crown',   baseCost: 10, mult: 1.45, maxLvl: 0,  desc: (l) => `보스 피해 +${l * 20}%`, next: (l) => `+${(l + 1) * 20}%` },
+      { key: 'maxHpMult', name: '최대 체력 배율',   icon: 'heart',   baseCost: 8,  mult: 1.40, maxLvl: 0,  desc: (l) => `최대 체력 +${l * 20}%`, next: (l) => `+${(l + 1) * 20}%` },
+      { key: 'dmgReduce', name: '받는 피해 감소',   icon: 'shield',  baseCost: 15, mult: 1.50, maxLvl: 20, desc: (l) => `피해 감소 -${l * 2}%`, next: (l) => `-${(l + 1) * 2}%` },
+      { key: 'goldMult',  name: '골드 획득 배율',   icon: 'coin',    baseCost: 8,  mult: 1.40, maxLvl: 0,  desc: (l) => `골드 획득 +${l * 25}%`, next: (l) => `+${(l + 1) * 25}%` },
+      { key: 'startGold', name: '환생 시작 골드',   icon: 'sparkle', baseCost: 5,  mult: 1.35, maxLvl: 0,  desc: (l) => `시작 골드 +${formatNumber(l * 50000)}`, next: (l) => `+${formatNumber((l + 1) * 50000)}` },
+    ];
+
+    function calcPrestigeEssence(stage) {
+      const s = Math.floor(Number(stage) || 0);
+      if (s < PRESTIGE_MIN_STAGE) return 0;
+      return Math.max(1, Math.floor(Math.pow(s / 50, 1.8) * 5));
+    }
+
+    function getPrestigeUpgradeCost(cfg, lvl) {
+      return Math.floor(cfg.baseCost * Math.pow(cfg.mult, lvl));
+    }
+
+    function getPrestigeUpgrades() {
+      if (!game.prestige) {
+        game.prestige = { count: 0, essence: 0, totalEssence: 0, upgrades: { finalDmg: 0, bossDmg: 0, maxHpMult: 0, dmgReduce: 0, goldMult: 0, startGold: 0 } };
+      }
+      if (!game.prestige.upgrades) game.prestige.upgrades = {};
+      return game.prestige.upgrades;
+    }
+
+    function updatePrestigeBarUI() {
+      const p = game.prestige || { count: 0, essence: 0 };
+      const reward = calcPrestigeEssence(game.stage);
+      const essEl = document.getElementById('txtPrestigeEssence');
+      const cntEl = document.getElementById('txtPrestigeCount');
+      const preEl = document.getElementById('txtRebirthPreview');
+      const btnReb = document.getElementById('btnOpenRebirth');
+      if (essEl) essEl.textContent = formatNumber(p.essence || 0);
+      if (cntEl) cntEl.textContent = `환생 ${p.count || 0}회`;
+      if (preEl) preEl.textContent = reward > 0 ? `+${formatNumber(reward)}` : `${PRESTIGE_MIN_STAGE}층+`;
+      if (btnReb) {
+        if (reward > 0) btnReb.classList.remove('opacity-60');
+        else btnReb.classList.add('opacity-60');
+      }
+    }
+
+    function renderPrestigeModal() {
+      const p = game.prestige || { count: 0, essence: 0, upgrades: {} };
+      const u = getPrestigeUpgrades();
+      const reward = calcPrestigeEssence(game.stage);
+
+      const mEss = document.getElementById('modalPrestigeEssence');
+      const mStg = document.getElementById('modalPrestigeStage');
+      const mCnt = document.getElementById('modalPrestigeCount');
+      const btnC = document.getElementById('btnConfirmPrestige');
+      if (mEss) mEss.textContent = formatNumber(p.essence || 0);
+      if (mStg) mStg.textContent = `STAGE ${game.stage}`;
+      if (mCnt) mCnt.textContent = `${p.count || 0}회`;
+      if (btnC) {
+        if (reward > 0) {
+          btnC.disabled = false;
+          btnC.textContent = `환생하기 (+${formatNumber(reward)} 별의 정수 획득)`;
+        } else {
+          btnC.disabled = true;
+          btnC.textContent = `STAGE ${PRESTIGE_MIN_STAGE} 이상에서 환생 가능`;
+        }
+      }
+
+      const listEl = document.getElementById('prestigeUpgradesList');
+      if (!listEl) return;
+      let html = '';
+      PRESTIGE_UPGRADES_DATA.forEach(cfg => {
+        const lvl = Math.max(0, Number(u[cfg.key]) || 0);
+        const isMax = cfg.maxLvl > 0 && lvl >= cfg.maxLvl;
+        const cost = isMax ? 0 : getPrestigeUpgradeCost(cfg, lvl);
+        const canBuy = !isMax && (p.essence || 0) >= cost;
+        html += `
+          <div class="pixel-box p-2 border-purple-400/20 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+                ${svgIcon(cfg.icon, 'w-4 h-4 text-amber-300')}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-slate-100 truncate">${cfg.name}</span>
+                  <span class="text-[10px] font-mono text-purple-300 shrink-0">${isMax ? 'MAX' : `Lv.${lvl}`}</span>
+                </div>
+                <div class="text-[10px] text-cyan-300 font-bold truncate">현재: ${cfg.desc(lvl)} ${isMax ? '' : `<span class="text-slate-400 font-normal">→ ${cfg.next(lvl)}</span>`}</div>
+              </div>
+            </div>
+            ${isMax
+              ? `<button class="pixel-btn px-2.5 py-1.5 bg-slate-800 text-amber-300 text-[10px] font-bold shrink-0" disabled>MAX</button>`
+              : `<button class="btn-buy-prestige pixel-btn px-2.5 py-1.5 ${canBuy ? 'bg-violet-600 hover:bg-violet-500 text-white' : 'bg-slate-800 text-slate-500'} text-[10px] font-extrabold shrink-0 flex flex-col items-center min-w-[74px]" data-key="${cfg.key}" ${canBuy ? '' : 'disabled'}>
+                   <span>강화</span>
+                   <span class="text-[9px] text-amber-300 font-mono">${formatNumber(cost)} 정수</span>
+                 </button>`
+            }
+          </div>`;
+      });
+      listEl.innerHTML = html;
+      listEl.querySelectorAll('.btn-buy-prestige').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          const cfg = PRESTIGE_UPGRADES_DATA.find(x => x.key === key);
+          if (!cfg) return;
+          const curLvl = Math.max(0, Number(u[key]) || 0);
+          if (cfg.maxLvl > 0 && curLvl >= cfg.maxLvl) return;
+          const cost = getPrestigeUpgradeCost(cfg, curLvl);
+          if ((game.prestige.essence || 0) < cost) return;
+          game.prestige.essence -= cost;
+          u[key] = curLvl + 1;
+          audio.playUpgrade();
+          saveGame();
+          updateUI();
+          renderPrestigeModal();
+        });
+      });
+    }
+
+    function performPrestige() {
+      const reward = calcPrestigeEssence(game.stage);
+      if (reward <= 0) {
+        displayToast(`STAGE ${PRESTIGE_MIN_STAGE} 이상에서 환생할 수 있습니다.`);
+        return;
+      }
+      const u = getPrestigeUpgrades();
+      game.prestige.count = (game.prestige.count || 0) + 1;
+      game.prestige.essence = (game.prestige.essence || 0) + reward;
+      game.prestige.totalEssence = (game.prestige.totalEssence || 0) + reward;
+
+      game.stage = 1;
+      game.killCount = 0;
+      game.pendingStage = null;
+      game.gold = 500 + (Math.max(0, Number(u.startGold) || 0) * 50000);
+      game.stats = {
+        atk: 1, maxHp: 1, hpRegen: 1, critRate: 1, critDmg: 1, atkSpeed: 1, moveSpeed: 1,
+      };
+      bossBattle = false;
+      enemies = [];
+      projectiles = [];
+      const banner = document.getElementById('bossBanner');
+      if (banner) banner.classList.add('hidden');
+      const statsAfter = getEffectiveStats();
+      hero.x = HERO_FIXED_X;
+      hero.facing = 1;
+      hero.maxHp = statsAfter.maxHp;
+      hero.hp = statsAfter.maxHp;
+      hero.shield = 0;
+      hero.holyHitCount = 0;
+
+      audio.playSkill();
+      saveGame();
+      updateUI();
+      renderPrestigeModal();
+      displayToast(`환생 완료! 별의 정수 +${formatNumber(reward)} 획득!`);
+    }
+
     function getEffectiveStats() {
       // 1. Base from stats levels
       let baseAtk = 10 + (game.stats.atk - 1) * 6;
@@ -1940,6 +2146,13 @@
           const lvl = game.relics.relic_holy_grail.level;
           baseRegen *= (1 + (0.35 + (lvl - 1) * 0.25));
         }
+      }
+
+      // 4. Prestige Permanent Upgrades (영구 적용)
+      if (game.prestige && game.prestige.upgrades) {
+        const pu = game.prestige.upgrades;
+        if (pu.finalDmg > 0) baseAtk *= (1 + pu.finalDmg * 0.15);
+        if (pu.maxHpMult > 0) baseMaxHp *= (1 + pu.maxHpMult * 0.20);
       }
 
       // Combat Power
@@ -3683,6 +3896,9 @@
 
     // Apply Damage to Monster
     function applyDamageToMonster(m, damage, isCrit = false) {
+      if (m && m.isBoss && game.prestige && game.prestige.upgrades && game.prestige.upgrades.bossDmg > 0) {
+        damage = Math.floor(damage * (1 + game.prestige.upgrades.bossDmg * 0.20));
+      }
       m.hp -= damage;
       m.hurtTime = 0.12;
       spawnDamageText(m.x, m.y - 15, damage, isCrit, false);
@@ -3725,7 +3941,8 @@
         }
       }
       const rawGold = (m.goldReward && !isNaN(m.goldReward) && m.goldReward > 0) ? m.goldReward : 10;
-      const finalGoldReward = Math.floor(rawGold * Math.max(1.0, relicGoldMult));
+      const pGoldMult = (game.prestige && game.prestige.upgrades && game.prestige.upgrades.goldMult > 0) ? (1 + game.prestige.upgrades.goldMult * 0.25) : 1.0;
+      const finalGoldReward = Math.floor(rawGold * Math.max(1.0, relicGoldMult) * pGoldMult);
       const finalGemReward = (m.gemReward && !isNaN(m.gemReward) && m.gemReward > 0) ? Math.floor(m.gemReward * relicGemMult) : 0;
 
       if (typeof game.gold !== 'number' || isNaN(game.gold) || !isFinite(game.gold)) {
@@ -3988,7 +4205,8 @@
           if (m.attackCooldown <= 0) {
             m.attackCooldown = 1.2;
             const rClockLvl = (game.relics && game.relics.relic_chrono_clock) ? game.relics.relic_chrono_clock.level : 0;
-            const dmgReduceRatio = Math.min(80, getChronoClockStats(rClockLvl).dmgReducePct) / 100;
+            const pDmgReduce = (game.prestige && game.prestige.upgrades && game.prestige.upgrades.dmgReduce > 0) ? (game.prestige.upgrades.dmgReduce * 2) : 0;
+            const dmgReduceRatio = Math.min(80, getChronoClockStats(rClockLvl).dmgReducePct + pDmgReduce) / 100;
             let rawMDmg = m.atk * (0.8 + Math.random() * 0.4);
             if (dmgReduceRatio > 0) {
               rawMDmg *= (1 - dmgReduceRatio);
@@ -4549,6 +4767,7 @@
       }
 
       // 3. Render active tab view
+      updatePrestigeBarUI();
       renderStatsTab();
       if (document.getElementById('detailedStatsModal') && !document.getElementById('detailedStatsModal').classList.contains('hidden')) {
         renderDetailedStats();
@@ -6810,6 +7029,27 @@
     document.addEventListener('fullscreenchange', updateFullscreenIcons);
     document.addEventListener('webkitfullscreenchange', updateFullscreenIcons);
 
+    // Prestige Modal Listeners
+    const openPrestigeModal = () => {
+      renderPrestigeModal();
+      const m = document.getElementById('prestigeModal');
+      if (m) m.classList.remove('hidden');
+    };
+    const closePrestigeModal = () => {
+      const m = document.getElementById('prestigeModal');
+      if (m) m.classList.add('hidden');
+    };
+    const btnOpenPU = document.getElementById('btnOpenPrestigeUpgrades');
+    const btnOpenRb = document.getElementById('btnOpenRebirth');
+    const btnClosePM = document.getElementById('btnClosePrestigeModal');
+    const btnClosePMB = document.getElementById('btnClosePrestigeModalBottom');
+    const btnConfirmP = document.getElementById('btnConfirmPrestige');
+    if (btnOpenPU) btnOpenPU.addEventListener('click', openPrestigeModal);
+    if (btnOpenRb) btnOpenRb.addEventListener('click', openPrestigeModal);
+    if (btnClosePM) btnClosePM.addEventListener('click', closePrestigeModal);
+    if (btnClosePMB) btnClosePMB.addEventListener('click', closePrestigeModal);
+    if (btnConfirmP) btnConfirmP.addEventListener('click', performPrestige);
+
     // Start Game
     window.onload = () => {
       loadGame();
@@ -6818,5 +7058,52 @@
       requestAnimationFrame(gameLoop);
     };
   </script>
+  <!-- ========================================== -->
+  <!-- PRESTIGE (환생 & 영구 강화) MODAL -->
+  <!-- ========================================== -->
+  <div id="prestigeModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="pixel-box w-full max-w-md max-h-[88dvh] flex flex-col border-purple-400/45 overflow-hidden">
+      <div class="px-3.5 py-2.5 bg-gradient-to-r from-indigo-950 via-purple-950 to-fuchsia-950 border-b border-white/10 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg>
+          <div>
+            <div class="text-sm font-black text-amber-200 leading-tight">환생 & 별의 정수</div>
+            <div class="text-[10px] text-purple-200/80">영구 강화는 환생해도 초기화되지 않습니다</div>
+          </div>
+        </div>
+        <button id="btnClosePrestigeModal" class="pixel-btn px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">✕</button>
+      </div>
+      <div class="p-3 overflow-y-auto flex-1 flex flex-col gap-3">
+        <div class="pixel-box p-3 border-amber-400/35 bg-gradient-to-b from-purple-950/70 to-[#130d24] flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-bold">보유 별의 정수</span>
+            <span id="modalPrestigeEssence" class="text-base font-black text-amber-300 font-mono">0</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-slate-300">현재 스테이지 <b id="modalPrestigeStage" class="text-cyan-300 font-mono">STAGE 1</b></span>
+            <span class="text-purple-200">누적 환생 <b id="modalPrestigeCount" class="text-amber-200 font-mono">0회</b></span>
+          </div>
+          <div class="text-[10px] text-slate-300/90 bg-black/30 rounded-lg p-2 border border-white/10 leading-relaxed">
+            <div class="text-rose-300 font-bold">초기화: 현재 스테이지(1층), 골드, 기본 스탯 레벨</div>
+            <div class="text-emerald-300 font-bold">유지: 장비, 각성, 유물, 스킬, 보석, 업적, 최고 기록</div>
+          </div>
+          <button id="btnConfirmPrestige" class="pixel-btn w-full py-2.5 bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-slate-950 font-black text-xs">
+            환생하기 (+0 별의 정수 획득)
+          </button>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="text-[11px] font-extrabold text-purple-200 flex items-center justify-between px-0.5">
+            <span>영구 강화 (별의 정수 사용)</span>
+            <span class="text-[9px] text-slate-400 font-normal">즉시 적용 · 영구 유지</span>
+          </div>
+          <div id="prestigeUpgradesList" class="flex flex-col gap-2"></div>
+        </div>
+      </div>
+      <div class="p-2.5 border-t border-white/10 bg-[#0d091a] shrink-0">
+        <button id="btnClosePrestigeModalBottom" class="pixel-btn w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs">닫기</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
