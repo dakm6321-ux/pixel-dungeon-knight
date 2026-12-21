@@ -1986,6 +1986,7 @@
             else {
               game.pets[k].level = Math.max(0, Number(game.pets[k].level) || 0);
               game.pets[k].count = Math.max(0, Number(game.pets[k].count) || 0);
+              game.pets[k].awake = Math.max(0, Number(game.pets[k].awake) || 0);
             }
           });
           game.equippedPet = (parsed.equippedPet && game.pets[parsed.equippedPet] && game.pets[parsed.equippedPet].level > 0) ? parsed.equippedPet : null;
@@ -2334,9 +2335,14 @@
     function getPetUpgradeNeed(lvl) {
       return Math.max(1, Math.min(25, 2 + Math.floor(lvl / 3)));
     }
-    function getPetOwnedValue(cfg, lvl) {
+    function getPetAwakeNeed(awake) {
+      return Math.max(1, (Number(awake) || 0) + 1); // 1각성=1, 2각성=2, 3각성=3...
+    }
+    function getPetOwnedValue(cfg, lvl, awake = 0) {
       if (!lvl || lvl <= 0) return 0;
-      return cfg.ownedBase + (lvl - 1) * cfg.ownedPerLv;
+      const base = cfg.ownedBase + (lvl - 1) * cfg.ownedPerLv;
+      const awakeMult = 1 + (Math.max(0, Number(awake) || 0) * 0.20); // 각성당 +20%
+      return Math.round(base * awakeMult);
     }
     function getTotalPetBonuses() {
       const bonus = { atkMult: 0, hpRegen: 0, goldMult: 0, critDmg: 0, bossDmg: 0, dmgReduce: 0 };
@@ -2344,7 +2350,7 @@
       PETS_DATA.forEach(cfg => {
         const st = game.pets[cfg.key];
         if (!st || st.level <= 0) return;
-        const ownedVal = getPetOwnedValue(cfg, st.level);
+        const ownedVal = getPetOwnedValue(cfg, st.level, st.awake || 0);
         const mult = (game.equippedPet === cfg.key) ? cfg.equipMult : 1.0;
         const total = ownedVal * mult;
         if (cfg.stat === 'phoenix') {
@@ -2451,6 +2457,7 @@
         if (st.level > 0) {
           ownedCount++;
           if (st.level < PET_MAX_LEVEL && st.count >= getPetUpgradeNeed(st.level)) anyUpgradeable = true;
+          else if (st.level >= PET_MAX_LEVEL && st.count >= getPetAwakeNeed(st.awake || 0)) anyUpgradeable = true;
         }
       });
       const cntEl = document.getElementById('txtPetCountBadge');
@@ -2467,9 +2474,10 @@
         const unlocked = st.level > 0;
         const isEq = game.equippedPet === cfg.key;
         const isMax = st.level >= PET_MAX_LEVEL;
-        const need = getPetUpgradeNeed(st.level);
-        const canUp = unlocked && !isMax && st.count >= need;
-        const ownedVal = getPetOwnedValue(cfg, Math.max(1, st.level));
+        const awake = Math.max(0, Number(st.awake) || 0);
+        const need = isMax ? getPetAwakeNeed(awake) : getPetUpgradeNeed(st.level);
+        const canUp = unlocked && (st.count >= need);
+        const ownedVal = getPetOwnedValue(cfg, Math.max(1, st.level), awake);
         html += `
           <div class="pixel-box p-2 flex items-center justify-between gap-2 ${isEq ? 'border-amber-400/80 bg-[#1f1e36]' : 'border-white/10 bg-[#111524]'} ${unlocked ? '' : 'opacity-55'}">
             <div class="flex items-center gap-2 min-w-0">
@@ -2479,16 +2487,17 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-extrabold truncate" style="color:${tier.color};">${cfg.name}</span>
-                  <span class="text-[9px] font-mono text-slate-300">${unlocked ? (isMax ? 'MAX' : `Lv.${st.level}`) : '미보유'}</span>
+                  <span class="text-[9px] font-mono text-slate-300">${unlocked ? (isMax ? 'Lv.50' : `Lv.${st.level}`) : '미보유'}</span>
+                  ${awake > 0 ? `<span class="text-[9px] font-black text-amber-300 bg-amber-500/20 border border-amber-400/40 px-1 rounded font-mono">★${awake}각성</span>` : ''}
                 </div>
                 <div class="text-[9px] text-emerald-300 truncate">보유: ${cfg.ownedDesc(ownedVal)} <span class="text-amber-300">(장착 ×${cfg.equipMult})</span></div>
-                <div class="text-[9px] text-slate-400 truncate">${cfg.actionDesc(Math.max(1, st.level))}</div>
+                <div class="text-[9px] text-slate-400 truncate">${cfg.actionDesc(Math.max(1, st.level) + awake)}</div>
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               ${unlocked ? `
                 <button class="btn-pet-equip pixel-btn px-2 py-1 text-[9px] font-extrabold ${isEq ? 'bg-amber-500 text-slate-950' : 'bg-slate-700 hover:bg-slate-600 text-white'}" data-key="${cfg.key}">${isEq ? '해제' : '장착'}</button>
-                <button class="btn-pet-up pixel-btn px-2 py-1 text-[9px] font-extrabold ${canUp ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500'}" data-key="${cfg.key}" ${canUp ? '' : 'disabled'}>${isMax ? 'MAX' : `강화 ${st.count}/${need}`}</button>
+                <button class="btn-pet-up pixel-btn px-2 py-1 text-[9px] font-extrabold ${isMax ? (canUp ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950' : 'bg-slate-800 text-slate-500') : (canUp ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500')}" data-key="${cfg.key}" ${canUp ? '' : 'disabled'}>${isMax ? `각성 ${formatNumber(st.count)}/${formatNumber(need)}` : `강화 ${formatNumber(st.count)}/${formatNumber(need)}`}</button>
               ` : `<span class="text-[9px] text-slate-500 px-2">소환 필요</span>`}
             </div>
           </div>`;
@@ -2509,11 +2518,21 @@
         btn.addEventListener('click', () => {
           const k = btn.dataset.key;
           const st = game.pets && game.pets[k];
-          if (!st || st.level <= 0 || st.level >= PET_MAX_LEVEL) return;
-          const need = getPetUpgradeNeed(st.level);
-          if (st.count < need) return;
-          st.count -= need;
-          st.level++;
+          if (!st || st.level <= 0) return;
+          if (st.level < PET_MAX_LEVEL) {
+            const need = getPetUpgradeNeed(st.level);
+            if (st.count < need) return;
+            st.count -= need;
+            st.level++;
+          } else {
+            const curAwake = Math.max(0, Number(st.awake) || 0);
+            const need = getPetAwakeNeed(curAwake);
+            if (st.count < need) return;
+            st.count -= need;
+            st.awake = curAwake + 1;
+            const cfg = PETS_DATA.find(x => x.key === k);
+            displayToast(`${cfg ? cfg.name : '펫'} ★${st.awake}각성 완료! (효과 +${st.awake * 20}%)`);
+          }
           audio.playUpgrade();
           saveGame();
           updateUI();
@@ -2524,11 +2543,13 @@
     function upgradeAllPets() {
       if (!game.pets) return;
       let totalLevelsGained = 0;
+      let totalAwakeGained = 0;
       let petsUpgraded = 0;
       PETS_DATA.forEach(cfg => {
         const st = game.pets[cfg.key];
-        if (!st || st.level <= 0 || st.level >= PET_MAX_LEVEL) return;
+        if (!st || st.level <= 0) return;
         let gained = 0;
+        let awakeGained = 0;
         while (st.level < PET_MAX_LEVEL) {
           const need = getPetUpgradeNeed(st.level);
           if ((st.count || 0) >= need) {
@@ -2539,18 +2560,35 @@
             break;
           }
         }
-        if (gained > 0) {
+        if (st.level >= PET_MAX_LEVEL) {
+          st.awake = Math.max(0, Number(st.awake) || 0);
+          while (true) {
+            const need = getPetAwakeNeed(st.awake);
+            if ((st.count || 0) >= need) {
+              st.count -= need;
+              st.awake++;
+              awakeGained++;
+            } else {
+              break;
+            }
+          }
+        }
+        if (gained > 0 || awakeGained > 0) {
           petsUpgraded++;
           totalLevelsGained += gained;
+          totalAwakeGained += awakeGained;
         }
       });
-      if (totalLevelsGained > 0) {
+      if (totalLevelsGained > 0 || totalAwakeGained > 0) {
         audio.playUpgrade();
         saveGame();
         updateUI();
-        displayToast(`펫 일괄 강화 완료! (${petsUpgraded}종 / 총 +${totalLevelsGained}레벨)`);
+        const parts = [];
+        if (totalLevelsGained > 0) parts.push(`+${totalLevelsGained}레벨`);
+        if (totalAwakeGained > 0) parts.push(`+${totalAwakeGained}각성`);
+        displayToast(`펫 일괄 강화/각성 완료! (${petsUpgraded}종 / ${parts.join(', ')})`);
       } else {
-        displayToast('강화 가능한 펫 조각이 부족합니다.');
+        displayToast('강화 또는 각성할 펫 조각이 부족합니다.');
       }
     }
 
@@ -4757,7 +4795,7 @@
           if (petActionTimer <= 0) {
             petActionTimer = pCfg.actionCd;
             petCastAnim = 1.0;
-            const lv = pSt.level;
+            const lv = pSt.level + Math.max(0, Number(pSt.awake) || 0);
             const px = hero.x - 44;
             const py = hero.y - 42;
             if (pCfg.key === 'pet_fairy') {
@@ -5687,7 +5725,7 @@
         <div class="pixel-box p-2 bg-gradient-to-b from-[#11242b] to-[#0d1620] border border-emerald-400/35 flex flex-col gap-1.5">
           <div class="text-[11px] font-extrabold text-emerald-300 border-b border-emerald-500/25 pb-1 flex items-center justify-between">
             <span>동행 펫 & 보유 효과</span>
-            <span class="text-[9px] font-mono text-amber-300">${eqP ? `${eqP.name} Lv.${eqSt ? eqSt.level : 1}` : '미장착'}</span>
+            <span class="text-[9px] font-mono text-amber-300">${eqP ? `${eqP.name} Lv.${eqSt ? eqSt.level : 1}${eqSt && eqSt.awake > 0 ? ` ★${eqSt.awake}각성` : ''}` : '미장착'}</span>
           </div>
           <div class="grid grid-cols-2 gap-1.5 text-[10px]">
             <div class="bg-[#0e1a22] p-1.5 rounded border border-emerald-500/20 flex items-center justify-between">
