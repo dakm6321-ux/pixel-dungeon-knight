@@ -28,121 +28,109 @@
       overflow: hidden;
       overscroll-behavior: none;
       -webkit-overflow-scrolling: touch;
-      background-color: #07050d;
-      color: #e2e8f0;
-      font-family: 'Noto Sans KR', sans-serif;
-      image-rendering: auto;
+      background: radial-gradient(circle at 50% 0%, #1c1338 0%, #0a0714 55%, #05030a 100%);
+      color: #f1f5f9;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
-    /* Pixel border utilities */
+    /* Modern Glassmorphism Card (preserves .pixel-box class hook) */
     .pixel-box {
-      border: 3px solid #2d2645;
-      box-shadow: 
-        inset 2px 2px 0px rgba(255, 255, 255, 0.15),
-        inset -2px -2px 0px rgba(0, 0, 0, 0.5),
-        0 4px 6px -1px rgba(0, 0, 0, 0.6);
-      background: #171326;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: linear-gradient(180deg, rgba(30, 24, 54, 0.88) 0%, rgba(17, 13, 33, 0.94) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 8px 20px -8px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
+    /* Sleek Tactile Gradient Button (preserves .pixel-btn class hook) */
     .pixel-btn {
       position: relative;
-      border: 2px solid #000;
-      box-shadow: 
-        inset 2px 2px 0px rgba(255, 255, 255, 0.25),
-        inset -2px -2px 0px rgba(0, 0, 0, 0.4),
-        0 3px 0px #0b0914;
-      transition: transform 0.05s, box-shadow 0.05s;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 4px 10px -2px rgba(0, 0, 0, 0.55);
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 6px 14px -2px rgba(0, 0, 0, 0.65);
     }
     .pixel-btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 
-        inset 2px 2px 0px rgba(0, 0, 0, 0.4),
-        inset -2px -2px 0px rgba(255, 255, 255, 0.1),
-        0 1px 0px #0b0914;
+      transform: scale(0.96) translateY(1px);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.35),
+        0 1px 4px rgba(0, 0, 0, 0.5);
     }
     .pixel-btn:disabled {
-      opacity: 0.45;
+      opacity: 0.42;
       cursor: not-allowed;
-      filter: grayscale(0.8);
+      filter: grayscale(0.75);
     }
+    /* Modern Tab Active State */
     .pixel-tab-active {
-      background: #3b2d66 !important;
-      border-color: #f6c854 !important;
-      color: #ffd700 !important;
-      box-shadow: inset 0 2px 0 #ffd700, 0 0 8px rgba(255, 215, 0, 0.4);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0.03) 100%) !important;
+      border-bottom-color: #fbbf24 !important;
+      color: #fde047 !important;
+      box-shadow: inset 0 -2px 0 #fbbf24, 0 -6px 18px -6px rgba(251, 191, 36, 0.4);
     }
-    /* Custom scrollbars */
+    /* Sleek Rounded Scrollbars */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #0f0c1b;
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #362a5c;
-      border-radius: 2px;
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #503d85;
+      background: rgba(167, 139, 250, 0.55);
     }
-    /* Toast animation */
+    /* Smooth Toast Animation */
     @keyframes toastFade {
-      0% { opacity: 0; transform: translate(-50%, -6px) scale(0.95); }
-      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      80% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      0% { opacity: 0; transform: translate(-50%, -10px) scale(0.94); }
+      14% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -8px) scale(0.95); }
     }
     .toast-anim {
-      animation: toastFade 1.5s forwards;
+      animation: toastFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    /* Tier Colors */
-    .tier-1 { color: #94a3b8; border-color: #475569; } /* 일반 */
-    .tier-2 { color: #4ade80; border-color: #16a34a; } /* 고급 */
-    .tier-3 { color: #38bdf8; border-color: #0284c7; } /* 희귀 */
-    .tier-4 { color: #c084fc; border-color: #9333ea; } /* 영웅 */
-    .tier-5 { color: #facc15; border-color: #ca8a04; } /* 전설 */
-    .tier-6 { color: #f43f5e; border-color: #e11d48; } /* 신화 */
-    .tier-7 { color: #22d3ee; border-color: #ec4899; animation: rainbowGlow 2s infinite alternate; } /* 초월 */
-    
-    @keyframes rainbowGlow {
-      0% { text-shadow: 0 0 6px #ec4899; }
-      50% { text-shadow: 0 0 10px #38bdf8; }
-      100% { text-shadow: 0 0 6px #facc15; }
-    }
+    /* Modern Tier Palette */
+    .tier-1 { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.45); } /* 일반 */
+    .tier-2 { color: #4ade80; border-color: rgba(74, 222, 128, 0.55); } /* 고급 */
+    .tier-3 { color: #38bdf8; border-color: rgba(56, 189, 248, 0.6); } /* 희귀 */
+    .tier-4 { color: #c084fc; border-color: rgba(192, 132, 252, 0.65); } /* 영웅 */
+    .tier-5 { color: #facc15; border-color: rgba(250, 204, 21, 0.72); } /* 전설 */
+    .tier-6 { color: #fb7185; border-color: rgba(244, 63, 94, 0.75); } /* 신화 */
+    .tier-7 { color: #22d3ee; border-color: rgba(236, 72, 153, 0.85); animation: rainbowGlow 2s infinite alternate; } /* 초월 */
 
+    @keyframes rainbowGlow {
+      0% { text-shadow: 0 0 8px rgba(236, 72, 153, 0.85); }
+      50% { text-shadow: 0 0 12px rgba(56, 189, 248, 0.9); }
+      100% { text-shadow: 0 0 8px rgba(250, 204, 21, 0.85); }
+    }
     #gameCanvas {
       image-rendering: auto;
-    }
-    /* Enhanced RPG UI Polish */
-    .pixel-box {
-      border: 2px solid #352b54;
-      box-shadow:
-        inset 1px 1px 0px rgba(255, 255, 255, 0.14),
-        inset -2px -2px 0px rgba(0, 0, 0, 0.55),
-        0 6px 14px -3px rgba(0, 0, 0, 0.72);
-      background: linear-gradient(180deg, #1b162e 0%, #141024 100%);
-    }
-    .pixel-btn {
-      position: relative;
-      border: 2px solid #090710;
-      box-shadow:
-        inset 1px 1px 0px rgba(255, 255, 255, 0.28),
-        inset -2px -2px 0px rgba(0, 0, 0, 0.45),
-        0 3px 0px #090710;
-      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
-    }
-    .pixel-btn:hover:not(:disabled) {
-      filter: brightness(1.08);
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
     }
     .animate-float-slow {
-      animation: floatSlow 2.8s ease-in-out infinite;
+      animation: floatSlow 3s ease-in-out infinite;
     }
     @keyframes titleGlow {
-      0%, 100% { text-shadow: 0 2px 0 #78350f, 0 0 12px rgba(250, 204, 21, 0.45); }
-      50% { text-shadow: 0 2px 0 #78350f, 0 0 22px rgba(250, 204, 21, 0.8); }
+      0%, 100% { text-shadow: 0 2px 10px rgba(250, 204, 21, 0.35), 0 0 24px rgba(245, 158, 11, 0.25); }
+      50% { text-shadow: 0 2px 14px rgba(250, 204, 21, 0.65), 0 0 34px rgba(245, 158, 11, 0.45); }
     }
     .title-glow {
       animation: titleGlow 3s ease-in-out infinite;
@@ -155,8 +143,8 @@
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 40%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0));
+      height: 45%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0));
       pointer-events: none;
     }
   </style>
@@ -251,7 +239,7 @@
     <!-- ========================================== -->
     <!-- 1. TOP HEADER: Currencies & Stage Navigator -->
     <!-- ========================================== -->
-    <header class="p-2 sm:p-3 bg-[#19142b] border-b-2 border-[#2e234e] flex flex-col gap-2 shrink-0 z-20">
+    <header class="p-2 sm:p-3 bg-gradient-to-b from-[#161129]/95 to-[#0f0b1f]/95 backdrop-blur-md border-b border-white/10 flex flex-col gap-2 shrink-0 z-20 shadow-[0_6px_24px_-8px_rgba(0,0,0,0.8)]">
       
       <!-- Top Row: Game Title & Settings / Sound & Stats Summary (Strictly nowrap) -->
       <div class="flex items-center justify-between gap-1 text-xs overflow-hidden">
@@ -285,24 +273,24 @@
       <!-- Second Row: Currencies Display -->
       <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-xs">
         <!-- Gold -->
-        <div class="pixel-box px-2 py-1 flex items-center justify-between bg-[#1f1936]">
+        <div class="pixel-box px-2.5 py-1.5 flex items-center justify-between border-amber-400/20 bg-gradient-to-r from-amber-500/10 to-[#18132b]/90">
           <span class="text-amber-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 골드</span>
           <span id="txtGold" class="font-extrabold text-amber-300 text-xs sm:text-sm">0</span>
         </div>
         <!-- Gems -->
-        <div class="pixel-box px-2 py-1 flex items-center justify-between bg-[#1f1936]">
+        <div class="pixel-box px-2.5 py-1.5 flex items-center justify-between border-cyan-400/20 bg-gradient-to-r from-cyan-500/10 to-[#18132b]/90">
           <span class="text-cyan-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보석</span>
           <span id="txtGems" class="font-extrabold text-cyan-300 text-xs sm:text-sm">0</span>
         </div>
         <!-- Combat Power (CP) -->
-        <div class="pixel-box px-2 py-1 flex items-center justify-between bg-[#1f1936]">
+        <div class="pixel-box px-2.5 py-1.5 flex items-center justify-between border-rose-400/20 bg-gradient-to-r from-rose-500/10 to-[#18132b]/90">
           <span class="text-rose-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg> 전투력</span>
           <span id="txtCombatPower" class="font-extrabold text-rose-300 text-xs sm:text-sm">100</span>
         </div>
       </div>
 
       <!-- Third Row: Stage Selector & Boss Status -->
-      <div class="flex items-center justify-between bg-[#140f24] px-2 py-1.5 rounded border border-[#332654]">
+      <div class="flex items-center justify-between bg-white/[0.04] px-2.5 py-1.5 rounded-xl border border-white/10 shadow-inner">
         <!-- Stage Stepper (can select up to highest cleared stage, Clickable for All Stages Modal) -->
         <div class="flex items-center gap-1 sm:gap-2">
           <button id="btnPrevStage" class="pixel-btn bg-[#3b2a59] hover:bg-[#503a7a] text-yellow-300 font-bold px-2 py-0.5 text-xs rounded" title="이전 스테이지 예약 (라운드 종료 후 전환)">
@@ -352,24 +340,26 @@
       
       <!-- Canvas itself -->
       <canvas id="gameCanvas" width="480" height="270" class="w-full h-full object-contain bg-[#110e1c] cursor-crosshair"></canvas>
+      <!-- Soft Atmospheric Vignette -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/45"></div>
 
       <!-- Overlay HUD inside Battlefield -->
       <div class="absolute top-2 left-2 pointer-events-none flex flex-col gap-1 z-10 text-[10px] sm:text-xs">
         <!-- Hero HP Bar -->
-        <div class="bg-[#100b21]/80 backdrop-blur-sm p-1.5 rounded border border-[#3b2a59] flex flex-col gap-0.5 w-36 sm:w-44 shadow-lg">
+        <div class="bg-[#0c0918]/75 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-white/15 flex flex-col gap-1 w-40 sm:w-48 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.85)]">
           <div class="flex justify-between items-center text-slate-200 font-bold">
             <span class="flex items-center gap-1"><svg class="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 용사 체력</span>
             <span id="txtHeroHp" class="text-emerald-400">100/100</span>
           </div>
-          <div class="w-full h-2.5 bg-[#251b3d] rounded overflow-hidden border border-[#433168]">
-            <div id="barHeroHp" class="h-full bg-gradient-to-r from-red-600 via-emerald-500 to-green-400 transition-all duration-150" style="width: 100%"></div>
+          <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-white/10">
+            <div id="barHeroHp" class="h-full hp-bar-shine bg-gradient-to-r from-emerald-600 via-emerald-400 to-teal-300 rounded-full transition-all duration-150" style="width: 100%"></div>
           </div>
         </div>
       </div>
 
       <!-- Boss Banner (Shown during boss battles) -->
       <div id="bossBanner" class="hidden absolute top-2 right-2 pointer-events-none z-10 flex flex-col gap-1 w-36 sm:w-44 text-[10px]">
-        <div class="bg-red-950/80 backdrop-blur-sm p-1.5 rounded border border-red-600 flex flex-col gap-0.5 shadow-lg">
+        <div class="bg-rose-950/80 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-rose-500/50 flex flex-col gap-1 shadow-[0_8px_24px_-6px_rgba(225,29,72,0.5)]">
           <div class="flex justify-between items-center text-red-200 font-bold">
             <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 4l2.5 7L19 7l2 9H3z"/></svg> <span id="txtBossName">보스</span></span>
             <span id="txtBossTimer" class="text-yellow-400 font-mono">30s</span>
@@ -391,7 +381,7 @@
       </div>
 
       <!-- Tap Damage hint -->
-      <div class="absolute bottom-2 left-2 z-10 pointer-events-none text-[9px] text-slate-400/80 bg-black/40 px-1.5 py-0.5 rounded">
+      <div class="absolute bottom-2 left-2 z-10 pointer-events-none text-[9px] text-slate-200/80 bg-black/45 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded-full">
         화면을 탭하여 직접 타격!
       </div>
     </main>
@@ -399,10 +389,10 @@
     <!-- ========================================== -->
     <!-- 3. BOTTOM: TABS AND SYSTEM PANELS (Self-contained Internal Scroll) -->
     <!-- ========================================== -->
-    <section class="flex-1 min-h-0 flex flex-col bg-[#141024] border-t-2 border-[#2b2247] z-10 overflow-hidden">
+    <section class="flex-1 min-h-0 flex flex-col bg-gradient-to-b from-[#120d24] to-[#0b0816] border-t border-white/10 z-10 overflow-hidden">
       
       <!-- Tab Navigation Buttons (6 Columns with Relics) -->
-      <nav class="grid grid-cols-6 bg-[#0e0a1a] border-b-2 border-[#2b2247] text-xs font-bold shrink-0">
+      <nav class="grid grid-cols-6 bg-[#0b0818]/95 backdrop-blur-md border-b border-white/10 text-xs font-bold shrink-0">
         <button data-tab="stats" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors pixel-tab-active">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" fill="currentColor"/><rect x="11" y="8" width="3" height="9" fill="currentColor"/><rect x="16" y="5" width="3" height="12" fill="currentColor"/></svg>
           <span class="text-[9px] sm:text-[10px]">스텟</span>
@@ -744,7 +734,7 @@
     <div id="itemDetailCard" class="pixel-box w-full max-w-xs sm:max-w-sm bg-[#1b1533] p-4 flex flex-col gap-3 border-2 border-yellow-500 shadow-2xl relative">
       <div class="flex justify-between items-start border-b border-[#362758] pb-2">
         <div class="flex items-center gap-2.5">
-          <span id="detailItemIcon" class="text-2xl sm:text-3xl p-1.5 bg-[#120d24] rounded-lg border border-[#3b2b5c]"></span>
+          <span id="detailItemIcon" class="inline-flex items-center justify-center w-10 h-10 p-1.5 bg-[#120d24] rounded-lg border border-[#3b2b5c] shrink-0"></span>
           <div>
             <div id="detailItemName" class="font-extrabold text-sm sm:text-base text-yellow-300">[고급] 기사의 검</div>
             <div id="detailItemTier" class="text-[10px] text-slate-400 mt-0.5">고급 등급 무기 (보유: 1개)</div>
@@ -1872,322 +1862,802 @@
       ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
     }
 
-    // Draw 2D SD Vector Knight (Cute 2.5-head Chibi Proportions, Smooth Outlines, Gradients & Joint Animation)
+    // Draw 2D SD Moe Anime Knight (High-Detail Chibi Craftsmanship & Fluid Procedural Motion)
     function drawKnight(x, y, facing, frame, isHurt, hasShield, isBerserk) {
       ctx.save();
       ctx.translate(Math.floor(x), Math.floor(y));
 
-      // Soft Ground Shadow
+      const isMoving = hero.isMoving;
+      const isAttacking = (hero.attackDuration > 0 && hero.attackTimer > 0);
+      const slashProg = isAttacking ? Math.max(0, Math.min(1, 1.0 - (hero.attackTimer / hero.attackDuration))) : 0;
+      const comboFlip = (Math.floor(hero.frame / 18) % 2) === 1;
+
+      const runCycle = frame * 0.65;
+      const idleCycle = frame * 0.20;
+      const bob = isMoving
+        ? -Math.abs(Math.sin(runCycle)) * 4.4
+        : Math.sin(idleCycle) * 1.5;
+      const squashX = isMoving
+        ? 1.0 + Math.cos(runCycle * 2) * 0.042
+        : (isAttacking && slashProg > 0.22 && slashProg < 0.56 ? 1.075 : 1.0);
+      const squashY = 1.0 / squashX;
+
+      // Ground Contact Shadow + Soft Rim Glow
+      const shadowScale = Math.max(0.75, 1.0 + bob * 0.032);
       ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
       ctx.beginPath();
-      ctx.ellipse(0, 3, 17, 5.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 3, 19 * shadowScale, 5.5 * shadowScale, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      if (facing < 0) ctx.scale(-1, 1);
+      // Delicate Footstep Dust Puffs while Running
+      if (isMoving) {
+        for (let di = 0; di < 2; di++) {
+          const dp = ((frame * 0.9 + di * 0.5) % 1);
+          const dx = -10 - dp * 18;
+          const dy = 1 - Math.sin(dp * Math.PI) * 5;
+          ctx.fillStyle = `rgba(226, 232, 240, ${(1 - dp) * 0.35})`;
+          ctx.beginPath();
+          ctx.arc(dx, dy, 1.8 + dp * 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
-      const bob = hero.isMoving ? Math.abs(Math.sin(frame * 0.45)) * -3.0 : Math.sin(frame * 0.22) * 1.5;
-      const walkSwing = hero.isMoving ? Math.sin(frame * 0.55) * 0.45 : 0;
-      const capeWave = Math.sin(frame * 0.3) * 2.5;
+      if (facing < 0) ctx.scale(-1, 1);
 
       const wTier = (game.equipped && game.equipped.weapon) ? game.equipped.weapon.tier : 1;
       const aTier = (game.equipped && game.equipped.armor) ? game.equipped.armor.tier : 1;
 
       const bladeColors = ['#e2e8f0', '#86efac', '#7dd3fc', '#d8b4fe', '#fde047', '#fb7185', '#22d3ee'];
+      const bladeDarkColors = ['#64748b', '#16a34a', '#0284c7', '#7e22ce', '#ca8a04', '#be123c', '#0e7490'];
       const edgeColors = ['#ffffff', '#dcfce7', '#e0f2fe', '#f3e8ff', '#fef9c3', '#ffe4e6', '#ecfeff'];
-      const bladeColor = bladeColors[Math.min(bladeColors.length - 1, Math.max(0, wTier - 1))];
-      const edgeColor = edgeColors[Math.min(edgeColors.length - 1, Math.max(0, wTier - 1))];
+      const tiW = Math.min(bladeColors.length - 1, Math.max(0, wTier - 1));
+      const bladeColor = bladeColors[tiW];
+      const bladeDark = bladeDarkColors[tiW];
+      const edgeColor = edgeColors[tiW];
 
-      const armorColors = ['#64748b', '#4d7c0f', '#0284c7', '#7e22ce', '#ca8a04', '#be123c', '#0e7490'];
-      const armorLightColors = ['#cbd5e1', '#bef264', '#7dd3fc', '#e9d5ff', '#fef08a', '#fda4af', '#67e8f9'];
-      const armorColor = armorColors[Math.min(armorColors.length - 1, Math.max(0, aTier - 1))];
-      const armorLight = armorLightColors[Math.min(armorLightColors.length - 1, Math.max(0, aTier - 1))];
+      const armorColors = ['#3b82f6', '#22c55e', '#0ea5e9', '#9333ea', '#eab308', '#f43f5e', '#06b6d4'];
+      const armorDeepColors = ['#1e3a8a', '#14532d', '#0c4a6e', '#581c87', '#854d0e', '#881337', '#164e63'];
+      const armorLightColors = ['#dbeafe', '#dcfce7', '#e0f2fe', '#f3e8ff', '#fef9c3', '#ffe4e6', '#cffafe'];
+      const tiA = Math.min(armorColors.length - 1, Math.max(0, aTier - 1));
+      const armorColor = armorColors[tiA];
+      const armorDeep = armorDeepColors[tiA];
+      const armorLight = armorLightColors[tiA];
 
-      // Tier Aura (Tier 5+)
+      // Tier Aura & Orbiting Sparkles (Tier 5+)
       if (aTier >= 7 || wTier >= 7) {
-        const pulse = 0.24 + Math.sin(frame * 0.2) * 0.08;
-        const grad = ctx.createRadialGradient(0, -24, 6, 0, -24, 34);
+        const pulse = 0.25 + Math.sin(frame * 0.22) * 0.08;
+        const grad = ctx.createRadialGradient(0, -24, 6, 0, -24, 38);
         grad.addColorStop(0, `rgba(34, 211, 238, ${pulse})`);
+        grad.addColorStop(0.65, 'rgba(236, 72, 153, 0.12)');
         grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(0, -24, 34, 0, Math.PI * 2);
+        ctx.arc(0, -24, 38, 0, Math.PI * 2);
         ctx.fill();
       } else if (aTier >= 5 || wTier >= 5) {
-        const grad = ctx.createRadialGradient(0, -24, 4, 0, -24, 30);
+        const grad = ctx.createRadialGradient(0, -24, 4, 0, -24, 34);
         grad.addColorStop(0, 'rgba(250, 204, 21, 0.24)');
         grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(0, -24, 30, 0, Math.PI * 2);
+        ctx.arc(0, -24, 34, 0, Math.PI * 2);
         ctx.fill();
+      }
+      if (aTier >= 5 || wTier >= 5) {
+        for (let si = 0; si < 3; si++) {
+          const sa = frame * 0.18 + si * 2.09;
+          const sx = Math.cos(sa) * 24;
+          const sy = -25 + Math.sin(sa * 1.4) * 14;
+          ctx.fillStyle = aTier >= 7 || wTier >= 7 ? '#a5f3fc' : '#fef08a';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.3 + Math.sin(frame * 0.4 + si) * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       // Berserk Aura
       if (isBerserk) {
-        const bGrad = ctx.createRadialGradient(0, -24, 6, 0, -24, 34);
-        bGrad.addColorStop(0, 'rgba(239, 68, 68, 0.45)');
-        bGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        const bGrad = ctx.createRadialGradient(0, -24, 6, 0, -24, 38);
+        bGrad.addColorStop(0, 'rgba(244, 63, 94, 0.44)');
+        bGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
         ctx.fillStyle = bGrad;
         ctx.beginPath();
-        ctx.arc(0, -24, 34, 0, Math.PI * 2);
+        ctx.arc(0, -24, 38, 0, Math.PI * 2);
         ctx.fill();
       }
 
       // Shield Dome
       if (hasShield) {
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
         ctx.beginPath();
-        ctx.arc(0, -24, 30, 0, Math.PI * 2);
+        ctx.arc(0, -24, 33, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.85)';
+        ctx.lineWidth = 1.8;
         ctx.stroke();
       }
 
-      const outline = isHurt ? '#fecaca' : '#0f172a';
-
-      // Flowing Curved Cape (behind body)
-      const capeGrad = ctx.createLinearGradient(-16, -24 + bob, -22, 2 + bob);
-      capeGrad.addColorStop(0, '#be123c');
-      capeGrad.addColorStop(1, '#881337');
-      ctx.fillStyle = isHurt ? '#f87171' : capeGrad;
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-6, -24 + bob);
-      ctx.quadraticCurveTo(-20 - capeWave, -14 + bob, -18 - capeWave * 1.4, -2 + bob);
-      ctx.quadraticCurveTo(-11, 2 + bob, -4, -6 + bob);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Animated SD Legs
-      const drawLeg = (lx, angle) => {
-        ctx.save();
-        ctx.translate(lx, -10 + bob * 0.4);
-        ctx.rotate(angle);
-        ctx.fillStyle = isHurt ? '#fca5a5' : '#334155';
-        ctx.strokeStyle = outline;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(-4, 0, 8, 12, 3.5);
-        ctx.fill();
-        ctx.stroke();
-        // Boot highlight
-        ctx.fillStyle = isHurt ? '#fee2e2' : '#475569';
-        ctx.beginPath();
-        ctx.roundRect(-3.5, 6, 8, 6, 2.5);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-      };
-      drawLeg(-5, walkSwing);
-      drawLeg(5, -walkSwing);
-
-      // Chibi Torso with Linear Gradient
-      const torsoGrad = ctx.createLinearGradient(-10, -26 + bob, 10, -8 + bob);
-      torsoGrad.addColorStop(0, armorLight);
-      torsoGrad.addColorStop(1, armorColor);
-      ctx.fillStyle = isHurt ? '#f87171' : torsoGrad;
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.roundRect(-10, -25 + bob, 20, 17, 6);
-      ctx.fill();
-      ctx.stroke();
-
-      // Gold Chest Trim & Emblem
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.roundRect(-7, -21 + bob, 14, 3, 1.5);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(0, -14 + bob, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Rounded Shoulder Pauldron
-      ctx.fillStyle = isHurt ? '#fca5a5' : armorLight;
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(-9, -21 + bob, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Large Expressive SD Head / Helmet
-      ctx.save();
-      ctx.translate(0, bob);
-
-      // Plume Crest
-      ctx.fillStyle = '#ef4444';
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(-2, -45);
-      ctx.quadraticCurveTo(-12 - capeWave * 0.6, -54, -14 - capeWave, -44);
-      ctx.quadraticCurveTo(-8, -42, 0, -43);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Helmet Dome
-      const helmGrad = ctx.createLinearGradient(-12, -45, 12, -24);
-      helmGrad.addColorStop(0, '#f8fafc');
-      helmGrad.addColorStop(0.55, armorLight);
-      helmGrad.addColorStop(1, armorColor);
-      ctx.fillStyle = isHurt ? '#f87171' : helmGrad;
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.roundRect(-12, -45, 24, 21, 9);
-      ctx.fill();
-      ctx.stroke();
-
-      // Helmet Highlight Arc
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      ctx.beginPath();
-      ctx.ellipse(-3, -40, 6, 2.5, -0.25, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Dark Visor Opening
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.roundRect(-7, -36, 16, 8, 3);
-      ctx.fill();
-
-      // Glowing SD Eyes with Specular Sparkle
-      const eyeColor = isBerserk ? '#f87171' : '#38bdf8';
-      ctx.fillStyle = eyeColor;
-      ctx.beginPath();
-      ctx.roundRect(-4.5, -34.5, 4.5, 5, 2);
-      ctx.roundRect(2, -34.5, 4.5, 5, 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(-2.5, -33.2, 1.3, 0, Math.PI * 2);
-      ctx.arc(4, -33.2, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-
-      // Kite Shield (Left Hand)
-      ctx.save();
-      ctx.translate(-11, -15 + bob);
-      ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-5, -7);
-      ctx.lineTo(5, -7);
-      ctx.lineTo(5, 1);
-      ctx.quadraticCurveTo(0, 9, 0, 9);
-      ctx.quadraticCurveTo(-5, 1, -5, -7);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = armorLight;
-      ctx.beginPath();
-      ctx.moveTo(-3.2, -5.2);
-      ctx.lineTo(3.2, -5.2);
-      ctx.lineTo(3.2, 0.5);
-      ctx.quadraticCurveTo(0, 6.2, 0, 6.2);
-      ctx.quadraticCurveTo(-3.2, 0.5, -3.2, -5.2);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillRect(-1, -4, 2, 7.5);
-      ctx.fillRect(-2.5, -1.5, 5, 1.8);
-      ctx.restore();
-
-      // Jointed Sword Slash Animation (Right Hand)
-      let swordAngle = -0.35 + Math.sin(frame * 0.22) * 0.08;
-      let swordOffsetX = 0;
-      let showSlashArc = false;
-      let slashProg = 0;
-
-      if (hero.attackDuration > 0 && hero.attackTimer > 0) {
-        slashProg = 1.0 - (hero.attackTimer / hero.attackDuration);
-        if (slashProg < 0.28) {
-          swordAngle = -1.65;
-          swordOffsetX = -2;
-        } else if (slashProg < 0.65) {
-          swordAngle = 0.85;
-          swordOffsetX = 8;
-          showSlashArc = true;
+      // Body Lean & Combat Lunge
+      let bodyLean = isMoving ? 0.12 : Math.sin(idleCycle) * 0.018;
+      let lungeX = 0;
+      if (isHurt) {
+        bodyLean = -0.18;
+        lungeX = -3;
+      } else if (isAttacking) {
+        if (slashProg < 0.24) {
+          bodyLean = -0.14;
+          lungeX = -2.2;
+        } else if (slashProg < 0.58) {
+          bodyLean = 0.21;
+          lungeX = 6.2;
         } else {
-          swordAngle = 0.25;
-          swordOffsetX = 4;
+          bodyLean = 0.07 * (1 - slashProg);
+          lungeX = 2.5 * (1 - slashProg);
         }
       }
 
+      ctx.translate(lungeX, 0);
+      ctx.rotate(bodyLean);
+      ctx.scale(squashX, squashY);
+
+      const outline = isHurt ? '#fda4af' : '#2a1b2e';
+      const hairLight = '#fef9c3';
+      const hairBase = '#fde047';
+      const hairMid = '#f59e0b';
+      const hairShade = '#b45309';
+      const skinBase = isHurt ? '#fecdd3' : '#ffece0';
+      const skinShade = '#f6c7b6';
+
+      const capeWave = Math.sin(frame * (isMoving ? 0.56 : 0.24)) * (isMoving ? 6 : 2.3);
+      const tailWaveL = Math.sin(frame * (isMoving ? 0.65 : 0.22) - 0.9) * (isMoving ? 6.5 : 2.5);
+      const tailWaveR = Math.sin(frame * (isMoving ? 0.65 : 0.22) - 0.4) * (isMoving ? 5.2 : 2.2);
+      const legSwing = isMoving ? Math.sin(runCycle) * 0.6 : 0;
+
+      // 1. Layered Royal Cape with Gold Hem
+      const capeGrad = ctx.createLinearGradient(-4, -22 + bob, -29, 3 + bob);
+      capeGrad.addColorStop(0, armorColor);
+      capeGrad.addColorStop(1, armorDeep);
+      ctx.fillStyle = isHurt ? '#f87171' : capeGrad;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.moveTo(-4, -22 + bob);
+      ctx.quadraticCurveTo(-19 - capeWave * 0.7, -14 + bob, -28 - capeWave, 0 + bob);
+      ctx.quadraticCurveTo(-17, 3.5 + bob, -11 - capeWave * 0.4, -2.5 + bob);
+      ctx.quadraticCurveTo(-5, -8 + bob, -2, -16 + bob);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold Trim on Cape Hem
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-25.5 - capeWave, -1.5 + bob);
+      ctx.quadraticCurveTo(-16.5, 1.5 + bob, -11.5 - capeWave * 0.35, -3.5 + bob);
+      ctx.stroke();
+
+      // Helper: Detailed Tapered Twintail + Silk Ribbon with Tails
+      const drawTwintail = (tx, ty, wave, sideDir) => {
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate((isMoving ? -0.36 : -0.09) * sideDir + wave * 0.042);
+
+        // Main outer curl
+        const hGrad = ctx.createLinearGradient(0, 0, sideDir * 14, 24);
+        hGrad.addColorStop(0, hairLight);
+        hGrad.addColorStop(0.28, hairBase);
+        hGrad.addColorStop(0.75, hairMid);
+        hGrad.addColorStop(1, hairShade);
+        ctx.fillStyle = hGrad;
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 1.65;
+        ctx.beginPath();
+        ctx.moveTo(-sideDir * 1.5, 0);
+        ctx.quadraticCurveTo(sideDir * 13.5, 0.5, sideDir * 14 + wave * 0.35, 14);
+        ctx.quadraticCurveTo(sideDir * 12 + wave * 0.65, 22.5, sideDir * 4 + wave * 0.55, 25);
+        ctx.quadraticCurveTo(sideDir * 5.5 + wave * 0.35, 19, sideDir * 3 + wave * 0.2, 16);
+        ctx.quadraticCurveTo(sideDir * 0.5 + wave * 0.3, 21.5, -sideDir * 1.5 + wave * 0.25, 20.5);
+        ctx.quadraticCurveTo(-sideDir * 2.5, 12, -sideDir * 2.5, 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner strand line for volume
+        ctx.strokeStyle = 'rgba(180, 83, 9, 0.38)';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(sideDir * 3.5, 4);
+        ctx.quadraticCurveTo(sideDir * 8.5 + wave * 0.2, 11, sideDir * 6 + wave * 0.4, 20);
+        ctx.stroke();
+
+        // Glossy anime hair sheen
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.beginPath();
+        ctx.ellipse(sideDir * 5.8, 7.5, 2.1, 4.2, sideDir * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Silk ribbon tails
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 1);
+        ctx.quadraticCurveTo(sideDir * 2 + wave * 0.25, 6, sideDir * 4 + wave * 0.45, 9.5);
+        ctx.stroke();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 1);
+        ctx.quadraticCurveTo(sideDir * 2 + wave * 0.25, 6, sideDir * 4 + wave * 0.45, 9.5);
+        ctx.stroke();
+
+        // Silk bow loops
+        ctx.fillStyle = '#38bdf8';
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.ellipse(-3.6, -1.2, 3.6, 2.1, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(3.6, -1.2, 3.6, 2.1, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(0, -0.8, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      };
+
+      // 2. Back Twintail
+      drawTwintail(-10.5, -36.5 + bob, tailWaveL, -1);
+
+      // 3. Detailed Thigh-High Armored Boots & Legs
+      const drawLeg = (lx, angle) => {
+        ctx.save();
+        ctx.translate(lx, -10.5 + bob * 0.45);
+        ctx.rotate(angle);
+        // Bare thigh with soft shadow
+        ctx.fillStyle = skinBase;
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 1.55;
+        ctx.beginPath();
+        ctx.roundRect(-3.3, 0, 6.6, 6.2, 2.8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Dark thigh-high sock rim
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(-3.1, 3.6, 6.2, 2.2);
+
+        // Armored greave boot
+        const bootGrad = ctx.createLinearGradient(-3.6, 4.5, 3.8, 12.5);
+        bootGrad.addColorStop(0, armorLight);
+        bootGrad.addColorStop(0.55, armorColor);
+        bootGrad.addColorStop(1, armorDeep);
+        ctx.fillStyle = isHurt ? '#fca5a5' : bootGrad;
+        ctx.beginPath();
+        ctx.roundRect(-3.6, 4.8, 7.6, 8.2, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Knee shield diamond & gold cuff
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(0, 3.6);
+        ctx.lineTo(2.4, 5.6);
+        ctx.lineTo(0, 7.4);
+        ctx.lineTo(-2.4, 5.6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Boot highlight sheen
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(-1.2, 9.2, 1.0, 2.0, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+      drawLeg(-4.2, legSwing);
+      drawLeg(4.2, -legSwing);
+
+      // 4. Multi-Layered Frill Dress & Hip Tassets
+      // Scalloped white lace petticoat
+      ctx.fillStyle = isHurt ? '#fda4af' : '#f8fafc';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.moveTo(-9.5, -13 + bob);
+      ctx.lineTo(9.5, -13 + bob);
+      ctx.lineTo(13.5, -6.8 + bob);
+      for (let fx = 10; fx >= -10; fx -= 5) {
+        ctx.quadraticCurveTo(fx + 2.5, -3.5 + bob, fx - 2.5, -6.8 + bob);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Main armored pleated skirt
+      const skirtGrad = ctx.createLinearGradient(0, -14 + bob, 0, -7 + bob);
+      skirtGrad.addColorStop(0, armorColor);
+      skirtGrad.addColorStop(1, armorDeep);
+      ctx.fillStyle = isHurt ? '#f87171' : skirtGrad;
+      ctx.beginPath();
+      ctx.moveTo(-9, -13.8 + bob);
+      ctx.lineTo(9, -13.8 + bob);
+      ctx.lineTo(12, -8.2 + bob);
+      ctx.quadraticCurveTo(0, -6.0 + bob, -12, -8.2 + bob);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Center Gold Tabard Sash
+      ctx.fillStyle = '#fef9c3';
+      ctx.strokeStyle = '#ca8a04';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(-2.5, -13.5 + bob);
+      ctx.lineTo(2.5, -13.5 + bob);
+      ctx.lineTo(3.2, -6.5 + bob);
+      ctx.lineTo(0, -4.5 + bob);
+      ctx.lineTo(-3.2, -6.5 + bob);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold belt waist trim
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(-8.8, -14.8 + bob, 17.6, 2.6, 1.2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 5. Detailed Chibi Breastplate & Puffed Sleeves
+      const torsoGrad = ctx.createLinearGradient(-8, -23.5 + bob, 8, -13 + bob);
+      torsoGrad.addColorStop(0, '#ffffff');
+      torsoGrad.addColorStop(0.35, armorLight);
+      torsoGrad.addColorStop(1, armorColor);
+      ctx.fillStyle = isHurt ? '#f87171' : torsoGrad;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      ctx.roundRect(-7.8, -23 + bob, 15.6, 10, 4.2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Breastplate specular & collar ribbon
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath();
+      ctx.moveTo(0, -21 + bob);
+      ctx.lineTo(-4.8, -23.2 + bob);
+      ctx.lineTo(-3.5, -18.8 + bob);
+      ctx.closePath();
+      ctx.moveTo(0, -21 + bob);
+      ctx.lineTo(4.8, -23.2 + bob);
+      ctx.lineTo(3.5, -18.8 + bob);
+      ctx.closePath();
+      ctx.fill();
+      // Jeweled star brooch
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.arc(0, -20.8 + bob, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-0.5, -21.3 + bob, 0.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Puffed sleeve & delicate shoulder pauldron (left / back arm)
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(-8.5, -20.2 + bob, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = armorLight;
+      ctx.beginPath();
+      ctx.arc(-8.5, -21.4 + bob, 3.6, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Mini Cute Emblem Buckler on Left Arm
       ctx.save();
-      ctx.translate(9 + swordOffsetX, -15 + bob);
+      ctx.translate(-10.5, -14.8 + bob);
+      ctx.rotate(-legSwing * 0.25);
+      ctx.fillStyle = armorLight;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = armorColor;
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 6. Front Right Twintail
+      drawTwintail(10.5, -35.8 + bob, tailWaveR, 1);
+
+      // 7. High-Detail Moe Anime Head
+      ctx.save();
+      ctx.translate(0, bob * 1.08);
+
+      // Round soft chibi face with subtle chin contour
+      ctx.fillStyle = skinBase;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.85;
+      ctx.beginPath();
+      ctx.ellipse(0.6, -32.6, 11.8, 10.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle under-bangs forehead shading
+      ctx.fillStyle = skinShade;
+      ctx.globalAlpha = 0.35;
+      ctx.beginPath();
+      ctx.ellipse(0.5, -36.5, 9.8, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+
+      // Golden Hair Crown with Detailed Multi-Strand Bangs
+      const crownGrad = ctx.createLinearGradient(0, -45.5, 0, -28);
+      crownGrad.addColorStop(0, hairLight);
+      crownGrad.addColorStop(0.45, hairBase);
+      crownGrad.addColorStop(1, hairMid);
+      ctx.fillStyle = crownGrad;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.75;
+      ctx.beginPath();
+      ctx.arc(0, -34.8, 12.7, Math.PI * 0.90, Math.PI * 2.10);
+      // Side framing locks & multi-pointed bangs
+      ctx.lineTo(12.2, -26.5);
+      ctx.quadraticCurveTo(10.2, -29.8, 9.6, -32.8);
+      ctx.quadraticCurveTo(7.4, -36.2, 5.2, -32.6);
+      ctx.quadraticCurveTo(2.8, -37.2, 1.0, -31.6);
+      ctx.quadraticCurveTo(-1.4, -37.2, -4.0, -32.8);
+      ctx.quadraticCurveTo(-6.6, -36.0, -8.8, -32.2);
+      ctx.quadraticCurveTo(-9.6, -29.0, -11.4, -26.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Dual anime glossy hair halo arcs
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.beginPath();
+      ctx.ellipse(-3.5, -40.8, 4.8, 1.7, -0.22, 0, Math.PI * 2);
+      ctx.ellipse(4.8, -40.2, 2.2, 1.1, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cute Knightly Gold Hairband / Mini Tiara Crest
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.arc(0, -35.8, 11.4, Math.PI * 1.18, Math.PI * 1.82);
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(0.8, -48.6);
+      ctx.lineTo(2.5, -45.6);
+      ctx.lineTo(0.8, -43.8);
+      ctx.lineTo(-0.9, -45.6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Bouncy Ahoge (Cowlick)
+      const ahogeSway = Math.sin(frame * (isMoving ? 0.8 : 0.28)) * 2.8;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 3.0;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-0.8, -46.2);
+      ctx.quadraticCurveTo(-4.0 + ahogeSway * 0.55, -54.8, 3.8 + ahogeSway, -50.8);
+      ctx.stroke();
+      ctx.strokeStyle = hairBase;
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      ctx.moveTo(-0.8, -46.2);
+      ctx.quadraticCurveTo(-4.0 + ahogeSway * 0.55, -54.8, 3.8 + ahogeSway, -50.8);
+      ctx.stroke();
+
+      // Rosy Blush Cheeks with Delicate Anime Shine Lines
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.48)';
+      ctx.beginPath();
+      ctx.ellipse(-4.6, -28.4, 2.7, 1.35, 0, 0, Math.PI * 2);
+      ctx.ellipse(6.9, -28.4, 2.7, 1.35, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(-5.4, -28.0); ctx.lineTo(-4.9, -28.9);
+      ctx.moveTo(-4.2, -28.0); ctx.lineTo(-3.7, -28.9);
+      ctx.moveTo(6.1, -28.0); ctx.lineTo(6.6, -28.9);
+      ctx.moveTo(7.3, -28.0); ctx.lineTo(7.8, -28.9);
+      ctx.stroke();
+
+      // Tiny Delicate Nose Dot
+      ctx.fillStyle = 'rgba(180, 120, 100, 0.55)';
+      ctx.beginPath();
+      ctx.arc(1.2, -29.2, 0.55, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Expressive High-Detail Anime Eyes
+      const isBlinking = !isHurt && !isAttacking && ((Math.floor(frame * 0.45) % 28) === 0);
+      if (isHurt) {
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 1.75;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-5.0, -32.2); ctx.lineTo(-2.0, -30.5); ctx.lineTo(-5.0, -28.8);
+        ctx.moveTo(7.2, -32.2); ctx.lineTo(4.2, -30.5); ctx.lineTo(7.2, -28.8);
+        ctx.stroke();
+      } else if (isBlinking) {
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-2.6, -30.6, 2.3, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(4.9, -30.6, 2.3, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      } else {
+        const drawMoeEye = (ex, ey, dir) => {
+          // Sclera
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, 2.9, 3.35, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Multi-layer gradient iris
+          const irisGrad = ctx.createLinearGradient(ex, ey - 2.8, ex, ey + 2.9);
+          if (isBerserk) {
+            irisGrad.addColorStop(0, '#4c0519');
+            irisGrad.addColorStop(0.45, '#e11d48');
+            irisGrad.addColorStop(1, '#fda4af');
+          } else {
+            irisGrad.addColorStop(0, '#172554');
+            irisGrad.addColorStop(0.5, '#2563eb');
+            irisGrad.addColorStop(1, '#7dd3fc');
+          }
+          ctx.fillStyle = irisGrad;
+          ctx.beginPath();
+          ctx.ellipse(ex + 0.15, ey + 0.25, 2.15, 2.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Deep pupil
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.ellipse(ex + 0.15, ey + 0.15, 1.05, 1.35, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bright lower crescent iris glow
+          ctx.fillStyle = isBerserk ? 'rgba(255, 228, 230, 0.8)' : 'rgba(186, 230, 253, 0.85)';
+          ctx.beginPath();
+          ctx.arc(ex + 0.15, ey + 1.3, 1.35, 0.1 * Math.PI, 0.9 * Math.PI);
+          ctx.fill();
+
+          // Thick winged upper eyelash
+          ctx.strokeStyle = outline;
+          ctx.lineWidth = 2.0;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(ex, ey + 0.2, 3.2, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.lineTo(ex + dir * 3.7, ey - 2.3);
+          ctx.stroke();
+
+          // Dual sparkle catchlights
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex - 0.65, ey - 1.1, 1.1, 0, Math.PI * 2);
+          ctx.arc(ex + 0.95, ey + 1.15, 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        };
+        drawMoeEye(-2.6, -30.5, -1);
+        drawMoeEye(4.9, -30.5, 1);
+
+        // Delicate Eyebrows (furrow slightly when attacking/berserk)
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 1.05;
+        const browTilt = (isAttacking || isBerserk) ? 0.9 : -0.3;
+        ctx.beginPath();
+        ctx.moveTo(-4.8, -34.8 - browTilt * 0.5);
+        ctx.lineTo(-0.8, -34.8 + browTilt * 0.5);
+        ctx.moveTo(2.8, -34.8 + browTilt * 0.5);
+        ctx.lineTo(6.8, -34.8 - browTilt * 0.5);
+        ctx.stroke();
+      }
+
+      // Cute Expression Mouth
+      ctx.strokeStyle = '#be123c';
+      ctx.lineWidth = 1.25;
+      if (isAttacking && slashProg > 0.2 && slashProg < 0.65) {
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.arc(1.2, -26.4, 1.85, 0, Math.PI);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (isHurt) {
+        ctx.beginPath();
+        ctx.arc(1.2, -25.1, 1.5, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(1.2, -27.2, 1.9, 0.16 * Math.PI, 0.84 * Math.PI);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+
+      // 8. Ornate Winged Hero Sword & 2-Hit Combo Slash
+      let swordAngle = -0.35 + Math.sin(idleCycle) * 0.08;
+      let swordOffsetX = 0;
+      let showSlashArc = false;
+
+      if (isAttacking) {
+        if (!comboFlip) {
+          if (slashProg < 0.25) {
+            const p = slashProg / 0.25;
+            swordAngle = -0.35 - p * 1.55;
+            swordOffsetX = -2 * p;
+          } else if (slashProg < 0.62) {
+            const p = (slashProg - 0.25) / 0.37;
+            swordAngle = -1.9 + p * 3.05;
+            swordOffsetX = 8.5 * Math.sin(p * Math.PI);
+            showSlashArc = true;
+          } else {
+            const p = (slashProg - 0.62) / 0.38;
+            swordAngle = 1.15 - p * 1.5;
+            swordOffsetX = 2 * (1 - p);
+          }
+        } else {
+          if (slashProg < 0.25) {
+            const p = slashProg / 0.25;
+            swordAngle = 0.8 + p * 0.9;
+            swordOffsetX = -2 * p;
+          } else if (slashProg < 0.62) {
+            const p = (slashProg - 0.25) / 0.37;
+            swordAngle = 1.7 - p * 3.2;
+            swordOffsetX = 8.5 * Math.sin(p * Math.PI);
+            showSlashArc = true;
+          } else {
+            const p = (slashProg - 0.62) / 0.38;
+            swordAngle = -1.5 + p * 1.15;
+            swordOffsetX = 2 * (1 - p);
+          }
+        }
+      }
+
+      // Right Puffed Sleeve + Sword Hand
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(8.2, -20.0 + bob, 4.0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(9.5 + swordOffsetX, -14.8 + bob);
       ctx.rotate(swordAngle);
 
       if (wTier >= 5) {
         ctx.shadowColor = bladeColor;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 13;
       }
 
-      // Hilt & Guard
-      ctx.fillStyle = '#78350f';
+      // Jeweled Star Pommel
+      ctx.fillStyle = '#fde047';
       ctx.strokeStyle = outline;
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.roundRect(-2, 0, 4, 8, 1.5);
+      ctx.arc(0, 9.8, 2.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(0, 9.8, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Grip with wrap lines
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.roundRect(-1.8, 0, 3.6, 8, 1.4);
       ctx.fill();
       ctx.stroke();
 
+      // Winged Gold Crossguard
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
-      ctx.roundRect(-6, -2.5, 12, 3.8, 1.8);
+      ctx.moveTo(-7.5, -2.5);
+      ctx.quadraticCurveTo(-4, -0.5, 0, -2.6);
+      ctx.quadraticCurveTo(4, -0.5, 7.5, -2.5);
+      ctx.quadraticCurveTo(4.2, 2.2, 0, 0.8);
+      ctx.quadraticCurveTo(-4.2, 2.2, -7.5, -2.5);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
-
-      // Blade
+      // Guard center gem
       ctx.fillStyle = bladeColor;
       ctx.beginPath();
-      ctx.moveTo(-3.2, -2.5);
-      ctx.lineTo(-2.4, -27);
-      ctx.lineTo(0, -33);
-      ctx.lineTo(2.4, -27);
-      ctx.lineTo(3.2, -2.5);
+      ctx.arc(0, -1.0, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tapered Metallic Gradient Blade
+      const bladeGrad = ctx.createLinearGradient(-3.2, -3, 3.2, -3);
+      bladeGrad.addColorStop(0, bladeDark);
+      bladeGrad.addColorStop(0.5, bladeColor);
+      bladeGrad.addColorStop(1, edgeColor);
+      ctx.fillStyle = bladeGrad;
+      ctx.beginPath();
+      ctx.moveTo(-3.2, -2.6);
+      ctx.lineTo(-2.2, -26.5);
+      ctx.lineTo(0, -34.5);
+      ctx.lineTo(2.2, -26.5);
+      ctx.lineTo(3.2, -2.6);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Blade Edge Highlight
-      ctx.fillStyle = edgeColor;
+      // Blade Fuller Groove
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 1.0;
       ctx.beginPath();
-      ctx.moveTo(-0.5, -4);
-      ctx.lineTo(0, -30);
-      ctx.lineTo(1.6, -26);
-      ctx.lineTo(1.4, -4);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(0, -5);
+      ctx.lineTo(0, -28);
+      ctx.stroke();
 
       ctx.shadowBlur = 0;
       ctx.restore();
 
-      // Crescent Slash Trail
+      // Multi-Layer Crescent Slash Trail + Twinkling Star Sparkles
       if (showSlashArc) {
         ctx.save();
-        ctx.translate(6, -18 + bob);
-        const alpha = Math.max(0.25, 1 - (slashProg - 0.28) * 2);
-        ctx.strokeStyle = edgeColor;
+        ctx.translate(7, -18 + bob);
+        const alpha = Math.max(0.18, 1 - (slashProg - 0.25) * 1.9);
+        const startA = comboFlip ? -0.95 : -1.18;
+        const endA = comboFlip ? 0.95 : 0.85;
         ctx.globalAlpha = alpha;
-        ctx.lineWidth = 7;
         ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(0, 0, 32, -1.05, 0.75);
-        ctx.stroke();
         ctx.strokeStyle = bladeColor;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 10;
         ctx.beginPath();
-        ctx.arc(0, 0, 36, -0.9, 0.65);
+        ctx.arc(0, 0, 34, startA, endA);
         ctx.stroke();
+        ctx.strokeStyle = edgeColor;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 35, startA + 0.08, endA - 0.08);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        [0.12, 0.45, 0.78].forEach(frac => {
+          const ang = startA + (endA - startA) * frac;
+          const sx = Math.cos(ang) * 37;
+          const sy = Math.sin(ang) * 37;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
         ctx.restore();
       }
 
@@ -3558,6 +4028,13 @@
       for (let fy = 185; fy < canvas.height; fy += 25) {
         ctx.fillRect(0, fy, canvas.width, 1);
       }
+      // Subtle horizon glow for atmospheric depth
+      const horizonGrad = ctx.createLinearGradient(0, 146, 0, 178);
+      horizonGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      horizonGrad.addColorStop(0.5, 'rgba(139, 92, 246, 0.14)');
+      horizonGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = horizonGrad;
+      ctx.fillRect(0, 146, canvas.width, 32);
 
       // 5. Drifting Ambient Atmospheric Motes
       if (ambientParticles.length < 18) {
@@ -4268,7 +4745,7 @@
 
       // Styling & Icons
       card.style.borderColor = tier.border;
-      document.getElementById('detailItemIcon').textContent = info.icon;
+      document.getElementById('detailItemIcon').innerHTML = info.icon;
       document.getElementById('detailItemName').textContent = `[${tier.name}] ${name} +${item.level}강화`;
       document.getElementById('detailItemName').style.color = tier.color;
       document.getElementById('detailItemTier').textContent = `${tier.name} 등급 ${info.name} (보유: ${item.count || 1}개)`;
@@ -5424,8 +5901,10 @@
     document.getElementById('btnMainSoundToggle').addEventListener('click', () => {
       audio.init();
       audio.muted = !audio.muted;
-      document.getElementById('btnSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리</span>';
-      document.getElementById('btnMainSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리 ON</span>';
+      const sndMuteSvg = (sz) => `<svg class="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+      const sndOnSvg = (sz) => `<svg class="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>`;
+      document.getElementById('btnSoundToggle').innerHTML = audio.muted ? `<span class="inline-flex items-center gap-1">${sndMuteSvg('w-3 h-3')} 음소거</span>` : `<span class="inline-flex items-center gap-1">${sndOnSvg('w-3 h-3')} 소리</span>`;
+      document.getElementById('btnMainSoundToggle').innerHTML = audio.muted ? `<span class="inline-flex items-center gap-1">${sndMuteSvg('w-3.5 h-3.5')} 음소거</span>` : `<span class="inline-flex items-center gap-1">${sndOnSvg('w-3.5 h-3.5')} 소리 ON</span>`;
       displayToast(audio.muted ? '효과음이 음소거되었습니다.' : '효과음이 켜졌습니다.');
     });
 
@@ -5433,8 +5912,10 @@
     document.getElementById('btnSoundToggle').addEventListener('click', () => {
       audio.init();
       audio.muted = !audio.muted;
-      document.getElementById('btnSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리</span>';
-      document.getElementById('btnMainSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리 ON</span>';
+      const sndMuteSvg = (sz) => `<svg class="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+      const sndOnSvg = (sz) => `<svg class="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>`;
+      document.getElementById('btnSoundToggle').innerHTML = audio.muted ? `<span class="inline-flex items-center gap-1">${sndMuteSvg('w-3 h-3')} 음소거</span>` : `<span class="inline-flex items-center gap-1">${sndOnSvg('w-3 h-3')} 소리</span>`;
+      document.getElementById('btnMainSoundToggle').innerHTML = audio.muted ? `<span class="inline-flex items-center gap-1">${sndMuteSvg('w-3.5 h-3.5')} 음소거</span>` : `<span class="inline-flex items-center gap-1">${sndOnSvg('w-3.5 h-3.5')} 소리 ON</span>`;
       displayToast(audio.muted ? '효과음이 음소거되었습니다.' : '효과음이 켜졌습니다.');
     });
 
@@ -5841,16 +6322,18 @@
 
     function updateFullscreenIcons() {
       const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      
+      const icon = isFs
+        ? '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>'
+        : '<svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
       const label = isFs ? '전체화면 해제' : '전체화면';
       const btn = document.getElementById('btnFullscreenToggle');
       if (btn) {
-        btn.textContent = icon;
+        btn.innerHTML = icon;
         btn.title = label;
       }
       const btnSet = document.getElementById('btnSettingsFullscreen');
       if (btnSet) {
-        btnSet.textContent = `${icon} ${label}`;
+        btnSet.innerHTML = `<span class="inline-flex items-center gap-1">${icon} ${label}</span>`;
       }
     }
 
