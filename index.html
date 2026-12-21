@@ -30,8 +30,8 @@
       -webkit-overflow-scrolling: touch;
       background-color: #07050d;
       color: #e2e8f0;
-      font-family: 'DungGeunMo', 'Press Start 2P', 'Noto Sans KR', monospace;
-      image-rendering: pixelated;
+      font-family: 'Noto Sans KR', sans-serif;
+      image-rendering: auto;
     }
     /* Pixel border utilities */
     .pixel-box {
@@ -110,10 +110,54 @@
     }
 
     #gameCanvas {
-      image-rendering: -moz-crisp-edges;
-      image-rendering: -webkit-crisp-edges;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
+      image-rendering: auto;
+    }
+    /* Enhanced RPG UI Polish */
+    .pixel-box {
+      border: 2px solid #352b54;
+      box-shadow:
+        inset 1px 1px 0px rgba(255, 255, 255, 0.14),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.55),
+        0 6px 14px -3px rgba(0, 0, 0, 0.72);
+      background: linear-gradient(180deg, #1b162e 0%, #141024 100%);
+    }
+    .pixel-btn {
+      position: relative;
+      border: 2px solid #090710;
+      box-shadow:
+        inset 1px 1px 0px rgba(255, 255, 255, 0.28),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.45),
+        0 3px 0px #090710;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
+    }
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 2px 0 #78350f, 0 0 12px rgba(250, 204, 21, 0.45); }
+      50% { text-shadow: 0 2px 0 #78350f, 0 0 22px rgba(250, 204, 21, 0.8); }
+    }
+    .title-glow {
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+    .hp-bar-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .hp-bar-shine::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0));
+      pointer-events: none;
     }
   </style>
 </head>
@@ -130,44 +174,64 @@
       <!-- Top Title Actions -->
       <div class="flex justify-between items-center w-full">
         <span class="text-[10px] text-yellow-400 font-mono tracking-widest bg-[#22163d] px-2 py-0.5 rounded border border-[#3f2a6e]">
-          ⚔️ v1.2 PIXEL EDITION
+          SD VECTOR EDITION
         </span>
         <div class="flex items-center gap-1.5">
           <button id="btnMainSoundToggle" class="pixel-btn bg-[#2d224d] hover:bg-[#3c2f66] text-xs px-2 py-1 rounded text-yellow-300">
-            🔊 소리 ON
+            <span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리 ON</span>
           </button>
           <button id="btnMainInfo" class="pixel-btn bg-[#2d224d] hover:bg-[#3c2f66] text-xs px-2 py-1 rounded text-cyan-300">
-            ℹ️ 도움말
+            <span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg> 도움말</span>
           </button>
         </div>
       </div>
 
       <!-- Center Brand & Animated Graphic -->
-      <div class="flex flex-col items-center text-center my-auto py-4">
-        <div class="text-4xl sm:text-5xl mb-2 animate-bounce">🗡️👑🛡️</div>
+      <div class="flex flex-col items-center text-center my-auto py-4 relative">
+        <div class="relative mb-3 animate-float-slow">
+          <div class="absolute inset-0 bg-yellow-400/20 blur-xl rounded-full scale-125"></div>
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-[#2b1d4d] to-[#140d26] border-2 border-yellow-400/80 shadow-2xl flex items-center justify-center">
+            <!-- Custom 2D SD Knight Crest SVG -->
+            <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+              <path d="M32 6L52 14V30C52 43 43 52 32 58C21 52 12 43 12 30V14L32 6Z" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+              <path d="M32 10L47 16V29C47 39 40 46 32 51C24 46 17 39 17 29V16L32 10Z" fill="#334155"/>
+              <circle cx="32" cy="27" r="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+              <rect x="24" y="25" width="16" height="5" rx="2.5" fill="#0f172a"/>
+              <rect x="27" y="26.5" width="4" height="2" rx="1" fill="#38bdf8"/>
+              <rect x="33" y="26.5" width="4" height="2" rx="1" fill="#38bdf8"/>
+              <path d="M29 17L32 11L35 17H29Z" fill="#e11d48"/>
+              <path d="M22 44L42 20" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+              <path d="M20 40L26 46" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
         
-        <h1 class="text-xl sm:text-2xl font-black text-yellow-400 tracking-wider drop-shadow-md">
+        <h1 class="text-2xl sm:text-3xl font-black text-yellow-400 tracking-wider title-glow">
           픽셀 던전 나이트
         </h1>
-        <p class="text-[11px] text-purple-300 font-mono mt-1 tracking-widest">
-          PIXEL DUNGEON KNIGHT
-        </p>
-        <p class="text-xs text-slate-300 mt-2 max-w-xs leading-relaxed">
-          마왕의 저주를 풀고 마왕성을 탈환하라!<br>
-          초고속 성장 레트로 도트 방치형 RPG
+        <div class="flex items-center gap-2 mt-1">
+          <span class="h-[1px] w-6 bg-purple-500/50"></span>
+          <p class="text-[10px] sm:text-[11px] text-purple-300 font-mono tracking-[0.22em]">
+            DUNGEON KNIGHT SD
+          </p>
+          <span class="h-[1px] w-6 bg-purple-500/50"></span>
+        </div>
+        <p class="text-xs text-slate-300 mt-2.5 max-w-xs leading-relaxed">
+          마왕의 저주를 풀고 5,000층의 차원을 돌파하라!<br>
+          <span class="text-cyan-300 font-bold">초고속 성장 레트로 도트 방치형 RPG</span>
         </p>
 
         <!-- Save Game Progress Info Card -->
         <div id="mainSaveInfoCard" class="w-full max-w-xs mt-4 pixel-box p-3 bg-[#19122e] border-yellow-500/40 text-xs text-left flex flex-col gap-1.5 shadow-xl">
           <div class="flex justify-between items-center border-b border-[#362758] pb-1 text-yellow-300 font-bold">
-            <span class="flex items-center gap-1">📜 저장된 모험 기록</span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4h11a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10v4H6a3 3 0 0 1 0-6"/><path d="M10 8h5M10 12h4"/></svg> 저장된 모험 기록</span>
             <span id="mainSaveStageBadge" class="text-[10px] bg-[#2d1e52] text-cyan-300 px-1.5 py-0.5 rounded font-mono">STAGE 1</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300 pt-0.5">
-            <div>⚡ 전투력: <b id="mainSaveCp" class="text-rose-300 font-mono">100</b></div>
-            <div>💰 골드: <b id="mainSaveGold" class="text-amber-300 font-mono">500</b></div>
-            <div>💎 보석: <b id="mainSaveGems" class="text-cyan-300 font-mono">300</b></div>
-            <div>⭐ 소환: <b id="mainSaveGacha" class="text-yellow-300 font-mono">Lv.1</b></div>
+            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-rose-400" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg> 전투력:</span> <b id="mainSaveCp" class="text-rose-300 font-mono">100</b></div>
+            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 골드:</span> <b id="mainSaveGold" class="text-amber-300 font-mono">500</b></div>
+            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보석:</span> <b id="mainSaveGems" class="text-cyan-300 font-mono">300</b></div>
+            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/></svg> 소환:</span> <b id="mainSaveGacha" class="text-yellow-300 font-mono">Lv.1</b></div>
           </div>
         </div>
       </div>
@@ -175,7 +239,7 @@
       <!-- Bottom Play Buttons -->
       <div class="flex flex-col items-center gap-2 w-full max-w-xs mx-auto pb-2">
         <button id="btnStartGame" class="pixel-btn w-full bg-gradient-to-r from-yellow-500 to-amber-400 hover:from-yellow-400 hover:to-amber-300 text-black font-extrabold text-sm sm:text-base py-3 rounded-lg shadow-xl animate-pulse">
-          ⚔️ 모험 시작하기
+          <span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> 모험 시작하기</span>
         </button>
         <button id="btnResetFromMain" class="text-[11px] text-slate-400 hover:text-rose-400 underline pt-1">
           처음부터 새로 시작 (데이터 초기화)
@@ -193,27 +257,27 @@
       <div class="flex items-center justify-between gap-1 text-xs overflow-hidden">
         <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 shrink">
           <span class="text-[#ffd700] font-black text-xs sm:text-sm tracking-tight sm:tracking-wider flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
-            <span class="text-sm sm:text-base">🗡️</span> 픽셀 던전 나이트
+            <svg class="w-4 h-4 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> 픽셀 던전 나이트
           </span>
           <span id="saveStatusBadge" class="text-[9px] sm:text-[10px] bg-[#221a3a] text-emerald-400 px-1 py-0.5 rounded border border-emerald-500/30 whitespace-nowrap shrink-0">
-            💾 저장됨
+            저장됨
           </span>
         </div>
         <div class="flex items-center gap-1 shrink-0">
           <button id="btnSleepMode" class="pixel-btn bg-[#251b3d] hover:bg-[#38285c] text-[10px] sm:text-xs px-1.5 py-0.5 rounded text-amber-300 font-bold whitespace-nowrap" title="절전 모드 (번인 방지 / 배터리 절약)">
-            🌙
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           </button>
           <button id="btnFullscreenToggle" class="pixel-btn bg-[#222738] hover:bg-[#333b52] text-[10px] sm:text-xs px-1.5 py-0.5 rounded text-slate-200 font-bold whitespace-nowrap" title="전체화면 전환 / 해제">
-            ⛶
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           </button>
           <button id="btnReturnToMain" class="pixel-btn bg-[#271d42] hover:bg-[#382a5c] text-[10px] sm:text-xs px-1.5 py-0.5 rounded text-purple-200 font-bold whitespace-nowrap">
-            🏠 메인
+            <span class="inline-flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></svg> 메인</span>
           </button>
           <button id="btnSoundToggle" class="pixel-btn bg-[#2d224d] hover:bg-[#3c2f66] text-[10px] sm:text-xs px-1.5 py-0.5 rounded text-yellow-300 font-bold whitespace-nowrap">
-            🔊 소리
+            <span class="inline-flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리</span>
           </button>
           <button id="btnInfoModal" class="pixel-btn bg-[#2d224d] hover:bg-[#3c2f66] text-[10px] sm:text-xs px-1.5 py-0.5 rounded text-cyan-300 font-bold whitespace-nowrap">
-            ℹ️
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg>
           </button>
         </div>
       </div>
@@ -222,17 +286,17 @@
       <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-xs">
         <!-- Gold -->
         <div class="pixel-box px-2 py-1 flex items-center justify-between bg-[#1f1936]">
-          <span class="text-amber-400 font-bold flex items-center gap-1">💰 골드</span>
+          <span class="text-amber-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 골드</span>
           <span id="txtGold" class="font-extrabold text-amber-300 text-xs sm:text-sm">0</span>
         </div>
         <!-- Gems -->
         <div class="pixel-box px-2 py-1 flex items-center justify-between bg-[#1f1936]">
-          <span class="text-cyan-400 font-bold flex items-center gap-1">💎 보석</span>
+          <span class="text-cyan-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보석</span>
           <span id="txtGems" class="font-extrabold text-cyan-300 text-xs sm:text-sm">0</span>
         </div>
         <!-- Combat Power (CP) -->
         <div class="pixel-box px-2 py-1 flex items-center justify-between bg-[#1f1936]">
-          <span class="text-rose-400 font-bold flex items-center gap-1">⚡ 전투력</span>
+          <span class="text-rose-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg> 전투력</span>
           <span id="txtCombatPower" class="font-extrabold text-rose-300 text-xs sm:text-sm">100</span>
         </div>
       </div>
@@ -247,7 +311,7 @@
           <div id="btnStageSelector" class="text-center min-w-[110px] sm:min-w-[140px] cursor-pointer hover:bg-[#22173d] p-1 rounded transition-colors border border-transparent hover:border-yellow-500/50 group select-none" title="클릭하여 전체 스테이지 목록 열기">
             <div id="txtCurrentStage" class="text-xs sm:text-sm font-extrabold text-yellow-400 tracking-wide flex items-center justify-center gap-1">
               <span>STAGE 1</span>
-              <span class="text-[10px] text-yellow-400/70 group-hover:text-yellow-300 group-hover:scale-110 transition-transform">🗺️</span>
+              <svg class="w-3 h-3 text-yellow-400/80 group-hover:text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><path d="M9 3v15M15 6v15"/></svg>
             </div>
             <div id="txtStageName" class="text-[10px] text-slate-400 truncate max-w-[130px]">
               슬라임 초원
@@ -294,7 +358,7 @@
         <!-- Hero HP Bar -->
         <div class="bg-[#100b21]/80 backdrop-blur-sm p-1.5 rounded border border-[#3b2a59] flex flex-col gap-0.5 w-36 sm:w-44 shadow-lg">
           <div class="flex justify-between items-center text-slate-200 font-bold">
-            <span class="flex items-center gap-1">🛡️ 용사 체력</span>
+            <span class="flex items-center gap-1"><svg class="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 용사 체력</span>
             <span id="txtHeroHp" class="text-emerald-400">100/100</span>
           </div>
           <div class="w-full h-2.5 bg-[#251b3d] rounded overflow-hidden border border-[#433168]">
@@ -307,11 +371,11 @@
       <div id="bossBanner" class="hidden absolute top-2 right-2 pointer-events-none z-10 flex flex-col gap-1 w-36 sm:w-44 text-[10px]">
         <div class="bg-red-950/80 backdrop-blur-sm p-1.5 rounded border border-red-600 flex flex-col gap-0.5 shadow-lg">
           <div class="flex justify-between items-center text-red-200 font-bold">
-            <span class="flex items-center gap-1">👑 <span id="txtBossName">보스</span></span>
+            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 4l2.5 7L19 7l2 9H3z"/></svg> <span id="txtBossName">보스</span></span>
             <span id="txtBossTimer" class="text-yellow-400 font-mono">30s</span>
           </div>
           <div class="w-full h-2 bg-red-950 rounded overflow-hidden border border-red-700">
-            <div id="barBossHp" class="h-full bg-red-500 transition-all duration-100" style="width: 100%"></div>
+            <div id="barBossHp" class="h-full hp-bar-shine bg-gradient-to-r from-red-600 to-rose-400 transition-all duration-100" style="width: 100%"></div>
           </div>
         </div>
       </div>
@@ -319,10 +383,10 @@
       <!-- Quick Canvas Action Floating Controls -->
       <div class="absolute bottom-2 right-2 z-10 flex items-center gap-1.5">
         <button id="btnAutoSkillToggle" class="pixel-btn text-[10px] px-2 py-1 bg-[#4a2e80] hover:bg-[#603da3] text-purple-200 font-bold rounded">
-          ⚡ 자동스킬: ON
+          자동스킬: ON
         </button>
         <button id="btnSpeedToggle" class="pixel-btn text-[10px] px-2 py-1 bg-[#253d70] hover:bg-[#345396] text-cyan-200 font-bold rounded">
-          ⏩ 1x
+          1x
         </button>
       </div>
 
@@ -340,29 +404,29 @@
       <!-- Tab Navigation Buttons (6 Columns with Relics) -->
       <nav class="grid grid-cols-6 bg-[#0e0a1a] border-b-2 border-[#2b2247] text-xs font-bold shrink-0">
         <button data-tab="stats" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors pixel-tab-active">
-          <span class="text-sm sm:text-base">📊</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" fill="currentColor"/><rect x="11" y="8" width="3" height="9" fill="currentColor"/><rect x="16" y="5" width="3" height="12" fill="currentColor"/></svg>
           <span class="text-[9px] sm:text-[10px]">스텟</span>
         </button>
         <button data-tab="skills" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors text-slate-400">
-          <span class="text-sm sm:text-base">⚡</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>
           <span class="text-[9px] sm:text-[10px]">스킬</span>
         </button>
         <button data-tab="equip" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors text-slate-400">
-          <span class="text-sm sm:text-base">🗡️</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
           <span class="text-[9px] sm:text-[10px]">장비</span>
         </button>
         <button data-tab="relic" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors text-slate-400 relative">
-          <span class="text-sm sm:text-base">🏺</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg>
           <span class="text-[9px] sm:text-[10px]">유물</span>
           <span id="relicBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
         </button>
         <button data-tab="gacha" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors text-slate-400 relative">
-          <span class="text-sm sm:text-base">🎲</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
           <span class="text-[9px] sm:text-[10px]">뽑기</span>
           <span id="gachaBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
         </button>
         <button data-tab="quest" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors text-slate-400 relative">
-          <span class="text-sm sm:text-base">🏆</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4M8 20h8"/></svg>
           <span class="text-[9px] sm:text-[10px]">업적</span>
           <span id="questBadge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
         </button>
@@ -377,12 +441,12 @@
         <div id="tab-stats" class="tab-pane flex flex-col gap-2.5">
           <div class="flex items-center justify-between mb-1 gap-1">
             <span class="text-xs text-slate-300 font-bold flex items-center gap-1 truncate">
-              💪 기본 능력치 강화
+              <svg class="w-3.5 h-3.5 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" fill="currentColor"/><rect x="11" y="8" width="3" height="9" fill="currentColor"/><rect x="16" y="5" width="3" height="12" fill="currentColor"/></svg> 기본 능력치 강화
             </span>
             <div class="flex items-center gap-1.5 shrink-0">
               <!-- Detailed Stats Modal Button (x1 버튼 왼쪽에 배치) -->
               <button id="btnOpenDetailedStats" class="pixel-btn px-2 py-0.5 bg-[#251a42] hover:bg-[#3a2766] text-cyan-300 font-bold text-[10px] rounded border border-cyan-500/40 flex items-center gap-1 whitespace-nowrap shadow-sm" title="자세한 능력치 종합 정보 보기">
-                <span>📊 상세정보</span>
+                <span class="inline-flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" fill="currentColor"/><rect x="11" y="8" width="3" height="9" fill="currentColor"/><rect x="16" y="5" width="3" height="12" fill="currentColor"/></svg> 상세정보</span>
               </button>
               <!-- Upgrade Bulk Selector: x1, x10, x100 -->
               <div class="flex items-center gap-1 bg-[#1e1736] p-0.5 rounded border border-[#3b2a59] text-[10px]">
@@ -405,7 +469,7 @@
         <div id="tab-skills" class="tab-pane hidden flex flex-col gap-2.5">
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs text-slate-300 font-bold">
-              🔥 전투 스킬 연구 <span class="text-[10px] text-slate-400 font-normal">(골드로 스킬 레벨업)</span>
+              <span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-orange-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.5 3 5.5 3 9a3 3 0 0 1-6 0c0-1.2.4-2.2 1-3-3 1-5 4-5 7a7 7 0 0 0 14 0c0-4.5-3.5-8.5-7-13z"/></svg> 전투 스킬 연구</span> <span class="text-[10px] text-slate-400 font-normal">(골드로 스킬 레벨업)</span>
             </span>
             <span class="text-[10px] text-purple-300">쿨타임 완료 시 자동 시전</span>
           </div>
@@ -423,9 +487,9 @@
           <!-- Equipped Gear Slots (4 Slots) -->
           <div class="pixel-box p-2.5 bg-[#171329] flex flex-col gap-2">
             <div class="flex justify-between items-center text-xs font-bold">
-              <span class="text-yellow-400 flex items-center gap-1">🛡️ 현재 착용 장비</span>
+              <span class="text-yellow-400 flex items-center gap-1"><svg class="w-3.5 h-3.5 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 현재 착용 장비</span>
               <button id="btnAutoEquipBest" class="pixel-btn bg-yellow-600 hover:bg-yellow-500 text-black font-extrabold text-[10px] px-2 py-1 rounded">
-                ⚡ 최강 장비 일괄 장착
+                최강 장비 일괄 장착
               </button>
             </div>
             
@@ -436,9 +500,9 @@
 
           <!-- Inventory Actions: Filter, Combine All -->
           <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-300 font-bold">🎒 장비 인벤토리 (<span id="txtInventoryCount">0</span>개)</span>
+            <span class="text-slate-300 font-bold">장비 인벤토리 (<span id="txtInventoryCount">0</span>개)</span>
             <button id="btnCombineAll" class="pixel-btn bg-purple-700 hover:bg-purple-600 text-white font-bold text-[10px] px-2.5 py-1 rounded flex items-center gap-1">
-              ✨ 5개 모아 상위 등급 일괄 합성
+              5개 모아 상위 등급 일괄 합성
             </button>
           </div>
 
@@ -452,7 +516,7 @@
         </div>
 
         <!-- ===================================== -->
-        <!-- TAB: 🏺 유물 (RELICS - PASSIVE OWNED EFFECTS) -->
+        <!-- TAB:  유물 (RELICS - PASSIVE OWNED EFFECTS) -->
         <!-- ===================================== -->
         <div id="tab-relic" class="tab-pane hidden flex flex-col gap-2.5">
           
@@ -460,7 +524,7 @@
           <div class="pixel-box p-2.5 bg-[#171329] flex items-center justify-between gap-2 border-yellow-500/40">
             <div>
               <div class="font-extrabold text-xs text-yellow-300 flex items-center gap-1">
-                <span>🏺 고대 신비의 유물 보감</span>
+                <span><svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg> 고대 신비의 유물 보감</span>
                 <span class="text-[10px] text-slate-400 font-normal">(보유 시 영구 패시브 적용)</span>
               </div>
               <div class="text-[10px] text-slate-300 mt-0.5">
@@ -468,7 +532,7 @@
               </div>
             </div>
             <button id="btnUpgradeAllRelics" class="pixel-btn bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-[10px] px-2 py-1 rounded whitespace-nowrap">
-              ⚡ 모든 유물 일괄 강화
+              모든 유물 일괄 강화
             </button>
           </div>
 
@@ -484,13 +548,13 @@
         <!-- ===================================== -->
         <div id="tab-gacha" class="tab-pane hidden flex flex-col gap-2.5">
           
-          <!-- Gacha Sub-Tab Switcher: [ 🗡️ 장비 소환 ] vs [ 🏺 유물 소환 ] -->
+          <!-- Gacha Sub-Tab Switcher: [  장비 소환 ] vs [  유물 소환 ] -->
           <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#100a20] rounded border border-[#2d1e47] text-xs font-bold shrink-0">
             <button id="btnGachaSubGear" class="py-1.5 rounded transition-colors bg-[#3b2d66] text-yellow-300 border border-yellow-400 shadow-sm flex items-center justify-center gap-1">
-              <span>🗡️</span><span>장비 소환</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span>장비 소환</span>
             </button>
             <button id="btnGachaSubRelic" class="py-1.5 rounded transition-colors text-slate-400 hover:text-cyan-300 flex items-center justify-center gap-1">
-              <span>🏺</span><span>유물 소환</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg><span>유물 소환</span>
             </button>
           </div>
 
@@ -500,7 +564,7 @@
             <div class="pixel-box p-3 bg-[#18132c] flex flex-col gap-2">
               <div class="flex justify-between items-center text-xs">
                 <span class="font-bold text-yellow-400 flex items-center gap-1">
-                  ⭐ 장비 소환 레벨: <span id="txtGachaLevel" class="text-cyan-300 font-extrabold text-sm font-mono">Lv.1</span>
+                  <svg class="w-3.5 h-3.5 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/></svg> 장비 소환 레벨: <span id="txtGachaLevel" class="text-cyan-300 font-extrabold text-sm font-mono">Lv.1</span>
                 </span>
                 <button id="btnShowRates" class="text-[10px] text-cyan-400 underline hover:text-cyan-300">
                   장비 확률표 보기
@@ -519,13 +583,13 @@
               </div>
 
               <p class="text-[10px] text-slate-400">
-                💡 뽑기를 진행할수록 소환 레벨이 상승하여 <span class="text-yellow-300 font-bold">영웅/전설/신화/초월</span> 장비 등장 확률이 대폭 증가합니다!
+                안내: 뽑기를 진행할수록 소환 레벨이 상승하여 <span class="text-yellow-300 font-bold">영웅/전설/신화/초월</span> 장비 등장 확률이 대폭 증가합니다!
               </p>
             </div>
 
             <!-- Summon Banner Graphics & Buttons -->
             <div class="pixel-box p-3 bg-gradient-to-b from-[#21183d] to-[#140e26] flex flex-col items-center gap-2.5 text-center border-yellow-500/30">
-              <div class="text-2xl sm:text-3xl animate-bounce">🗡️✨💎</div>
+              <div class="flex items-center justify-center gap-2 text-yellow-300 animate-float-slow"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/></svg><svg class="w-7 h-7 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg></div>
               <div>
                 <h3 class="text-sm sm:text-base font-extrabold text-yellow-300">고대 보물 장비 소환</h3>
                 <p class="text-[11px] text-slate-300 mt-0.5">희귀 재화(보석)로 최강의 전설 무기와 방어구를 획득하세요!</p>
@@ -535,15 +599,15 @@
               <div class="grid grid-cols-3 gap-2 w-full pt-1">
                 <button id="btnGacha1" class="pixel-btn bg-[#2a3a6b] hover:bg-[#394f91] p-2 rounded flex flex-col items-center gap-1">
                   <span class="font-extrabold text-xs text-white">1회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5">💎 100</span>
+                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 100</span>
                 </button>
                 <button id="btnGacha10" class="pixel-btn bg-[#48286e] hover:bg-[#5f3591] p-2 rounded flex flex-col items-center gap-1 border-yellow-400">
                   <span class="font-extrabold text-xs text-yellow-300">10회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5">💎 900 (10% 할인)</span>
+                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 900 (10% 할인)</span>
                 </button>
                 <button id="btnGacha30" class="pixel-btn bg-[#6d2745] hover:bg-[#8f335b] p-2 rounded flex flex-col items-center gap-1 border-rose-400">
                   <span class="font-extrabold text-xs text-rose-300">30회 대량</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5">💎 2,500</span>
+                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 2,500</span>
                 </button>
               </div>
             </div>
@@ -555,7 +619,7 @@
             <div class="pixel-box p-3 bg-[#18132c] flex flex-col gap-2">
               <div class="flex justify-between items-center text-xs">
                 <span class="font-bold text-amber-400 flex items-center gap-1">
-                  🏺 유물 소환 레벨: <span id="txtRelicGachaLevel" class="text-amber-300 font-extrabold text-sm font-mono">Lv.1</span>
+                  <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg> 유물 소환 레벨: <span id="txtRelicGachaLevel" class="text-amber-300 font-extrabold text-sm font-mono">Lv.1</span>
                 </span>
                 <button id="btnShowRelicRates" class="text-[10px] text-cyan-400 underline hover:text-cyan-300">
                   유물 확률표 보기
@@ -574,13 +638,13 @@
               </div>
 
               <p class="text-[10px] text-slate-400">
-                💡 유물은 장착하지 않고 <span class="text-amber-300 font-bold">보유만 해도 영구적인 패시브 효과</span>가 발동됩니다!
+                안내: 유물은 장착하지 않고 <span class="text-amber-300 font-bold">보유만 해도 영구적인 패시브 효과</span>가 발동됩니다!
               </p>
             </div>
 
             <!-- Relic Summon Banner -->
             <div class="pixel-box p-3 bg-gradient-to-b from-[#2d1b4d] to-[#140b26] flex flex-col items-center gap-2.5 text-center border-amber-500/40">
-              <div class="text-2xl sm:text-3xl animate-bounce">🏺✨💎</div>
+              <div class="flex items-center justify-center gap-2 text-amber-300 animate-float-slow"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/></svg><svg class="w-7 h-7 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg></div>
               <div>
                 <h3 class="text-sm sm:text-base font-extrabold text-amber-300">고대 신비의 유물 소환</h3>
                 <p class="text-[11px] text-slate-300 mt-0.5">피해량, 체력, 치명타, 골드/보석 획득량 등 영구 스텟을 획득하세요!</p>
@@ -590,15 +654,15 @@
               <div class="grid grid-cols-3 gap-2 w-full pt-1">
                 <button id="btnRelicGacha1" class="pixel-btn bg-[#2a3a6b] hover:bg-[#394f91] p-2 rounded flex flex-col items-center gap-1">
                   <span class="font-extrabold text-xs text-white">1회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5">💎 100</span>
+                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 100</span>
                 </button>
                 <button id="btnRelicGacha10" class="pixel-btn bg-[#48286e] hover:bg-[#5f3591] p-2 rounded flex flex-col items-center gap-1 border-amber-400">
                   <span class="font-extrabold text-xs text-yellow-300">10회 소환</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5">💎 900 (10% 할인)</span>
+                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 900 (10% 할인)</span>
                 </button>
                 <button id="btnRelicGacha30" class="pixel-btn bg-[#6d2745] hover:bg-[#8f335b] p-2 rounded flex flex-col items-center gap-1 border-rose-400">
                   <span class="font-extrabold text-xs text-rose-300">30회 대량</span>
-                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5">💎 2,500</span>
+                  <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 2,500</span>
                 </button>
               </div>
             </div>
@@ -615,10 +679,10 @@
           <div class="flex flex-col gap-2">
             <div class="flex justify-between items-center">
               <span class="text-xs text-yellow-400 font-bold flex items-center gap-1">
-                🏆 무한 연속 업적 & 보석 보상
+                <svg class="w-3.5 h-3.5 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4M8 20h8"/></svg> 무한 연속 업적 & 보석 보상
               </span>
               <button id="btnClaimAllQuests" class="hidden pixel-btn bg-cyan-600 hover:bg-cyan-500 text-black font-extrabold text-[10px] px-2 py-0.5 rounded animate-pulse">
-                🎁 모든 보상 일괄 수령
+                모든 보상 일괄 수령
               </button>
             </div>
             <div id="questsContainer" class="flex flex-col gap-1.5 text-xs">
@@ -629,7 +693,7 @@
           <!-- Save & System Settings Section -->
           <div class="pixel-box p-3 bg-[#19132e] flex flex-col gap-2.5 mt-2">
             <span class="text-xs text-slate-200 font-bold flex items-center gap-1 border-b border-[#362758] pb-1">
-              ⚙️ 게임 데이터 및 설정 관리
+               게임 데이터 및 설정 관리
             </span>
             
             <div class="text-[11px] text-slate-300 space-y-1">
@@ -640,26 +704,26 @@
             <!-- Save action buttons -->
             <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
               <button id="btnManualSave" class="pixel-btn bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-1.5 px-2 rounded">
-                💾 지금 즉시 저장
+                지금 즉시 저장
               </button>
               <button id="btnOpenBackupModal" class="pixel-btn bg-blue-700 hover:bg-blue-600 text-white font-bold py-1.5 px-2 rounded">
-                📤 백업 / 복원 열기
+                백업 / 복원 열기
               </button>
               <button id="btnSettingsSleep" class="pixel-btn bg-amber-800 hover:bg-amber-700 text-amber-100 font-bold py-1.5 px-2 rounded">
-                🌙 절전 모드 실행
+                 절전 모드 실행
               </button>
               <button id="btnSettingsFullscreen" class="pixel-btn bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold py-1.5 px-2 rounded">
-                ⛶ 전체화면 전환
+                 전체화면 전환
               </button>
               <button id="btnPromptReset" class="pixel-btn bg-rose-800 hover:bg-rose-700 text-white font-bold py-1.5 px-2 rounded col-span-2">
-                ⚠️ 데이터 초기화 (처음부터)
+                ! 데이터 초기화 (처음부터)
               </button>
             </div>
           </div>
 
           <!-- Game Concept & Credits -->
           <div class="p-2 text-[10px] text-slate-400 text-center leading-relaxed">
-            <p class="font-bold text-slate-300">🗡️ 픽셀 던전 나이트: 도트 방치형 RPG</p>
+            <p class="font-bold text-slate-300"> 픽셀 던전 나이트: 도트 방치형 RPG</p>
             <p>HTML5 Canvas & Web Audio API 기반 오프라인 로컬 저장 웹게임</p>
           </div>
 
@@ -680,7 +744,7 @@
     <div id="itemDetailCard" class="pixel-box w-full max-w-xs sm:max-w-sm bg-[#1b1533] p-4 flex flex-col gap-3 border-2 border-yellow-500 shadow-2xl relative">
       <div class="flex justify-between items-start border-b border-[#362758] pb-2">
         <div class="flex items-center gap-2.5">
-          <span id="detailItemIcon" class="text-2xl sm:text-3xl p-1.5 bg-[#120d24] rounded-lg border border-[#3b2b5c]">🗡️</span>
+          <span id="detailItemIcon" class="text-2xl sm:text-3xl p-1.5 bg-[#120d24] rounded-lg border border-[#3b2b5c]"></span>
           <div>
             <div id="detailItemName" class="font-extrabold text-sm sm:text-base text-yellow-300">[고급] 기사의 검</div>
             <div id="detailItemTier" class="text-[10px] text-slate-400 mt-0.5">고급 등급 무기 (보유: 1개)</div>
@@ -692,11 +756,11 @@
       <!-- Compact Current Currency Display Bar inside Modal -->
       <div class="flex items-center justify-between bg-[#120b22] px-2.5 py-1.5 rounded border border-[#2d1e4a] text-[11px]">
         <div class="flex items-center gap-1 font-bold text-amber-300">
-          <span>💰 보유 골드:</span>
+          <span><svg class="w-3 h-3 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 보유 골드:</span>
           <span id="detailModalGold" class="font-mono text-amber-200">0</span>
         </div>
         <div class="flex items-center gap-1 font-bold text-cyan-300">
-          <span>💎 보유 보석:</span>
+          <span><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보유 보석:</span>
           <span id="detailModalGems" class="font-mono text-cyan-200">0</span>
         </div>
       </div>
@@ -707,7 +771,7 @@
           <span id="detailItemStats" class="font-bold text-cyan-300">공격력 +54</span>
         </div>
         <div id="detailNextLevelRow" class="flex justify-between items-center pt-1.5 border-t border-[#251b3d]">
-          <span class="text-yellow-400 font-bold flex items-center gap-1">⬆️ 강화 시 효과</span>
+          <span class="text-yellow-400 font-bold flex items-center gap-1">강화 시 효과</span>
           <span id="detailNextItemStats" class="font-bold text-emerald-400">공격력 +62 (+8)</span>
         </div>
       </div>
@@ -716,7 +780,7 @@
       <div id="detailAwakeningBox" class="hidden bg-[#180f2d] p-2.5 rounded border border-cyan-500/50 flex flex-col gap-1.5 text-xs">
         <div class="flex justify-between items-center font-bold">
           <span class="text-cyan-300 flex items-center gap-1">
-            <span class="text-yellow-300 animate-pulse">✨</span> 초월 각성: <span id="detailAwakeBadge" class="text-yellow-400">0각성</span>
+            <span class="text-yellow-300 animate-pulse"></span> 초월 각성: <span id="detailAwakeBadge" class="text-yellow-400">0각성</span>
           </span>
           <span id="detailAwakeBuffText" class="text-[10px] text-emerald-400 font-mono">+0% 스텟 증폭</span>
         </div>
@@ -725,14 +789,14 @@
           <span>보유: <b id="detailAwakeAvailCount" class="text-cyan-300 font-mono">0개</b></span>
         </div>
         <button id="btnAwakenItem" class="pixel-btn w-full bg-gradient-to-r from-purple-700 via-pink-600 to-amber-500 hover:from-purple-600 hover:to-amber-400 text-white font-extrabold text-xs py-1.5 rounded shadow-lg flex items-center justify-center gap-1">
-          ✨ 1각성 진행하기
+           1각성 진행하기
         </button>
       </div>
 
       <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
         <button id="btnUpgradeItem" class="pixel-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold py-2 rounded flex flex-col items-center">
           <span id="txtUpgradeBtnLabel">강화하기</span>
-          <span id="txtUpgradeBtnCost" class="text-[10px] text-amber-300 font-mono font-bold">💰 500</span>
+          <span id="txtUpgradeBtnCost" class="text-[10px] text-amber-300 font-mono font-bold">500 G</span>
         </button>
         <button id="btnEquipItem" class="pixel-btn bg-yellow-500 hover:bg-yellow-400 text-black font-extrabold py-2 rounded flex items-center justify-center">
           장착하기
@@ -746,7 +810,7 @@
     <div class="pixel-box w-full max-w-sm sm:max-w-md bg-[#18122d] p-3.5 sm:p-4 flex flex-col gap-2.5 border-2 border-yellow-400 shadow-2xl relative max-h-[90vh]">
       <div class="flex justify-between items-center border-b border-[#362758] pb-1.5">
         <h3 class="text-sm sm:text-base font-extrabold text-yellow-300 flex items-center gap-1.5">
-          📊 용사 상세 능력치 종합 정보
+          <svg class="w-4 h-4 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" fill="currentColor"/><rect x="11" y="8" width="3" height="9" fill="currentColor"/><rect x="16" y="5" width="3" height="12" fill="currentColor"/></svg> 용사 상세 능력치 종합 정보
         </h3>
         <button id="btnCloseDetailedStatsModal" class="text-slate-400 hover:text-white font-bold text-base px-1.5 py-0.5">✕</button>
       </div>
@@ -754,7 +818,7 @@
       <!-- Combat Power Hero Summary Header -->
       <div class="flex items-center justify-between bg-[#100a20] px-3 py-2 rounded border border-[#2d1e4a]">
         <div class="flex items-center gap-2">
-          <span class="text-2xl p-1 bg-[#1a1233] rounded border border-yellow-500/30">⚔️</span>
+          <span class="p-1.5 bg-[#1a1233] rounded border border-yellow-500/30 text-yellow-400"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg></span>
           <div>
             <div class="text-[10px] text-slate-400 font-bold">용사 종합 전투력</div>
             <div id="detailStatsCp" class="text-sm sm:text-base font-extrabold text-yellow-300 font-mono">0</div>
@@ -782,7 +846,7 @@
     <div class="pixel-box w-full max-w-xs sm:max-w-sm bg-[#1b1533] p-4 flex flex-col gap-3 border-2 border-cyan-400 shadow-2xl relative">
       <div class="flex justify-between items-center border-b border-[#362758] pb-2">
         <h3 id="rateModalTitle" class="text-sm sm:text-base font-extrabold text-cyan-300 flex items-center gap-1.5">
-          📜 장비 소환 등급별 확률 안내
+          <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4h11a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10v4H6a3 3 0 0 1 0-6"/><path d="M10 8h5M10 12h4"/></svg> 장비 소환 등급별 확률 안내
         </h3>
         <button id="btnCloseRateModal" class="text-slate-400 hover:text-white font-bold text-base px-1.5 py-0.5">✕</button>
       </div>
@@ -794,7 +858,7 @@
           <span id="rateModalLevelBadge" class="font-mono text-cyan-300 font-extrabold">Lv.1</span>
         </div>
         <div class="flex items-center gap-1 text-cyan-300 font-bold">
-          <span>💎 보유 보석:</span>
+          <span><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보유 보석:</span>
           <span id="rateModalGemsBadge" class="font-mono text-cyan-200">0</span>
         </div>
       </div>
@@ -805,7 +869,7 @@
       </div>
 
       <p id="rateModalTip" class="text-[10px] text-slate-400 bg-[#120a22] p-2 rounded border border-[#261845] leading-relaxed">
-        💡 소환을 진행할수록 경험치가 누적되어 소환 레벨이 상승하며, <span class="text-yellow-300 font-bold">영웅·전설·신화·초월</span> 등급의 획득 확률이 대폭 증가합니다.
+        안내: 소환을 진행할수록 경험치가 누적되어 소환 레벨이 상승하며, <span class="text-yellow-300 font-bold">영웅·전설·신화·초월</span> 등급의 획득 확률이 대폭 증가합니다.
       </p>
 
       <button id="btnConfirmRateModal" class="pixel-btn w-full bg-cyan-700 hover:bg-cyan-600 text-white font-extrabold text-xs py-2 rounded">
@@ -818,7 +882,7 @@
   <div id="gachaModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="pixel-box w-full max-w-sm sm:max-w-md bg-[#18122b] p-4 flex flex-col gap-3 border-yellow-500 shadow-2xl relative">
       <div class="text-center">
-        <h3 class="text-base sm:text-lg font-extrabold text-yellow-300">✨ 소환 결과 ✨</h3>
+        <h3 class="text-base sm:text-lg font-extrabold text-yellow-300">소환 결과</h3>
         <p class="text-[11px] text-slate-400">장비가 인벤토리에 보관되었습니다.</p>
       </div>
 
@@ -841,17 +905,17 @@
   <!-- 2. OFFLINE REWARD MODAL -->
   <div id="offlineModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="pixel-box w-full max-w-xs sm:max-w-sm bg-[#1a1430] p-4 flex flex-col items-center gap-3 text-center border-cyan-400">
-      <div class="text-3xl animate-bounce">🎁</div>
+      <div class="text-3xl animate-bounce"></div>
       <h3 class="text-base font-extrabold text-cyan-300">방치형 오프라인 보상!</h3>
       <p id="txtOfflineTime" class="text-xs text-slate-300">자리를 비운 동안 용사가 열심히 전투했습니다.</p>
       
       <div class="w-full bg-[#100b21] p-3 rounded border border-[#3b2a59] flex flex-col gap-1.5 text-xs text-left">
         <div class="flex justify-between items-center text-amber-300 font-bold">
-          <span>💰 획득한 골드</span>
+          <span><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 획득한 골드</span></span>
           <span id="txtOfflineGold">+0</span>
         </div>
         <div class="flex justify-between items-center text-cyan-300 font-bold">
-          <span>💎 획득한 보석</span>
+          <span><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 획득한 보석</span></span>
           <span id="txtOfflineGems">+0</span>
         </div>
       </div>
@@ -867,14 +931,14 @@
     <div class="pixel-box w-full max-w-md bg-[#19142b] p-4 flex flex-col gap-3 border-cyan-500 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-[#362758] pb-2">
         <h3 class="text-sm font-extrabold text-cyan-300 flex items-center gap-1">
-          ℹ️ 게임 안내 및 컨셉 추천
+           게임 안내 및 컨셉 추천
         </h3>
         <button id="btnCloseInfo" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
 
       <div class="text-xs text-slate-200 space-y-2 leading-relaxed">
         <div class="bg-[#120e21] p-2.5 rounded border border-[#2b2049]">
-          <h4 class="font-bold text-yellow-400 mb-1">🎮 추천 컨셉: [마왕성 탈환: 픽셀 용사 소드마스터]</h4>
+          <h4 class="font-bold text-yellow-400 mb-1">게임 안내: [마왕성 탈환: SD 용사 소드마스터]</h4>
           <p class="text-[11px] text-slate-300">
             마왕의 기습으로 모든 무기를 잃고 던전 최하층에 떨어진 전설의 용사가 몬스터들을 소탕하며 골드와 에테르 보석을 수집하고,
             고대 유물 소환을 통해 초월 무기를 복원하여 마왕성을 다시 정복하는 하이퍼 액션 도트 방치형 RPG입니다.
@@ -882,7 +946,7 @@
         </div>
 
         <div>
-          <h4 class="font-bold text-emerald-400">💡 주요 플레이 팁</h4>
+          <h4 class="font-bold text-emerald-400"> 주요 플레이 팁</h4>
           <ul class="list-disc list-inside text-[11px] text-slate-300 space-y-1 mt-1">
             <li><b>상단 스테이지 변경:</b> 이미 클리어한 스테이지는 ◀, ▶ 버튼으로 언제든지 자유롭게 이동하여 골드를 집중 파밍할 수 있습니다.</li>
             <li><b>소환 레벨 시스템:</b> 장비를 뽑을수록 경험치가 쌓여 소환 레벨이 오르며, 레벨이 오를수록 전설·신화·초월 등급 획득 확률이 대폭 증가합니다.</li>
@@ -903,7 +967,7 @@
     <div class="pixel-box w-full max-w-md bg-[#19132e] p-4 flex flex-col gap-3 border-blue-500 shadow-2xl">
       <div class="flex justify-between items-center border-b border-[#362758] pb-1.5">
         <h3 class="text-sm font-extrabold text-cyan-300 flex items-center gap-1">
-          🔒 암호화 데이터 백업 및 복원
+           암호화 데이터 백업 및 복원
         </h3>
         <button id="btnCloseBackupModal" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
@@ -916,10 +980,10 @@
 
       <div class="grid grid-cols-2 gap-2 text-xs">
         <button id="btnCopyBackup" class="pixel-btn bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-1.5 rounded">
-          📋 클립보드에 복사
+           클립보드에 복사
         </button>
         <button id="btnApplyRestore" class="pixel-btn bg-indigo-700 hover:bg-indigo-600 text-white font-bold py-1.5 rounded">
-          📥 입력한 코드로 복원
+           입력한 코드로 복원
         </button>
       </div>
     </div>
@@ -930,27 +994,27 @@
     
     <!-- Top Dim Status -->
     <div class="flex justify-between items-center w-full max-w-sm text-[11px] text-slate-500 font-mono">
-      <span>🌙 절전 모드 (자동 사냥 중)</span>
+      <span><svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> 절전 모드 (자동 사냥 중)</span>
       <span id="sleepClock">23:00:00</span>
     </div>
 
     <!-- Center Dim Stats -->
     <div class="flex flex-col items-center gap-3 my-auto">
-      <div class="text-3xl opacity-40 animate-pulse">⚔️💤</div>
+      <div class="text-3xl opacity-40 animate-pulse">AUTO HUNTING</div>
       <div class="text-xs text-slate-400 font-bold" id="sleepStageInfo">
         STAGE 1 (슬라임 초원) 사냥 중
       </div>
       <div class="w-full max-w-xs bg-[#090710] p-3 rounded border border-slate-800/80 text-[11px] text-left space-y-1">
         <div class="flex justify-between">
-          <span class="text-slate-500">💰 획득한 골드</span>
+          <span class="text-slate-500"><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 획득한 골드</span></span>
           <span id="sleepGoldGained" class="text-amber-400/80 font-mono">+0</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-500">💎 획득한 보석</span>
+          <span class="text-slate-500"><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 획득한 보석</span></span>
           <span id="sleepGemsGained" class="text-cyan-400/80 font-mono">+0</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-500">🛡️ 용사 체력</span>
+          <span class="text-slate-500"><svg class="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 용사 체력</span>
           <span id="sleepHeroHp" class="text-emerald-500/80 font-mono">100/100</span>
         </div>
       </div>
@@ -959,7 +1023,7 @@
     <!-- Bottom Wake Up Prompt -->
     <div class="flex flex-col items-center gap-2 w-full max-w-xs">
       <button id="btnWakeUp" class="pixel-btn w-full bg-[#181329] hover:bg-[#281f44] text-yellow-400 font-bold text-xs sm:text-sm py-2.5 rounded border border-yellow-500/40 shadow-lg">
-        🔓 터치하여 절전 모드 해제
+        터치하여 절전 모드 해제
       </button>
       <span class="text-[10px] text-slate-600">배터리 절약을 위해 화면 렌더링이 최소화됩니다.</span>
     </div>
@@ -971,7 +1035,7 @@
     <div class="pixel-box w-full max-w-md bg-[#18122d] p-3 sm:p-4 flex flex-col gap-2.5 border-yellow-500 shadow-2xl max-h-[90vh]">
       <div class="flex justify-between items-center border-b border-[#362758] pb-1.5">
         <h3 class="text-sm sm:text-base font-extrabold text-yellow-300 flex items-center gap-1.5">
-          🗺️ 전체 스테이지 탐색 (1 ~ 5000)
+          <svg class="w-4 h-4 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><path d="M9 3v15M15 6v15"/></svg> 전체 스테이지 탐색 (1 ~ 5000)
         </h3>
         <button id="btnCloseStageModal" class="text-slate-400 hover:text-white font-bold px-1.5 text-base">✕</button>
       </div>
@@ -994,10 +1058,10 @@
       <!-- Quick Jump Buttons -->
       <div class="flex items-center justify-between gap-1 text-[10px] px-0.5">
         <button id="btnJumpToCurrentStage" class="pixel-btn px-2 py-0.5 bg-[#251a42] hover:bg-[#382663] text-cyan-300 rounded font-bold">
-          📍 현재 진행 위치로
+          현재 진행 위치로
         </button>
         <button id="btnJumpToHighestStage" class="pixel-btn px-2 py-0.5 bg-[#251a42] hover:bg-[#382663] text-yellow-300 rounded font-bold">
-          🏆 최고 도전 위치로
+          최고 도전 위치로
         </button>
       </div>
 
@@ -1011,7 +1075,7 @@
   <!-- 5. RESET CONFIRMATION IN-PAGE MODAL -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="pixel-box w-full max-w-xs sm:max-w-sm bg-[#22101a] p-4 flex flex-col items-center gap-3 text-center border-rose-500 shadow-2xl">
-      <div class="text-3xl animate-bounce">⚠️</div>
+      <div class="text-3xl animate-bounce">!</div>
       <h3 class="text-sm sm:text-base font-extrabold text-rose-300">데이터 완전 초기화</h3>
       <p class="text-xs text-slate-300 leading-relaxed">
         정말로 모든 스텟, 장비, 뽑기 레벨을 초기화하고 처음부터 다시 시작하시겠습니까?<br>
@@ -1149,6 +1213,34 @@
     const audio = new RetroAudio();
 
     /* ============================================================
+     * VECTOR SVG ICON SYSTEM (Concept-matched RPG Vector Icons)
+     * ============================================================ */
+    const SVG_ICONS = {
+      sword: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
+      armor: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      shield: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      helmet: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 13a7 7 0 0 1 14 0v4l-2 2H7l-2-2v-4z"/><path d="M9 12h6v3H9z" fill="currentColor"/></svg>',
+      ring: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="6"/><polygon points="12 3 15 7 12 9 9 7 12 3" fill="currentColor"/></svg>',
+      crown: '<svg class="{cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 4l2.5 7L19 7l2 9H3z"/></svg>',
+      coin: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg>',
+      gem: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg>',
+      bolt: '<svg class="{cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>',
+      relic: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg>',
+      heart: '<svg class="{cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.8-9.5-9.2C1.2 8.7 3 5 6.5 5c2 0 3.7 1.1 4.5 2.6C11.8 6.1 13.5 5 15.5 5 19 5 20.8 8.7 19.5 11.8 17.5 16.2 12 21 12 21z"/></svg>',
+      target: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+      flame: '<svg class="{cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.5 3 5.5 3 9a3 3 0 0 1-6 0c0-1.2.4-2.2 1-3-3 1-5 4-5 7a7 7 0 0 0 14 0c0-4.5-3.5-8.5-7-13z"/></svg>',
+      sparkle: '<svg class="{cls}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/></svg>',
+      clock: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>',
+      lock: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+      map: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/></svg>',
+      wind: '<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>',
+    };
+    function svgIcon(name, cls = 'w-4 h-4 inline-block shrink-0') {
+      const tpl = SVG_ICONS[name] || SVG_ICONS.sparkle;
+      return tpl.replace('{cls}', cls);
+    }
+
+    /* ============================================================
      * GAME CONFIGURATION & STATIC DEFINITIONS
      * ============================================================ */
     const TIERS = [
@@ -1162,10 +1254,10 @@
     ];
 
     const EQUIP_TYPES = {
-      weapon: { name: '무기', statName: '공격력', icon: '🗡️' },
-      armor: { name: '갑옷', statName: '체력', icon: '🛡️' },
-      helmet: { name: '투구', statName: '체력회복', icon: '🪖' },
-      ring: { name: '반지', statName: '치명타피해', icon: '💍' },
+      weapon: { name: '무기', statName: '공격력', icon: svgIcon('sword', 'w-5 h-5 text-slate-200') },
+      armor: { name: '갑옷', statName: '체력', icon: svgIcon('armor', 'w-5 h-5 text-slate-200') },
+      helmet: { name: '투구', statName: '체력회복', icon: svgIcon('helmet', 'w-5 h-5 text-slate-200') },
+      ring: { name: '반지', statName: '치명타피해', icon: svgIcon('ring', 'w-5 h-5 text-slate-200') },
     };
 
     const GEAR_NAMES = {
@@ -1182,7 +1274,7 @@
       {
         key: 'relic_sword',
         name: '전설의 성검 파편',
-        icon: '🗡️',
+        icon: svgIcon('sword', 'w-5 h-5 text-rose-400'),
         tier: 4, // 영웅
         optionName: '피해량(공격력) 증가',
         baseBuff: 15, // +15%
@@ -1193,7 +1285,7 @@
       {
         key: 'relic_tree',
         name: '불멸의 세계수 잎',
-        icon: '🌿',
+        icon: svgIcon('heart', 'w-5 h-5 text-emerald-400'),
         tier: 3, // 희귀
         optionName: '생명력(최대 체력) 증가',
         baseBuff: 20, // +20%
@@ -1204,7 +1296,7 @@
       {
         key: 'relic_dragon_eye',
         name: '파멸의 붉은 용안',
-        icon: '👁️',
+        icon: svgIcon('target', 'w-5 h-5 text-amber-400'),
         tier: 5, // 전설
         optionName: '치명타 피해 증가',
         baseBuff: 50, // +50%
@@ -1215,7 +1307,7 @@
       {
         key: 'relic_midas_cup',
         name: '미다스의 황금 잔',
-        icon: '🏆',
+        icon: svgIcon('coin', 'w-5 h-5 text-amber-400'),
         tier: 4, // 영웅
         optionName: '골드 획득량 증가',
         baseBuff: 10, // +10% (1렙 시작)
@@ -1226,7 +1318,7 @@
       {
         key: 'relic_gem_compass',
         name: '에테르 보석 나침반',
-        icon: '🧭',
+        icon: svgIcon('gem', 'w-5 h-5 text-cyan-400'),
         tier: 5, // 전설
         optionName: '보석 획득량 증가',
         baseBuff: 1, // +1% (1렙 시작)
@@ -1237,7 +1329,7 @@
       {
         key: 'relic_hermes_wing',
         name: '신속의 헤르메스 날개',
-        icon: '🪽',
+        icon: svgIcon('bolt', 'w-5 h-5 text-yellow-400'),
         tier: 4, // 영웅
         optionName: '공격 속도 증가',
         baseBuff: 15, // +15%
@@ -1248,7 +1340,7 @@
       {
         key: 'relic_holy_grail',
         name: '치유의 대천사 성배',
-        icon: '🍷',
+        icon: svgIcon('relic', 'w-5 h-5 text-pink-400'),
         tier: 3, // 희귀
         optionName: '체력 회복력 증가',
         baseBuff: 35, // +35%
@@ -1259,7 +1351,7 @@
       {
         key: 'relic_chrono_clock',
         name: '시공간의 모래시계',
-        icon: '⏳',
+        icon: svgIcon('clock', 'w-5 h-5 text-purple-400'),
         tier: 6, // 신화
         optionName: '스킬 쿨타임 감소',
         baseBuff: 10, // -10%
@@ -1313,56 +1405,56 @@
 
     // 50 Epic Dungeon Regions spanning 5000 Stages (100 stages per region)
     const REGION_THEMES = [
-      { id: 1, name: '슬라임 초원', icon: '🟢', range: '1~100', desc: '초보 용사들이 기초 수련을 하는 평화로운 초원', baseType: 'slime', colors: { body: '#22c55e', dark: '#15803d', bossBody: '#a855f7', bossDark: '#7e22ce' }, prefixes: ['숲의', '야생', '초원', '새싹', '거대'], bossPrefix: '대왕 슬라임' },
-      { id: 2, name: '고블린 지하동굴', icon: '👺', range: '101~200', desc: '도적 고블린 무리가 보물을 숨겨둔 암흑 동굴', baseType: 'goblin', colors: { skin: '#65a30d', clothes: '#78350f', bossBody: '#dc2626' }, prefixes: ['동굴', '도적', '정예', '붉은눈', '단도'], bossPrefix: '고블린 대족장' },
-      { id: 3, name: '해골 지하묘지', icon: '💀', range: '201~300', desc: '망령과 언데드 병사들이 잠들어 있는 고대 묘지', baseType: 'skeleton', colors: { bone: '#e2e8f0', dark: '#334155', bossBody: '#64748b' }, prefixes: ['망령', '흑마법', '해골', '부활한', '저주받은'], bossPrefix: '불멸의 리치왕' },
-      { id: 4, name: '오크 산적요새', icon: '👹', range: '301~400', desc: '괴력의 오크 전사들이 세운 난공불락의 산적 요새', baseType: 'orc', colors: { skin: '#4d7c0f', clothes: '#573010', bossBody: '#b91c1c' }, prefixes: ['철퇴', '광전사', '흉포한', '정예', '바위'], bossPrefix: '오크 파괴군주' },
-      { id: 5, name: '원혼의 늪지대', icon: '👻', range: '401~500', desc: '독기와 안개로 가득 찬 원혼들의 저주받은 늪', baseType: 'wraith', colors: { body: '#818cf8', dark: '#312e81', glow: '#38bdf8' }, prefixes: ['원혼', '독안개', '방황하는', '심연', '유령'], bossPrefix: '심연의 원혼제왕' },
-      { id: 6, name: '타락한 암흑 기사성', icon: '🏰', range: '501~600', desc: '마왕의 마기에 타락한 고대 성기사들의 요새', baseType: 'knight', colors: { body: '#334155', dark: '#0f172a', trim: '#f43f5e' }, prefixes: ['타락한', '암흑', '파계', '피의', '칠흑'], bossPrefix: '타락 성기사단장' },
-      { id: 7, name: '화염 골렘 신전', icon: '🌋', range: '601~700', desc: '끓어오르는 용암 속에 잠들어 있는 화염 골렘', baseType: 'golem', colors: { body: '#ea580c', dark: '#7c2d12', core: '#facc15' }, prefixes: ['용암', '화염', '불꽃', '마그마', '작열'], bossPrefix: '용암 골렘왕 이그니스' },
-      { id: 8, name: '얼어붙은 빙하 절벽', icon: '❄️', range: '701~800', desc: '영구 동토층에 서식하는 냉기 마수들의 서식지', baseType: 'goblin', colors: { skin: '#38bdf8', clothes: '#0369a1', bossBody: '#0284c7' }, prefixes: ['혹한', '절대영도', '서리', '눈보라', '빙결'], bossPrefix: '설산의 빙룡왕' },
-      { id: 9, name: '사막의 황금 피라미드', icon: '🏺', range: '801~900', desc: '고대 파라오와 저주받은 미라들의 모래 미궁', baseType: 'skeleton', colors: { bone: '#fef08a', dark: '#854d0e', bossBody: '#eab308' }, prefixes: ['황금', '미라', '모래폭풍', '파라오', '영겁'], bossPrefix: '고대 황금수호신' },
-      { id: 10, name: '심연의 마왕성 외곽', icon: '🚪', range: '901~1000', desc: '마계의 군단이 집결하는 마왕성의 거대한 입구', baseType: 'demon', colors: { body: '#dc2626', dark: '#450a0a', horn: '#f59e0b' }, prefixes: ['지옥', '심연', '악마', '마계', '파멸'], bossPrefix: '마계 1군단장 벨리알' },
-      { id: 11, name: '공허의 차원 균열', icon: '🌌', range: '1001~1100', desc: '시공간이 붕괴되어 공허의 괴수들이 쏟아지는 균열', baseType: 'wraith', colors: { body: '#c084fc', dark: '#581c87', glow: '#ec4899' }, prefixes: ['공허', '차원', '균열', '암흑물질', '이계'], bossPrefix: '공허의 포식자' },
-      { id: 12, name: '비룡의 안식처', icon: '🐉', range: '1101~1200', desc: '하늘을 지배하는 고대 와이번과 드레이크의 산맥', baseType: 'dragon', colors: { body: '#b91c1c', dark: '#450a0a', horn: '#facc15' }, prefixes: ['비룡', '드레이크', '용혈', '뇌룡', '폭풍'], bossPrefix: '흑룡왕 카라시스' },
-      { id: 13, name: '기계 드워프 유적', icon: '⚙️', range: '1201~1300', desc: '고대 마도 공학으로 움직이는 불멸의 기계 병기들', baseType: 'golem', colors: { body: '#94a3b8', dark: '#334155', core: '#38bdf8' }, prefixes: ['강철', '태엽', '증기', '마도기계', '합금'], bossPrefix: '기계거신 오메가' },
-      { id: 14, name: '천상 타락의 신전', icon: '🪽', range: '1301~1400', desc: '타락한 천사들과 왜곡된 신성 마법이 흐르는 성역', baseType: 'knight', colors: { body: '#f8fafc', dark: '#475569', trim: '#a855f7' }, prefixes: ['타락천사', '심판', '단죄', '혼돈', '광휘'], bossPrefix: '타락대천사 루시페르' },
-      { id: 15, name: '마계 결사대 회랑', icon: '🩸', range: '1401~1500', desc: '마왕의 직속 결사대와 흡혈 귀족들이 도사리는 회랑', baseType: 'demon', colors: { body: '#991b1b', dark: '#18181b', horn: '#ef4444' }, prefixes: ['흡혈', '진홍', '선혈', '결사대', '어둠'], bossPrefix: '진홍의 혈마왕' },
-      { id: 16, name: '심연의 마왕성 옥좌', icon: '👑', range: '1501~1600', desc: '도트 대륙을 저주에 빠뜨린 마왕 바알의 본거지', baseType: 'demon', colors: { body: '#7f1d1d', dark: '#09090b', horn: '#ffd700' }, prefixes: ['마왕직속', '파천', '종말', '재앙', '마황'], bossPrefix: '최종 마왕 바알 1세' },
-      { id: 17, name: '시공간의 틈새', icon: '⏳', range: '1601~1700', desc: '과거와 미래가 뒤엉킨 초차원 시간의 회랑', baseType: 'wraith', colors: { body: '#22d3ee', dark: '#083344', glow: '#f43f5e' }, prefixes: ['시간왜곡', '영겁', '크로노스', '시공', '초월'], bossPrefix: '시간의 지배자 크로노' },
-      { id: 18, name: '원초의 혼돈 영역', icon: '👁️', range: '1701~1800', desc: '세계가 창조되기 이전의 원초적 어둠이 살아 숨쉬는 곳', baseType: 'orc', colors: { skin: '#3b0764', clothes: '#1e1b4b', bossBody: '#701a75' }, prefixes: ['원초', '카오스', '혼돈', '공포', '무저갱'], bossPrefix: '태초의 마신 아자토스' },
-      { id: 19, name: '신들의 시험 제단', icon: '⚡', range: '1801~1900', desc: '진정한 초월 용사만이 발을 들일 수 있는 신들의 시험장', baseType: 'knight', colors: { body: '#fef08a', dark: '#713f12', trim: '#38bdf8' }, prefixes: ['신성', '발키리', '천명', '신화', '궁극'], bossPrefix: '신벌의 재판관 미카엘' },
-      { id: 20, name: '우주의 끝 특이점', icon: '🪐', range: '1901~2000', desc: '모든 물질과 빛마저 흡수하는 최후의 우주 특이점', baseType: 'dragon', colors: { body: '#4c0519', dark: '#030712', horn: '#38bdf8' }, prefixes: ['성간', '특이점', '블랙홀', '종말', '우주'], bossPrefix: '종말의 창조신 제노스' },
-      { id: 21, name: '성운의 별빛 요람', icon: '✨', range: '2001~2100', desc: '초신성의 잔해에서 태어난 순수한 별빛 원소의 안식처', baseType: 'slime', colors: { body: '#38bdf8', dark: '#0284c7', bossBody: '#818cf8', bossDark: '#4338ca' }, prefixes: ['별빛', '성운', '에테르', '광휘', '유성'], bossPrefix: '성간 성운의 모체' },
-      { id: 22, name: '비취빛 수정 동굴', icon: '💎', range: '2101~2200', desc: '마력의 파동이 응축되어 결정화된 고대 수정 광맥', baseType: 'golem', colors: { body: '#10b981', dark: '#064e3b', core: '#6ee7b7' }, prefixes: ['수정', '비취', '공명', '경화', '마석'], bossPrefix: '수정 수호거신 크리스탈' },
-      { id: 23, name: '환영의 안개 숲', icon: '🌫️', range: '2201~2300', desc: '현실과 환각의 경계가 무너진 끝없는 안개 숲', baseType: 'wraith', colors: { body: '#94a3b8', dark: '#475569', glow: '#cbd5e1' }, prefixes: ['신기루', '환영', '미혹', '그림자', '몽환'], bossPrefix: '환영의 여왕 미리엘' },
-      { id: 24, name: '진홍빛 혈풍 사막', icon: '🌪️', range: '2301~2400', desc: '붉은 모래폭풍이 용사의 살점을 파고드는 잔혹한 불모지', baseType: 'goblin', colors: { skin: '#e11d48', clothes: '#881337', bossBody: '#9f1239' }, prefixes: ['혈풍', '모래칼날', '살기', '갈증', '적색'], bossPrefix: '혈풍의 암살왕 자칼' },
-      { id: 25, name: '천공의 부유 제도', icon: '🏝️', range: '2401~2500', desc: '구름 위에 떠 있는 고대 공중 도시의 방어 유적', baseType: 'knight', colors: { body: '#e0f2fe', dark: '#0369a1', trim: '#f59e0b' }, prefixes: ['비행', '천공', '부유', '질풍', '하늘'], bossPrefix: '천공 수호대장 에어로스' },
-      { id: 26, name: '흑요석 마그마 분화구', icon: '🌋', range: '2501~2600', desc: '행성의 내핵과 맞닿아 있는 끝없는 흑요석 용암 바다', baseType: 'golem', colors: { body: '#18181b', dark: '#09090b', core: '#ef4444' }, prefixes: ['흑요석', '초고열', '열핵', '분출', '화쇄류'], bossPrefix: '흑요석 거신 볼카누스' },
-      { id: 27, name: '망각의 고대 도서관', icon: '📜', range: '2601~2700', desc: '잊혀진 세계의 모든 금기 주문과 역사가 잠든 서고', baseType: 'skeleton', colors: { bone: '#cbd5e1', dark: '#1e293b', bossBody: '#475569' }, prefixes: ['망각', '금서', '지식', '봉인', '서약'], bossPrefix: '금서의 대마도사 니벨룽' },
-      { id: 28, name: '용의 심장 제단', icon: '🐲', range: '2701~2800', desc: '모든 드래곤의 시조가 잠들어 있는 붉은 용암 제단', baseType: 'dragon', colors: { body: '#dc2626', dark: '#7f1d1d', horn: '#f59e0b' }, prefixes: ['용심', '화염숨결', '원초룡', '군림', '역린'], bossPrefix: '고룡황 이그나르' },
-      { id: 29, name: '그림자 암살자 결계', icon: '🗡️', range: '2801~2900', desc: '빛이 도달하지 못하는 영구적인 그림자 차원의 암살 본거지', baseType: 'wraith', colors: { body: '#475569', dark: '#0f172a', glow: '#a855f7' }, prefixes: ['그림자', '암영', '은신', '칠흑', '배후'], bossPrefix: '그림자 군주 섀도우팽' },
-      { id: 30, name: '빛의 대성당 지성소', icon: '🕯️', range: '2901~3000', desc: '절대적인 정화의 빛으로 침입자를 불태우는 신성 영역', baseType: 'knight', colors: { body: '#fef9c3', dark: '#854d0e', trim: '#38bdf8' }, prefixes: ['신광', '절대정화', '성휘', '성흔', '축복'], bossPrefix: '지성소의 대천벌관 우리엘' },
-      { id: 31, name: '뫼비우스 나선 회랑', icon: '🌀', range: '3001~3100', desc: '시작과 끝이 연결되어 영원히 벗어날 수 없는 나선 회랑', baseType: 'orc', colors: { skin: '#1e1b4b', clothes: '#312e81', bossBody: '#4338ca' }, prefixes: ['뫼비우스', '무한루프', '나선', '왜곡', '반전'], bossPrefix: '나선 왜곡자 우로보로스' },
-      { id: 32, name: '영겁의 동결 바다', icon: '🧊', range: '3101~3200', desc: '생명의 맥박마저 얼려버리는 극한의 절대영도 빙해', baseType: 'slime', colors: { body: '#67e8f9', dark: '#0e7490', bossBody: '#06b6d4', bossDark: '#164e63' }, prefixes: ['영하', '빙정', '한기', '동면', '유빙'], bossPrefix: '동결해의 지배자 요툰' },
-      { id: 33, name: '심연의 나락 계곡', icon: '🕳️', range: '3201~3300', desc: '끝없이 떨어지는 암흑의 낭떠러지와 악마들의 소굴', baseType: 'demon', colors: { body: '#450a0a', dark: '#1c1917', horn: '#dc2626' }, prefixes: ['나락', '추락', '심연', '무저', '절망'], bossPrefix: '나락의 지배귀 압돈' },
-      { id: 34, name: '황혼의 발할라 전장', icon: '⚔️', range: '3301~3400', desc: '죽지 않는 영웅들의 영혼이 끝없는 전쟁을 치르는 성역', baseType: 'knight', colors: { body: '#fde047', dark: '#78350f', trim: '#b91c1c' }, prefixes: ['발할라', '전혼', '영웅', '불굴', '투혼'], bossPrefix: '영웅왕 길가메쉬' },
-      { id: 35, name: '카오스 마력 소용돌이', icon: '🔮', range: '3401~3500', desc: '원초 마력이 제어되지 않고 폭주하는 위험천만한 폭풍지대', baseType: 'wraith', colors: { body: '#d946ef', dark: '#701a75', glow: '#f472b6' }, prefixes: ['마력폭풍', '카오스', '과부하', '변이', '격류'], bossPrefix: '카오스 직조자 에레보스' },
-      { id: 36, name: '신화의 거인 고원', icon: '🗿', range: '3501~3600', desc: '산맥을 들어올리는 거인들이 서식하는 태고의 고원', baseType: 'golem', colors: { body: '#78716c', dark: '#292524', core: '#f97316' }, prefixes: ['티탄', '태고', '대지흔들', '거석', '괴력'], bossPrefix: '티탄의 거신 아틀라스' },
-      { id: 37, name: '차원 침식의 정원', icon: '🥀', range: '3601~3700', desc: '차원의 경계가 녹아내리며 검붉은 독화가 피어난 정원', baseType: 'goblin', colors: { skin: '#831843', clothes: '#4c0519', bossBody: '#be123c' }, prefixes: ['침식', '부식', '독화', '황폐', '가시'], bossPrefix: '부식의 여왕 벨라도나' },
-      { id: 38, name: '영혼의 심판의 저울', icon: '⚖️', range: '3701~3800', desc: '모든 영혼의 죄악을 달아 심판하는 사후세계의 법정', baseType: 'skeleton', colors: { bone: '#e2e8f0', dark: '#0f172a', bossBody: '#b45309' }, prefixes: ['심판', '단죄', '속죄', '영혼무게', '영겁'], bossPrefix: '명계의 집행관 아누비스' },
-      { id: 39, name: '초신성 폭발 중심핵', icon: '💥', range: '3801~3900', desc: '항성이 폭발하며 무한한 에너지를 방출하는 핵 중심부', baseType: 'dragon', colors: { body: '#f97316', dark: '#7c2d12', horn: '#fde047' }, prefixes: ['초신성', '핵융합', '작열광', '플라즈마', '섬광'], bossPrefix: '성핵의 파괴신 솔라리스' },
-      { id: 40, name: '태초의 심연 근원지', icon: '🌌', range: '3901~4000', desc: '우주의 빛이 탄생하기 이전부터 존재했던 심연의 근원지', baseType: 'demon', colors: { body: '#1e1b4b', dark: '#020617', horn: '#818cf8' }, prefixes: ['원초심연', '암흑물질', '무한', '무', '근원'], bossPrefix: '심연의 원류 카오스 엠페러' },
-      { id: 41, name: '다차원 퀀텀 넥서스', icon: '💠', range: '4001~4100', desc: '수억 개의 평행우주가 교차하는 고차원 에너지 집합체', baseType: 'golem', colors: { body: '#06b6d4', dark: '#164e63', core: '#a5f3fc' }, prefixes: ['양자', '넥서스', '차원도약', '위상변위', '중첩'], bossPrefix: '양자 수호체 퀀타' },
-      { id: 42, name: '시간의 종착역: 에테르 회랑', icon: '🕰️', range: '4101~4200', desc: '모든 시간선이 수렴하여 종말을 맞이하는 마지막 정거장', baseType: 'wraith', colors: { body: '#6366f1', dark: '#1e1b4b', glow: '#c7d2fe' }, prefixes: ['크로니클', '인과율', '시간선', '종착', '에테르'], bossPrefix: '인과의 파괴자 데스티니' },
-      { id: 43, name: '천공의 신화 판테온', icon: '🏛️', range: '4201~4300', desc: '모든 신화의 주신들이 보좌에 앉아 세계를 굽어살피는 신전', baseType: 'knight', colors: { body: '#f8fafc', dark: '#334155', trim: '#eab308' }, prefixes: ['신좌', '신격', '권능', '천상의지', '만신전'], bossPrefix: '만신의 통치자 제우스 렉스' },
-      { id: 44, name: '암흑물질 나선 성운', icon: '🌠', range: '4301~4400', desc: '빛조차 탈출하지 못하는 초고밀도 암흑 물질의 소용돌이', baseType: 'orc', colors: { skin: '#0f172a', clothes: '#1e293b', bossBody: '#334155' }, prefixes: ['암흑에너지', '중력붕괴', '사건의지평선', '밀도', '붕괴'], bossPrefix: '중력의 폭군 그라비톤' },
-      { id: 45, name: '진홍의 불사조 둥지', icon: '🔥', range: '4401~4500', desc: '죽을 때마다 더 강한 화염으로 부활하는 태양의 불사조 둥지', baseType: 'dragon', colors: { body: '#ef4444', dark: '#7f1d1d', horn: '#fbbf24' }, prefixes: ['불사', '영생', '열화', '환생', '홍염'], bossPrefix: '태양불사조 페닉스' },
-      { id: 46, name: '무한의 거울 미궁', icon: '🪞', range: '4501~4600', desc: '자신의 가장 어두운 내면과 싸워야 하는 무한한 거울 미로', baseType: 'wraith', colors: { body: '#e0e7ff', dark: '#3730a3', glow: '#818cf8' }, prefixes: ['거울상', '반사', '도플갱어', '왜곡', '이면'], bossPrefix: '거울의 지배자 스펙터' },
-      { id: 47, name: '성유물 봉인 제단', icon: '🏺', range: '4601~4700', desc: '태고의 8대 유물이 처음 주조되었던 신성한 원초의 제단', baseType: 'slime', colors: { body: '#eab308', dark: '#713f12', bossBody: '#fde047', bossDark: '#854d0e' }, prefixes: ['성유물', '태고의힘', '봉인해제', '고대유산', '각성'], bossPrefix: '성유물의 수호신 파프니르' },
-      { id: 48, name: '창조와 파멸의 경계선', icon: '☯️', range: '4701~4800', desc: '물질의 생성과 소멸이 한 호흡으로 이루어지는 세계의 경계선', baseType: 'knight', colors: { body: '#cbd5e1', dark: '#0f172a', trim: '#ef4444' }, prefixes: ['음양', '창조', '파멸', '균형', '조율'], bossPrefix: '차원 조율자 오르도' },
-      { id: 49, name: '초월자의 신역: 아스트랄 차원', icon: '🔯', range: '4801~4900', desc: '필멸자의 한계를 넘어선 초월자만이 도달할 수 있는 신성 영역', baseType: 'demon', colors: { body: '#581c87', dark: '#1e1b4b', horn: '#ec4899' }, prefixes: ['아스트랄', '초월신격', '정점', '신역', '무한한영혼'], bossPrefix: '아스트랄 군주 데미우르고스' },
-      { id: 50, name: '세계의 정점: 오메가 특이점', icon: '👑', range: '4901~5000', desc: '스테이지 5000 최종 도달점! 모든 차원의 시초이자 끝을 관장하는 정점', baseType: 'dragon', colors: { body: '#ffd700', dark: '#78350f', horn: '#38bdf8' }, prefixes: ['오메가', '궁극', '최종정점', '영겁의창조', '만물의끝'], bossPrefix: '만물의 창조주 & 파괴신 [OMEGA]' }
+      { id: 1, name: '슬라임 초원', icon: '', range: '1~100', desc: '초보 용사들이 기초 수련을 하는 평화로운 초원', baseType: 'slime', colors: { body: '#22c55e', dark: '#15803d', bossBody: '#a855f7', bossDark: '#7e22ce' }, prefixes: ['숲의', '야생', '초원', '새싹', '거대'], bossPrefix: '대왕 슬라임' },
+      { id: 2, name: '고블린 지하동굴', icon: '', range: '101~200', desc: '도적 고블린 무리가 보물을 숨겨둔 암흑 동굴', baseType: 'goblin', colors: { skin: '#65a30d', clothes: '#78350f', bossBody: '#dc2626' }, prefixes: ['동굴', '도적', '정예', '붉은눈', '단도'], bossPrefix: '고블린 대족장' },
+      { id: 3, name: '해골 지하묘지', icon: '', range: '201~300', desc: '망령과 언데드 병사들이 잠들어 있는 고대 묘지', baseType: 'skeleton', colors: { bone: '#e2e8f0', dark: '#334155', bossBody: '#64748b' }, prefixes: ['망령', '흑마법', '해골', '부활한', '저주받은'], bossPrefix: '불멸의 리치왕' },
+      { id: 4, name: '오크 산적요새', icon: '', range: '301~400', desc: '괴력의 오크 전사들이 세운 난공불락의 산적 요새', baseType: 'orc', colors: { skin: '#4d7c0f', clothes: '#573010', bossBody: '#b91c1c' }, prefixes: ['철퇴', '광전사', '흉포한', '정예', '바위'], bossPrefix: '오크 파괴군주' },
+      { id: 5, name: '원혼의 늪지대', icon: '', range: '401~500', desc: '독기와 안개로 가득 찬 원혼들의 저주받은 늪', baseType: 'wraith', colors: { body: '#818cf8', dark: '#312e81', glow: '#38bdf8' }, prefixes: ['원혼', '독안개', '방황하는', '심연', '유령'], bossPrefix: '심연의 원혼제왕' },
+      { id: 6, name: '타락한 암흑 기사성', icon: '', range: '501~600', desc: '마왕의 마기에 타락한 고대 성기사들의 요새', baseType: 'knight', colors: { body: '#334155', dark: '#0f172a', trim: '#f43f5e' }, prefixes: ['타락한', '암흑', '파계', '피의', '칠흑'], bossPrefix: '타락 성기사단장' },
+      { id: 7, name: '화염 골렘 신전', icon: '', range: '601~700', desc: '끓어오르는 용암 속에 잠들어 있는 화염 골렘', baseType: 'golem', colors: { body: '#ea580c', dark: '#7c2d12', core: '#facc15' }, prefixes: ['용암', '화염', '불꽃', '마그마', '작열'], bossPrefix: '용암 골렘왕 이그니스' },
+      { id: 8, name: '얼어붙은 빙하 절벽', icon: '', range: '701~800', desc: '영구 동토층에 서식하는 냉기 마수들의 서식지', baseType: 'goblin', colors: { skin: '#38bdf8', clothes: '#0369a1', bossBody: '#0284c7' }, prefixes: ['혹한', '절대영도', '서리', '눈보라', '빙결'], bossPrefix: '설산의 빙룡왕' },
+      { id: 9, name: '사막의 황금 피라미드', icon: '', range: '801~900', desc: '고대 파라오와 저주받은 미라들의 모래 미궁', baseType: 'skeleton', colors: { bone: '#fef08a', dark: '#854d0e', bossBody: '#eab308' }, prefixes: ['황금', '미라', '모래폭풍', '파라오', '영겁'], bossPrefix: '고대 황금수호신' },
+      { id: 10, name: '심연의 마왕성 외곽', icon: '', range: '901~1000', desc: '마계의 군단이 집결하는 마왕성의 거대한 입구', baseType: 'demon', colors: { body: '#dc2626', dark: '#450a0a', horn: '#f59e0b' }, prefixes: ['지옥', '심연', '악마', '마계', '파멸'], bossPrefix: '마계 1군단장 벨리알' },
+      { id: 11, name: '공허의 차원 균열', icon: '', range: '1001~1100', desc: '시공간이 붕괴되어 공허의 괴수들이 쏟아지는 균열', baseType: 'wraith', colors: { body: '#c084fc', dark: '#581c87', glow: '#ec4899' }, prefixes: ['공허', '차원', '균열', '암흑물질', '이계'], bossPrefix: '공허의 포식자' },
+      { id: 12, name: '비룡의 안식처', icon: '', range: '1101~1200', desc: '하늘을 지배하는 고대 와이번과 드레이크의 산맥', baseType: 'dragon', colors: { body: '#b91c1c', dark: '#450a0a', horn: '#facc15' }, prefixes: ['비룡', '드레이크', '용혈', '뇌룡', '폭풍'], bossPrefix: '흑룡왕 카라시스' },
+      { id: 13, name: '기계 드워프 유적', icon: '', range: '1201~1300', desc: '고대 마도 공학으로 움직이는 불멸의 기계 병기들', baseType: 'golem', colors: { body: '#94a3b8', dark: '#334155', core: '#38bdf8' }, prefixes: ['강철', '태엽', '증기', '마도기계', '합금'], bossPrefix: '기계거신 오메가' },
+      { id: 14, name: '천상 타락의 신전', icon: '', range: '1301~1400', desc: '타락한 천사들과 왜곡된 신성 마법이 흐르는 성역', baseType: 'knight', colors: { body: '#f8fafc', dark: '#475569', trim: '#a855f7' }, prefixes: ['타락천사', '심판', '단죄', '혼돈', '광휘'], bossPrefix: '타락대천사 루시페르' },
+      { id: 15, name: '마계 결사대 회랑', icon: '', range: '1401~1500', desc: '마왕의 직속 결사대와 흡혈 귀족들이 도사리는 회랑', baseType: 'demon', colors: { body: '#991b1b', dark: '#18181b', horn: '#ef4444' }, prefixes: ['흡혈', '진홍', '선혈', '결사대', '어둠'], bossPrefix: '진홍의 혈마왕' },
+      { id: 16, name: '심연의 마왕성 옥좌', icon: '', range: '1501~1600', desc: '도트 대륙을 저주에 빠뜨린 마왕 바알의 본거지', baseType: 'demon', colors: { body: '#7f1d1d', dark: '#09090b', horn: '#ffd700' }, prefixes: ['마왕직속', '파천', '종말', '재앙', '마황'], bossPrefix: '최종 마왕 바알 1세' },
+      { id: 17, name: '시공간의 틈새', icon: '', range: '1601~1700', desc: '과거와 미래가 뒤엉킨 초차원 시간의 회랑', baseType: 'wraith', colors: { body: '#22d3ee', dark: '#083344', glow: '#f43f5e' }, prefixes: ['시간왜곡', '영겁', '크로노스', '시공', '초월'], bossPrefix: '시간의 지배자 크로노' },
+      { id: 18, name: '원초의 혼돈 영역', icon: '', range: '1701~1800', desc: '세계가 창조되기 이전의 원초적 어둠이 살아 숨쉬는 곳', baseType: 'orc', colors: { skin: '#3b0764', clothes: '#1e1b4b', bossBody: '#701a75' }, prefixes: ['원초', '카오스', '혼돈', '공포', '무저갱'], bossPrefix: '태초의 마신 아자토스' },
+      { id: 19, name: '신들의 시험 제단', icon: '', range: '1801~1900', desc: '진정한 초월 용사만이 발을 들일 수 있는 신들의 시험장', baseType: 'knight', colors: { body: '#fef08a', dark: '#713f12', trim: '#38bdf8' }, prefixes: ['신성', '발키리', '천명', '신화', '궁극'], bossPrefix: '신벌의 재판관 미카엘' },
+      { id: 20, name: '우주의 끝 특이점', icon: '', range: '1901~2000', desc: '모든 물질과 빛마저 흡수하는 최후의 우주 특이점', baseType: 'dragon', colors: { body: '#4c0519', dark: '#030712', horn: '#38bdf8' }, prefixes: ['성간', '특이점', '블랙홀', '종말', '우주'], bossPrefix: '종말의 창조신 제노스' },
+      { id: 21, name: '성운의 별빛 요람', icon: '', range: '2001~2100', desc: '초신성의 잔해에서 태어난 순수한 별빛 원소의 안식처', baseType: 'slime', colors: { body: '#38bdf8', dark: '#0284c7', bossBody: '#818cf8', bossDark: '#4338ca' }, prefixes: ['별빛', '성운', '에테르', '광휘', '유성'], bossPrefix: '성간 성운의 모체' },
+      { id: 22, name: '비취빛 수정 동굴', icon: '', range: '2101~2200', desc: '마력의 파동이 응축되어 결정화된 고대 수정 광맥', baseType: 'golem', colors: { body: '#10b981', dark: '#064e3b', core: '#6ee7b7' }, prefixes: ['수정', '비취', '공명', '경화', '마석'], bossPrefix: '수정 수호거신 크리스탈' },
+      { id: 23, name: '환영의 안개 숲', icon: '', range: '2201~2300', desc: '현실과 환각의 경계가 무너진 끝없는 안개 숲', baseType: 'wraith', colors: { body: '#94a3b8', dark: '#475569', glow: '#cbd5e1' }, prefixes: ['신기루', '환영', '미혹', '그림자', '몽환'], bossPrefix: '환영의 여왕 미리엘' },
+      { id: 24, name: '진홍빛 혈풍 사막', icon: '', range: '2301~2400', desc: '붉은 모래폭풍이 용사의 살점을 파고드는 잔혹한 불모지', baseType: 'goblin', colors: { skin: '#e11d48', clothes: '#881337', bossBody: '#9f1239' }, prefixes: ['혈풍', '모래칼날', '살기', '갈증', '적색'], bossPrefix: '혈풍의 암살왕 자칼' },
+      { id: 25, name: '천공의 부유 제도', icon: '', range: '2401~2500', desc: '구름 위에 떠 있는 고대 공중 도시의 방어 유적', baseType: 'knight', colors: { body: '#e0f2fe', dark: '#0369a1', trim: '#f59e0b' }, prefixes: ['비행', '천공', '부유', '질풍', '하늘'], bossPrefix: '천공 수호대장 에어로스' },
+      { id: 26, name: '흑요석 마그마 분화구', icon: '', range: '2501~2600', desc: '행성의 내핵과 맞닿아 있는 끝없는 흑요석 용암 바다', baseType: 'golem', colors: { body: '#18181b', dark: '#09090b', core: '#ef4444' }, prefixes: ['흑요석', '초고열', '열핵', '분출', '화쇄류'], bossPrefix: '흑요석 거신 볼카누스' },
+      { id: 27, name: '망각의 고대 도서관', icon: '', range: '2601~2700', desc: '잊혀진 세계의 모든 금기 주문과 역사가 잠든 서고', baseType: 'skeleton', colors: { bone: '#cbd5e1', dark: '#1e293b', bossBody: '#475569' }, prefixes: ['망각', '금서', '지식', '봉인', '서약'], bossPrefix: '금서의 대마도사 니벨룽' },
+      { id: 28, name: '용의 심장 제단', icon: '', range: '2701~2800', desc: '모든 드래곤의 시조가 잠들어 있는 붉은 용암 제단', baseType: 'dragon', colors: { body: '#dc2626', dark: '#7f1d1d', horn: '#f59e0b' }, prefixes: ['용심', '화염숨결', '원초룡', '군림', '역린'], bossPrefix: '고룡황 이그나르' },
+      { id: 29, name: '그림자 암살자 결계', icon: '', range: '2801~2900', desc: '빛이 도달하지 못하는 영구적인 그림자 차원의 암살 본거지', baseType: 'wraith', colors: { body: '#475569', dark: '#0f172a', glow: '#a855f7' }, prefixes: ['그림자', '암영', '은신', '칠흑', '배후'], bossPrefix: '그림자 군주 섀도우팽' },
+      { id: 30, name: '빛의 대성당 지성소', icon: '', range: '2901~3000', desc: '절대적인 정화의 빛으로 침입자를 불태우는 신성 영역', baseType: 'knight', colors: { body: '#fef9c3', dark: '#854d0e', trim: '#38bdf8' }, prefixes: ['신광', '절대정화', '성휘', '성흔', '축복'], bossPrefix: '지성소의 대천벌관 우리엘' },
+      { id: 31, name: '뫼비우스 나선 회랑', icon: '', range: '3001~3100', desc: '시작과 끝이 연결되어 영원히 벗어날 수 없는 나선 회랑', baseType: 'orc', colors: { skin: '#1e1b4b', clothes: '#312e81', bossBody: '#4338ca' }, prefixes: ['뫼비우스', '무한루프', '나선', '왜곡', '반전'], bossPrefix: '나선 왜곡자 우로보로스' },
+      { id: 32, name: '영겁의 동결 바다', icon: '', range: '3101~3200', desc: '생명의 맥박마저 얼려버리는 극한의 절대영도 빙해', baseType: 'slime', colors: { body: '#67e8f9', dark: '#0e7490', bossBody: '#06b6d4', bossDark: '#164e63' }, prefixes: ['영하', '빙정', '한기', '동면', '유빙'], bossPrefix: '동결해의 지배자 요툰' },
+      { id: 33, name: '심연의 나락 계곡', icon: '', range: '3201~3300', desc: '끝없이 떨어지는 암흑의 낭떠러지와 악마들의 소굴', baseType: 'demon', colors: { body: '#450a0a', dark: '#1c1917', horn: '#dc2626' }, prefixes: ['나락', '추락', '심연', '무저', '절망'], bossPrefix: '나락의 지배귀 압돈' },
+      { id: 34, name: '황혼의 발할라 전장', icon: '', range: '3301~3400', desc: '죽지 않는 영웅들의 영혼이 끝없는 전쟁을 치르는 성역', baseType: 'knight', colors: { body: '#fde047', dark: '#78350f', trim: '#b91c1c' }, prefixes: ['발할라', '전혼', '영웅', '불굴', '투혼'], bossPrefix: '영웅왕 길가메쉬' },
+      { id: 35, name: '카오스 마력 소용돌이', icon: '', range: '3401~3500', desc: '원초 마력이 제어되지 않고 폭주하는 위험천만한 폭풍지대', baseType: 'wraith', colors: { body: '#d946ef', dark: '#701a75', glow: '#f472b6' }, prefixes: ['마력폭풍', '카오스', '과부하', '변이', '격류'], bossPrefix: '카오스 직조자 에레보스' },
+      { id: 36, name: '신화의 거인 고원', icon: '', range: '3501~3600', desc: '산맥을 들어올리는 거인들이 서식하는 태고의 고원', baseType: 'golem', colors: { body: '#78716c', dark: '#292524', core: '#f97316' }, prefixes: ['티탄', '태고', '대지흔들', '거석', '괴력'], bossPrefix: '티탄의 거신 아틀라스' },
+      { id: 37, name: '차원 침식의 정원', icon: '', range: '3601~3700', desc: '차원의 경계가 녹아내리며 검붉은 독화가 피어난 정원', baseType: 'goblin', colors: { skin: '#831843', clothes: '#4c0519', bossBody: '#be123c' }, prefixes: ['침식', '부식', '독화', '황폐', '가시'], bossPrefix: '부식의 여왕 벨라도나' },
+      { id: 38, name: '영혼의 심판의 저울', icon: '', range: '3701~3800', desc: '모든 영혼의 죄악을 달아 심판하는 사후세계의 법정', baseType: 'skeleton', colors: { bone: '#e2e8f0', dark: '#0f172a', bossBody: '#b45309' }, prefixes: ['심판', '단죄', '속죄', '영혼무게', '영겁'], bossPrefix: '명계의 집행관 아누비스' },
+      { id: 39, name: '초신성 폭발 중심핵', icon: '', range: '3801~3900', desc: '항성이 폭발하며 무한한 에너지를 방출하는 핵 중심부', baseType: 'dragon', colors: { body: '#f97316', dark: '#7c2d12', horn: '#fde047' }, prefixes: ['초신성', '핵융합', '작열광', '플라즈마', '섬광'], bossPrefix: '성핵의 파괴신 솔라리스' },
+      { id: 40, name: '태초의 심연 근원지', icon: '', range: '3901~4000', desc: '우주의 빛이 탄생하기 이전부터 존재했던 심연의 근원지', baseType: 'demon', colors: { body: '#1e1b4b', dark: '#020617', horn: '#818cf8' }, prefixes: ['원초심연', '암흑물질', '무한', '무', '근원'], bossPrefix: '심연의 원류 카오스 엠페러' },
+      { id: 41, name: '다차원 퀀텀 넥서스', icon: '', range: '4001~4100', desc: '수억 개의 평행우주가 교차하는 고차원 에너지 집합체', baseType: 'golem', colors: { body: '#06b6d4', dark: '#164e63', core: '#a5f3fc' }, prefixes: ['양자', '넥서스', '차원도약', '위상변위', '중첩'], bossPrefix: '양자 수호체 퀀타' },
+      { id: 42, name: '시간의 종착역: 에테르 회랑', icon: '', range: '4101~4200', desc: '모든 시간선이 수렴하여 종말을 맞이하는 마지막 정거장', baseType: 'wraith', colors: { body: '#6366f1', dark: '#1e1b4b', glow: '#c7d2fe' }, prefixes: ['크로니클', '인과율', '시간선', '종착', '에테르'], bossPrefix: '인과의 파괴자 데스티니' },
+      { id: 43, name: '천공의 신화 판테온', icon: '', range: '4201~4300', desc: '모든 신화의 주신들이 보좌에 앉아 세계를 굽어살피는 신전', baseType: 'knight', colors: { body: '#f8fafc', dark: '#334155', trim: '#eab308' }, prefixes: ['신좌', '신격', '권능', '천상의지', '만신전'], bossPrefix: '만신의 통치자 제우스 렉스' },
+      { id: 44, name: '암흑물질 나선 성운', icon: '', range: '4301~4400', desc: '빛조차 탈출하지 못하는 초고밀도 암흑 물질의 소용돌이', baseType: 'orc', colors: { skin: '#0f172a', clothes: '#1e293b', bossBody: '#334155' }, prefixes: ['암흑에너지', '중력붕괴', '사건의지평선', '밀도', '붕괴'], bossPrefix: '중력의 폭군 그라비톤' },
+      { id: 45, name: '진홍의 불사조 둥지', icon: '', range: '4401~4500', desc: '죽을 때마다 더 강한 화염으로 부활하는 태양의 불사조 둥지', baseType: 'dragon', colors: { body: '#ef4444', dark: '#7f1d1d', horn: '#fbbf24' }, prefixes: ['불사', '영생', '열화', '환생', '홍염'], bossPrefix: '태양불사조 페닉스' },
+      { id: 46, name: '무한의 거울 미궁', icon: '', range: '4501~4600', desc: '자신의 가장 어두운 내면과 싸워야 하는 무한한 거울 미로', baseType: 'wraith', colors: { body: '#e0e7ff', dark: '#3730a3', glow: '#818cf8' }, prefixes: ['거울상', '반사', '도플갱어', '왜곡', '이면'], bossPrefix: '거울의 지배자 스펙터' },
+      { id: 47, name: '성유물 봉인 제단', icon: '', range: '4601~4700', desc: '태고의 8대 유물이 처음 주조되었던 신성한 원초의 제단', baseType: 'slime', colors: { body: '#eab308', dark: '#713f12', bossBody: '#fde047', bossDark: '#854d0e' }, prefixes: ['성유물', '태고의힘', '봉인해제', '고대유산', '각성'], bossPrefix: '성유물의 수호신 파프니르' },
+      { id: 48, name: '창조와 파멸의 경계선', icon: '', range: '4701~4800', desc: '물질의 생성과 소멸이 한 호흡으로 이루어지는 세계의 경계선', baseType: 'knight', colors: { body: '#cbd5e1', dark: '#0f172a', trim: '#ef4444' }, prefixes: ['음양', '창조', '파멸', '균형', '조율'], bossPrefix: '차원 조율자 오르도' },
+      { id: 49, name: '초월자의 신역: 아스트랄 차원', icon: '', range: '4801~4900', desc: '필멸자의 한계를 넘어선 초월자만이 도달할 수 있는 신성 영역', baseType: 'demon', colors: { body: '#581c87', dark: '#1e1b4b', horn: '#ec4899' }, prefixes: ['아스트랄', '초월신격', '정점', '신역', '무한한영혼'], bossPrefix: '아스트랄 군주 데미우르고스' },
+      { id: 50, name: '세계의 정점: 오메가 특이점', icon: '', range: '4901~5000', desc: '스테이지 5000 최종 도달점! 모든 차원의 시초이자 끝을 관장하는 정점', baseType: 'dragon', colors: { body: '#ffd700', dark: '#78350f', horn: '#38bdf8' }, prefixes: ['오메가', '궁극', '최종정점', '영겁의창조', '만물의끝'], bossPrefix: '만물의 창조주 & 파괴신 [OMEGA]' }
     ];
 
     // Helper: Get stage theme info for ANY stage from 1 to 5000
@@ -1414,6 +1506,7 @@
         critRate: 1,
         critDmg: 1,
         atkSpeed: 1,
+        moveSpeed: 1,
       },
 
       // Skills Level
@@ -1482,7 +1575,7 @@
         localStorage.setItem(SAVE_KEY, JSON.stringify(game));
         const badge = document.getElementById('saveStatusBadge');
         if (badge) {
-          badge.textContent = '💾 저장됨';
+          badge.textContent = '저장됨';
           badge.className = 'text-[9px] sm:text-[10px] bg-[#221a3a] text-emerald-400 px-1 py-0.5 rounded border border-emerald-500/30 whitespace-nowrap shrink-0';
         }
         if (showToast) displayToast('게임 데이터가 로컬에 안전하게 저장되었습니다!');
@@ -1497,8 +1590,12 @@
         const raw = localStorage.getItem(SAVE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const defaultStats = { ...game.stats };
           game = { ...game, ...parsed };
-          if (parsed.stats) game.stats = { ...game.stats, ...parsed.stats };
+          game.stats = { ...defaultStats, ...(parsed.stats || {}) };
+          if (!Number.isFinite(game.stats.moveSpeed) || game.stats.moveSpeed < 1) {
+            game.stats.moveSpeed = 1;
+          }
           if (parsed.skills) game.skills = { ...game.skills, ...parsed.skills };
           if (parsed.equipped) game.equipped = { ...game.equipped, ...parsed.equipped };
           if (parsed.inventory) game.inventory = parsed.inventory;
@@ -1617,7 +1714,7 @@
       c.innerHTML = '';
       const toast = document.createElement('div');
       toast.className = 'px-2.5 py-1 bg-[#100a20]/90 backdrop-blur-md text-yellow-300 text-[10px] sm:text-[11px] font-bold rounded-full border border-yellow-500/40 shadow-lg toast-anim flex items-center gap-1.5 whitespace-nowrap pointer-events-none select-none';
-      toast.innerHTML = `<span class="text-xs">✨</span><span>${msg}</span>`;
+      toast.innerHTML = `${svgIcon('sparkle', 'w-3 h-3 text-yellow-300')}<span>${msg}</span>`;
       c.appendChild(toast);
       setTimeout(() => {
         if (toast.parentNode) toast.parentNode.removeChild(toast);
@@ -1635,6 +1732,8 @@
       let baseCritRate = 5 + (game.stats.critRate - 1) * 1.0; // Scalable up to 100%
       let baseCritDmg = 150 + (game.stats.critDmg - 1) * 4; // %
       let baseAtkSpeed = 1.0 + (game.stats.atkSpeed - 1) * 0.03; // attacks per sec
+      const moveLvl = Math.max(1, Number(game.stats.moveSpeed) || 1);
+      let baseMoveSpeed = Math.min(360, 120 + (moveLvl - 1) * 8); // px/s (Lv.31 max base = 360)
 
       // 2. Equipment Bonuses (Tier Multiplier * Awakening Multiplier * Upgrade Level)
       if (game.equipped.weapon) {
@@ -1670,6 +1769,7 @@
         const critDmgBonus = 50 + bLvl * 25; // Lv.1 = +75%, Lv.6 = +200% Crit DMG!
         const atkBonus = 1 + (0.10 + bLvl * 0.05); // Lv.1 = +15%, Lv.6 = +40%
         baseAtkSpeed *= (1 + spdBonus);
+        baseMoveSpeed *= 1.25; // Berserk grants +25% movement speed surge
         baseCritDmg += critDmgBonus;
         baseAtk *= atkBonus;
       }
@@ -1693,10 +1793,11 @@
           const lvl = game.relics.relic_dragon_eye.level;
           baseCritDmg += (50 + (lvl - 1) * 30);
         }
-        // (4) 신속의 헤르메스 날개: 공격 속도 증가
+        // (4) 신속의 헤르메스 날개: 공격 속도 & 이동 속도 증가
         if (game.relics.relic_hermes_wing && game.relics.relic_hermes_wing.level > 0) {
           const lvl = game.relics.relic_hermes_wing.level;
           baseAtkSpeed *= (1 + (0.15 + (lvl - 1) * 0.10));
+          baseMoveSpeed *= (1 + (0.10 + (lvl - 1) * 0.05));
         }
         // (5) 치유의 대천사 성배: 체력 회복력 증가
         if (game.relics.relic_holy_grail && game.relics.relic_holy_grail.level > 0) {
@@ -1720,6 +1821,7 @@
         critRate: Math.round(baseCritRate * 10) / 10,
         critDmg: Math.round(baseCritDmg),
         atkSpeed: Math.round(baseAtkSpeed * 100) / 100,
+        moveSpeed: Math.min(420, Math.round(baseMoveSpeed)),
         cp,
       };
     }
@@ -1729,18 +1831,23 @@
      * ============================================================ */
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     // Game Entities
     let isTitleScreen = true; // True while on main title screen (pauses combat simulation)
 
+    const HERO_FIXED_X = 210; // Center-locked side-scrolling position
+    let bgScrollX = 0;
+
     const hero = {
-      x: 100,
+      x: HERO_FIXED_X,
       y: 190,
       hp: 100,
       maxHp: 100,
       shield: 0,
       state: 'idle',
+      isMoving: false,
       attackTimer: 0,
       attackDuration: 0.3,
       target: null,
@@ -1753,6 +1860,8 @@
     let particles = [];
     let damageNumbers = [];
     let projectiles = [];
+    let shockwaves = [];
+    let ambientParticles = [];
     let screenShake = 0;
     let bossBattle = false;
     let bossTimer = 30;
@@ -1763,109 +1872,321 @@
       ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
     }
 
-    // Draw Knight Sprite
+    // Draw 2D SD Vector Knight (Cute 2.5-head Chibi Proportions, Smooth Outlines, Gradients & Joint Animation)
     function drawKnight(x, y, facing, frame, isHurt, hasShield, isBerserk) {
       ctx.save();
       ctx.translate(Math.floor(x), Math.floor(y));
+
+      // Soft Ground Shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(0, 3, 17, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       if (facing < 0) ctx.scale(-1, 1);
 
-      const bob = Math.sin(frame * 0.25) * 2;
+      const bob = hero.isMoving ? Math.abs(Math.sin(frame * 0.45)) * -3.0 : Math.sin(frame * 0.22) * 1.5;
+      const walkSwing = hero.isMoving ? Math.sin(frame * 0.55) * 0.45 : 0;
+      const capeWave = Math.sin(frame * 0.3) * 2.5;
 
-      // Berserk Aura
-      if (isBerserk) {
-        ctx.fillStyle = frame % 2 === 0 ? 'rgba(239, 68, 68, 0.4)' : 'rgba(249, 115, 22, 0.4)';
+      const wTier = (game.equipped && game.equipped.weapon) ? game.equipped.weapon.tier : 1;
+      const aTier = (game.equipped && game.equipped.armor) ? game.equipped.armor.tier : 1;
+
+      const bladeColors = ['#e2e8f0', '#86efac', '#7dd3fc', '#d8b4fe', '#fde047', '#fb7185', '#22d3ee'];
+      const edgeColors = ['#ffffff', '#dcfce7', '#e0f2fe', '#f3e8ff', '#fef9c3', '#ffe4e6', '#ecfeff'];
+      const bladeColor = bladeColors[Math.min(bladeColors.length - 1, Math.max(0, wTier - 1))];
+      const edgeColor = edgeColors[Math.min(edgeColors.length - 1, Math.max(0, wTier - 1))];
+
+      const armorColors = ['#64748b', '#4d7c0f', '#0284c7', '#7e22ce', '#ca8a04', '#be123c', '#0e7490'];
+      const armorLightColors = ['#cbd5e1', '#bef264', '#7dd3fc', '#e9d5ff', '#fef08a', '#fda4af', '#67e8f9'];
+      const armorColor = armorColors[Math.min(armorColors.length - 1, Math.max(0, aTier - 1))];
+      const armorLight = armorLightColors[Math.min(armorLightColors.length - 1, Math.max(0, aTier - 1))];
+
+      // Tier Aura (Tier 5+)
+      if (aTier >= 7 || wTier >= 7) {
+        const pulse = 0.24 + Math.sin(frame * 0.2) * 0.08;
+        const grad = ctx.createRadialGradient(0, -24, 6, 0, -24, 34);
+        grad.addColorStop(0, `rgba(34, 211, 238, ${pulse})`);
+        grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(0, -18 + bob, 22, 0, Math.PI * 2);
+        ctx.arc(0, -24, 34, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (aTier >= 5 || wTier >= 5) {
+        const grad = ctx.createRadialGradient(0, -24, 4, 0, -24, 30);
+        grad.addColorStop(0, 'rgba(250, 204, 21, 0.24)');
+        grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, -24, 30, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Shield Aura
-      if (hasShield) {
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2;
+      // Berserk Aura
+      if (isBerserk) {
+        const bGrad = ctx.createRadialGradient(0, -24, 6, 0, -24, 34);
+        bGrad.addColorStop(0, 'rgba(239, 68, 68, 0.45)');
+        bGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = bGrad;
         ctx.beginPath();
-        ctx.arc(0, -18 + bob, 24, 0, Math.PI * 2);
+        ctx.arc(0, -24, 34, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Shield Dome
+      if (hasShield) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.beginPath();
+        ctx.arc(0, -24, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        ctx.lineWidth = 2;
         ctx.stroke();
       }
 
-      // Color scheme
-      const armorColor = isHurt ? '#ffffff' : '#94a3b8';
-      const darkArmor = isHurt ? '#f1f5f9' : '#475569';
-      const capeColor = '#e11d48';
-      const skinColor = '#fed7aa';
-      const goldTrim = '#facc15';
+      const outline = isHurt ? '#fecaca' : '#0f172a';
 
-      // Cape (behind body)
-      drawPixelRect(-14, -26 + bob, 8, 20, capeColor);
+      // Flowing Curved Cape (behind body)
+      const capeGrad = ctx.createLinearGradient(-16, -24 + bob, -22, 2 + bob);
+      capeGrad.addColorStop(0, '#be123c');
+      capeGrad.addColorStop(1, '#881337');
+      ctx.fillStyle = isHurt ? '#f87171' : capeGrad;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-6, -24 + bob);
+      ctx.quadraticCurveTo(-20 - capeWave, -14 + bob, -18 - capeWave * 1.4, -2 + bob);
+      ctx.quadraticCurveTo(-11, 2 + bob, -4, -6 + bob);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
 
-      // Legs
-      drawPixelRect(-7, -8, 5, 8, darkArmor);
-      drawPixelRect(2, -8, 5, 8, darkArmor);
+      // Animated SD Legs
+      const drawLeg = (lx, angle) => {
+        ctx.save();
+        ctx.translate(lx, -10 + bob * 0.4);
+        ctx.rotate(angle);
+        ctx.fillStyle = isHurt ? '#fca5a5' : '#334155';
+        ctx.strokeStyle = outline;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-4, 0, 8, 12, 3.5);
+        ctx.fill();
+        ctx.stroke();
+        // Boot highlight
+        ctx.fillStyle = isHurt ? '#fee2e2' : '#475569';
+        ctx.beginPath();
+        ctx.roundRect(-3.5, 6, 8, 6, 2.5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawLeg(-5, walkSwing);
+      drawLeg(5, -walkSwing);
 
-      // Body / Breastplate
-      drawPixelRect(-8, -24 + bob, 16, 16, armorColor);
-      drawPixelRect(-6, -20 + bob, 12, 10, darkArmor);
-      drawPixelRect(-2, -18 + bob, 4, 6, goldTrim);
+      // Chibi Torso with Linear Gradient
+      const torsoGrad = ctx.createLinearGradient(-10, -26 + bob, 10, -8 + bob);
+      torsoGrad.addColorStop(0, armorLight);
+      torsoGrad.addColorStop(1, armorColor);
+      ctx.fillStyle = isHurt ? '#f87171' : torsoGrad;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(-10, -25 + bob, 20, 17, 6);
+      ctx.fill();
+      ctx.stroke();
 
-      // Head / Helmet
-      drawPixelRect(-7, -36 + bob, 14, 12, armorColor);
-      drawPixelRect(-5, -31 + bob, 10, 3, '#0f172a'); // Visor
-      drawPixelRect(-3, -30 + bob, 6, 1, '#38bdf8'); // Visor glow
-      drawPixelRect(-2, -40 + bob, 4, 5, capeColor); // Helmet plume
+      // Gold Chest Trim & Emblem
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.roundRect(-7, -21 + bob, 14, 3, 1.5);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, -14 + bob, 2.5, 0, Math.PI * 2);
+      ctx.fill();
 
-      // Shield (Left hand)
-      drawPixelRect(-12, -22 + bob, 5, 12, '#3b82f6');
-      drawPixelRect(-11, -19 + bob, 3, 6, goldTrim);
+      // Rounded Shoulder Pauldron
+      ctx.fillStyle = isHurt ? '#fca5a5' : armorLight;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(-9, -21 + bob, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
 
-      // Sword (Right hand) - Realistic Forward Slash / Chop Motion
+      // Large Expressive SD Head / Helmet
       ctx.save();
-      let swordAngle = -15; // Natural resting upright-back angle
-      let swordOffsetX = 6;
-      let swordOffsetY = -14 + bob;
+      ctx.translate(0, bob);
+
+      // Plume Crest
+      ctx.fillStyle = '#ef4444';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-2, -45);
+      ctx.quadraticCurveTo(-12 - capeWave * 0.6, -54, -14 - capeWave, -44);
+      ctx.quadraticCurveTo(-8, -42, 0, -43);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Helmet Dome
+      const helmGrad = ctx.createLinearGradient(-12, -45, 12, -24);
+      helmGrad.addColorStop(0, '#f8fafc');
+      helmGrad.addColorStop(0.55, armorLight);
+      helmGrad.addColorStop(1, armorColor);
+      ctx.fillStyle = isHurt ? '#f87171' : helmGrad;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.roundRect(-12, -45, 24, 21, 9);
+      ctx.fill();
+      ctx.stroke();
+
+      // Helmet Highlight Arc
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(-3, -40, 6, 2.5, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dark Visor Opening
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(-7, -36, 16, 8, 3);
+      ctx.fill();
+
+      // Glowing SD Eyes with Specular Sparkle
+      const eyeColor = isBerserk ? '#f87171' : '#38bdf8';
+      ctx.fillStyle = eyeColor;
+      ctx.beginPath();
+      ctx.roundRect(-4.5, -34.5, 4.5, 5, 2);
+      ctx.roundRect(2, -34.5, 4.5, 5, 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-2.5, -33.2, 1.3, 0, Math.PI * 2);
+      ctx.arc(4, -33.2, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Kite Shield (Left Hand)
+      ctx.save();
+      ctx.translate(-11, -15 + bob);
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-5, -7);
+      ctx.lineTo(5, -7);
+      ctx.lineTo(5, 1);
+      ctx.quadraticCurveTo(0, 9, 0, 9);
+      ctx.quadraticCurveTo(-5, 1, -5, -7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = armorLight;
+      ctx.beginPath();
+      ctx.moveTo(-3.2, -5.2);
+      ctx.lineTo(3.2, -5.2);
+      ctx.lineTo(3.2, 0.5);
+      ctx.quadraticCurveTo(0, 6.2, 0, 6.2);
+      ctx.quadraticCurveTo(-3.2, 0.5, -3.2, -5.2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(-1, -4, 2, 7.5);
+      ctx.fillRect(-2.5, -1.5, 5, 1.8);
+      ctx.restore();
+
+      // Jointed Sword Slash Animation (Right Hand)
+      let swordAngle = -0.35 + Math.sin(frame * 0.22) * 0.08;
+      let swordOffsetX = 0;
       let showSlashArc = false;
+      let slashProg = 0;
 
       if (hero.attackDuration > 0 && hero.attackTimer > 0) {
-        const slashProgress = 1.0 - (hero.attackTimer / hero.attackDuration); // 0.0 -> 1.0
-        if (slashProgress < 0.2) {
-          // 1. Wind up backwards
-          const p = slashProgress / 0.2;
-          swordAngle = -15 - p * 30; // tilts back to -45 deg
-          swordOffsetX = 6 - p * 3;
-        } else if (slashProgress < 0.65) {
-          // 2. Powerful forward downward slash in front
-          const p = (slashProgress - 0.2) / 0.45;
-          swordAngle = -45 + p * 125; // sweeps forward from -45 deg to +80 deg
-          swordOffsetX = 3 + p * 10; // arm lunges forward!
+        slashProg = 1.0 - (hero.attackTimer / hero.attackDuration);
+        if (slashProg < 0.28) {
+          swordAngle = -1.65;
+          swordOffsetX = -2;
+        } else if (slashProg < 0.65) {
+          swordAngle = 0.85;
+          swordOffsetX = 8;
           showSlashArc = true;
         } else {
-          // 3. Smooth return back to idle
-          const p = (slashProgress - 0.65) / 0.35;
-          swordAngle = 80 - p * 95; // returns back to -15 deg
-          swordOffsetX = 13 - p * 7;
+          swordAngle = 0.25;
+          swordOffsetX = 4;
         }
       }
 
-      ctx.translate(swordOffsetX, swordOffsetY);
-      ctx.rotate((swordAngle * Math.PI) / 180);
-      drawPixelRect(0, -18, 4, 18, '#f8fafc'); // Blade
-      drawPixelRect(-2, 0, 8, 3, goldTrim); // Hilt
-      drawPixelRect(1, 3, 2, 4, '#78350f'); // Handle
+      ctx.save();
+      ctx.translate(9 + swordOffsetX, -15 + bob);
+      ctx.rotate(swordAngle);
+
+      if (wTier >= 5) {
+        ctx.shadowColor = bladeColor;
+        ctx.shadowBlur = 10;
+      }
+
+      // Hilt & Guard
+      ctx.fillStyle = '#78350f';
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(-2, 0, 4, 8, 1.5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.roundRect(-6, -2.5, 12, 3.8, 1.8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Blade
+      ctx.fillStyle = bladeColor;
+      ctx.beginPath();
+      ctx.moveTo(-3.2, -2.5);
+      ctx.lineTo(-2.4, -27);
+      ctx.lineTo(0, -33);
+      ctx.lineTo(2.4, -27);
+      ctx.lineTo(3.2, -2.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Blade Edge Highlight
+      ctx.fillStyle = edgeColor;
+      ctx.beginPath();
+      ctx.moveTo(-0.5, -4);
+      ctx.lineTo(0, -30);
+      ctx.lineTo(1.6, -26);
+      ctx.lineTo(1.4, -4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
       ctx.restore();
 
-      // Forward Pixel Slash Arc Trail in front of knight
+      // Crescent Slash Trail
       if (showSlashArc) {
         ctx.save();
-        ctx.translate(14, -16 + bob);
-        ctx.strokeStyle = '#f8fafc';
-        ctx.lineWidth = 2.5;
+        ctx.translate(6, -18 + bob);
+        const alpha = Math.max(0.25, 1 - (slashProg - 0.28) * 2);
+        ctx.strokeStyle = edgeColor;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.arc(0, 0, 22, -Math.PI * 0.35, Math.PI * 0.25);
+        ctx.arc(0, 0, 32, -1.05, 0.75);
         ctx.stroke();
-
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = bladeColor;
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.arc(0, 0, 25, -Math.PI * 0.25, Math.PI * 0.35);
+        ctx.arc(0, 0, 36, -0.9, 0.65);
         ctx.stroke();
         ctx.restore();
       }
@@ -1873,157 +2194,335 @@
       ctx.restore();
     }
 
-    // Draw Monsters with Diverse Procedural Colors & Types
+    // Draw 2D SD Vector Monsters (Smooth Outlines, Gradients, Expressive Eyes & Vector Boss Crown)
     function drawMonster(m) {
       ctx.save();
-      ctx.translate(Math.floor(m.x), Math.floor(m.y));
+      const recoilX = m.hurtTime > 0 ? (m.facing < 0 ? 4 : -4) : 0;
+      ctx.translate(Math.floor(m.x + recoilX), Math.floor(m.y));
+
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(0, 3, m.isBoss ? 28 : 15, m.isBoss ? 8 : 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Boss Pulsing Floor Aura
+      if (m.isBoss) {
+        const pulse = 0.3 + Math.sin(m.frame * 0.25) * 0.14;
+        ctx.strokeStyle = `rgba(239, 68, 68, ${pulse + 0.3})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 3, 34 + Math.sin(m.frame * 0.2) * 3, 10, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(220, 38, 38, ${pulse * 0.45})`;
+        ctx.fill();
+      }
+
       if (m.facing < 0) ctx.scale(-1, 1);
 
-      const bob = Math.sin(m.frame * 0.2) * 2;
+      const bob = Math.sin(m.frame * 0.22) * 2.2;
       const isHurt = m.hurtTime > 0;
       const colors = m.colors || {};
+      const outline = '#090612';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = outline;
 
       if (m.type === 'slime') {
         const bodyColor = isHurt ? '#ffffff' : (m.isBoss ? (colors.bossBody || '#a855f7') : (colors.body || '#22c55e'));
         const darkColor = isHurt ? '#f1f5f9' : (m.isBoss ? (colors.bossDark || '#7e22ce') : (colors.dark || '#15803d'));
-        const size = m.isBoss ? 1.8 : 1.0;
+        const size = m.isBoss ? 1.85 : 1.05;
+        const squish = 1 + Math.sin(m.frame * 0.28) * 0.06;
+        ctx.scale(size * squish, size * (2 - squish));
 
-        ctx.scale(size, size);
-        drawPixelRect(-12, -16 + bob, 24, 16, bodyColor);
-        drawPixelRect(-8, -18 + bob, 16, 3, bodyColor);
-        drawPixelRect(-10, -8 + bob, 20, 8, darkColor);
-        // Eyes
-        drawPixelRect(-5, -13 + bob, 3, 4, '#052e16');
-        drawPixelRect(2, -13 + bob, 3, 4, '#052e16');
-        drawPixelRect(-4, -13 + bob, 1, 1, '#ffffff');
-        drawPixelRect(3, -13 + bob, 1, 1, '#ffffff');
-        // Cheeks
-        drawPixelRect(-8, -9 + bob, 3, 2, '#f472b6');
-        drawPixelRect(5, -9 + bob, 3, 2, '#f472b6');
+        const grad = ctx.createLinearGradient(0, -22, 0, 0);
+        grad.addColorStop(0, bodyColor);
+        grad.addColorStop(1, darkColor);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(-14, 0);
+        ctx.quadraticCurveTo(-15, -22, 0, -22);
+        ctx.quadraticCurveTo(15, -22, 14, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Glossy gel shine
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.beginPath();
+        ctx.ellipse(-5, -14, 3.5, 2, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cute SD Eyes & Blush
+        ctx.fillStyle = '#090612';
+        ctx.beginPath();
+        ctx.arc(-4.5, -9, 2.1, 0, Math.PI * 2);
+        ctx.arc(4.5, -9, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-5, -9.8, 0.8, 0, Math.PI * 2);
+        ctx.arc(4, -9.8, 0.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.7)';
+        ctx.beginPath();
+        ctx.ellipse(-8, -6, 2.2, 1.3, 0, 0, Math.PI * 2);
+        ctx.ellipse(8, -6, 2.2, 1.3, 0, 0, Math.PI * 2);
+        ctx.fill();
 
       } else if (m.type === 'wraith') {
-        // Ghost / Wraith (Floating shroud with glowing eyes)
         const shroud = isHurt ? '#ffffff' : (colors.body || '#818cf8');
         const dark = isHurt ? '#f1f5f9' : (colors.dark || '#312e81');
         const glow = colors.glow || '#38bdf8';
-        const size = m.isBoss ? 1.7 : 1.1;
+        const size = m.isBoss ? 1.75 : 1.1;
         ctx.scale(size, size);
 
-        // Floating cloth waves
-        drawPixelRect(-9, -26 + bob, 18, 20, shroud);
-        drawPixelRect(-11, -18 + bob, 22, 10, shroud);
-        drawPixelRect(-7, -6 + bob, 4, 8, dark);
-        drawPixelRect(3, -6 + bob, 4, 8, dark);
-        // Hood & Glowing Eyes
-        drawPixelRect(-8, -36 + bob, 16, 12, dark);
-        drawPixelRect(-5, -31 + bob, 3, 3, glow);
-        drawPixelRect(2, -31 + bob, 3, 3, glow);
+        const grad = ctx.createLinearGradient(0, -38 + bob, 0, -2 + bob);
+        grad.addColorStop(0, dark);
+        grad.addColorStop(1, shroud);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -38 + bob);
+        ctx.quadraticCurveTo(13, -36 + bob, 11, -6 + bob);
+        ctx.lineTo(5, -10 + bob);
+        ctx.lineTo(0, -4 + bob);
+        ctx.lineTo(-5, -10 + bob);
+        ctx.lineTo(-11, -6 + bob);
+        ctx.quadraticCurveTo(-13, -36 + bob, 0, -38 + bob);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Hood Shadow & Glowing Eyes
+        ctx.fillStyle = '#090612';
+        ctx.beginPath();
+        ctx.ellipse(1, -27 + bob, 7, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(-2, -27 + bob, 2, 0, Math.PI * 2);
+        ctx.arc(4, -27 + bob, 2, 0, Math.PI * 2);
+        ctx.fill();
 
       } else if (m.type === 'dragon') {
-        // Dragonkin / Wyvern
         const skin = isHurt ? '#ffffff' : (colors.body || '#b91c1c');
         const dark = isHurt ? '#f1f5f9' : (colors.dark || '#450a0a');
         const horn = colors.horn || '#facc15';
         const size = m.isBoss ? 1.85 : 1.3;
+        const wingFlap = Math.sin(m.frame * 0.35) * 4;
         ctx.scale(size, size);
 
-        // Wings (behind body)
-        drawPixelRect(-16, -34 + bob, 8, 14, dark);
-        drawPixelRect(8, -34 + bob, 8, 14, dark);
-        // Legs & Tail
-        drawPixelRect(-6, -8, 5, 8, dark);
-        drawPixelRect(2, -8, 5, 8, dark);
-        drawPixelRect(-12, -10 + bob, 6, 4, skin); // Tail
-        // Torso
-        drawPixelRect(-8, -24 + bob, 16, 16, skin);
-        drawPixelRect(-4, -20 + bob, 8, 10, '#fef08a'); // Belly scales
-        // Dragon Head & Horns
-        drawPixelRect(-7, -36 + bob, 14, 12, skin);
-        drawPixelRect(-10, -42 + bob, 3, 8, horn);
-        drawPixelRect(7, -42 + bob, 3, 8, horn);
-        drawPixelRect(-5, -31 + bob, 2, 2, '#fbbf24');
-        drawPixelRect(3, -31 + bob, 2, 2, '#fbbf24');
+        // Curved Wings
+        ctx.fillStyle = dark;
+        [-1, 1].forEach(side => {
+          ctx.beginPath();
+          ctx.moveTo(side * 5, -22 + bob);
+          ctx.quadraticCurveTo(side * 20, -36 + bob + wingFlap, side * 18, -18 + bob + wingFlap);
+          ctx.lineTo(side * 6, -15 + bob);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Legs & Torso
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.roundRect(-7, -8, 5, 8, 2);
+        ctx.roundRect(2, -8, 5, 8, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.roundRect(-9, -24 + bob, 18, 17, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.ellipse(1, -15 + bob, 5, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Chibi Dragon Head & Curved Horns
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.roundRect(-10, -40 + bob, 20, 17, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = horn;
+        [-1, 1].forEach(side => {
+          ctx.beginPath();
+          ctx.moveTo(side * 6, -39 + bob);
+          ctx.lineTo(side * 11, -48 + bob);
+          ctx.lineTo(side * 3, -40 + bob);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(-2, -32 + bob, 2.2, 0, Math.PI * 2);
+        ctx.arc(5, -32 + bob, 2.2, 0, Math.PI * 2);
+        ctx.fill();
 
       } else if (m.type === 'golem') {
-        // Heavy Golem with Glowing Core
         const stone = isHurt ? '#ffffff' : (colors.body || '#ea580c');
         const dark = isHurt ? '#f1f5f9' : (colors.dark || '#7c2d12');
         const core = colors.core || '#facc15';
         const size = m.isBoss ? 1.9 : 1.35;
         ctx.scale(size, size);
 
-        // Blocky legs
-        drawPixelRect(-9, -10, 7, 10, dark);
-        drawPixelRect(2, -10, 7, 10, dark);
-        // Huge stony shoulders & Torso
-        drawPixelRect(-14, -30 + bob, 28, 20, stone);
-        drawPixelRect(-3, -22 + bob, 6, 6, core); // Glowing chest rune
-        // Block Head
-        drawPixelRect(-7, -40 + bob, 14, 10, dark);
-        drawPixelRect(-4, -36 + bob, 2, 2, core);
-        drawPixelRect(2, -36 + bob, 2, 2, core);
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.roundRect(-9, -10, 7, 10, 2);
+        ctx.roundRect(2, -10, 7, 10, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = stone;
+        ctx.beginPath();
+        ctx.roundRect(-15, -31 + bob, 30, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Glowing Core
+        ctx.fillStyle = core;
+        ctx.beginPath();
+        ctx.arc(0, -20 + bob, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Head
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.roundRect(-8, -42 + bob, 16, 12, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = core;
+        ctx.beginPath();
+        ctx.arc(-3, -36 + bob, 1.8, 0, Math.PI * 2);
+        ctx.arc(3, -36 + bob, 1.8, 0, Math.PI * 2);
+        ctx.fill();
 
       } else if (m.type === 'knight') {
-        // Corrupted Dark / Fallen Knight
         const armor = isHurt ? '#ffffff' : (colors.body || '#334155');
         const dark = isHurt ? '#f1f5f9' : (colors.dark || '#0f172a');
         const trim = colors.trim || '#f43f5e';
         const size = m.isBoss ? 1.75 : 1.15;
         ctx.scale(size, size);
 
-        // Cape
-        drawPixelRect(-13, -24 + bob, 7, 18, trim);
-        // Legs & Body
-        drawPixelRect(-6, -8, 4, 8, dark);
-        drawPixelRect(2, -8, 4, 8, dark);
-        drawPixelRect(-7, -24 + bob, 14, 16, armor);
-        drawPixelRect(-2, -20 + bob, 4, 6, trim);
-        // Helmet & Visor
-        drawPixelRect(-6, -35 + bob, 12, 11, armor);
-        drawPixelRect(-4, -30 + bob, 8, 2, trim); // Glowing visor
+        ctx.fillStyle = trim;
+        ctx.beginPath();
+        ctx.moveTo(-6, -24 + bob);
+        ctx.lineTo(-15, -6 + bob);
+        ctx.lineTo(-5, -8 + bob);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.roundRect(-6, -9, 5, 9, 2);
+        ctx.roundRect(1, -9, 5, 9, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = armor;
+        ctx.beginPath();
+        ctx.roundRect(-8, -25 + bob, 16, 17, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.roundRect(-10, -41 + bob, 20, 17, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = trim;
+        ctx.fillRect(-6, -34 + bob, 12, 3);
+
         // Greatsword
-        drawPixelRect(7, -30 + bob, 3, 28, '#cbd5e1');
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.roundRect(8, -32 + bob, 4, 28, 1.5);
+        ctx.fill();
+        ctx.stroke();
 
       } else if (m.type === 'goblin') {
         const skin = isHurt ? '#ffffff' : (colors.skin || '#65a30d');
         const clothes = isHurt ? '#ffffff' : (colors.clothes || '#78350f');
-        const size = m.isBoss ? 1.6 : 1.0;
+        const size = m.isBoss ? 1.65 : 1.05;
         ctx.scale(size, size);
 
-        // Legs
-        drawPixelRect(-5, -6, 4, 6, clothes);
-        drawPixelRect(2, -6, 4, 6, clothes);
-        // Body
-        drawPixelRect(-6, -18 + bob, 12, 12, clothes);
-        // Head & Ears
-        drawPixelRect(-6, -28 + bob, 12, 10, skin);
-        drawPixelRect(-11, -26 + bob, 5, 4, skin);
-        drawPixelRect(6, -26 + bob, 5, 4, skin);
-        // Eyes (Red)
-        drawPixelRect(-3, -24 + bob, 2, 2, '#dc2626');
-        drawPixelRect(2, -24 + bob, 2, 2, '#dc2626');
-        // Dagger
-        drawPixelRect(6, -16 + bob, 7, 2, '#e2e8f0');
+        ctx.fillStyle = clothes;
+        ctx.beginPath();
+        ctx.roundRect(-5, -7, 4, 7, 2);
+        ctx.roundRect(1, -7, 4, 7, 2);
+        ctx.roundRect(-7, -19 + bob, 14, 13, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // Pointed Ears
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.moveTo(-8, -27 + bob); ctx.lineTo(-15, -30 + bob); ctx.lineTo(-8, -23 + bob);
+        ctx.moveTo(8, -27 + bob); ctx.lineTo(15, -30 + bob); ctx.lineTo(8, -23 + bob);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.roundRect(-9, -34 + bob, 18, 16, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(-3, -26 + bob, 2, 0, Math.PI * 2);
+        ctx.arc(4, -26 + bob, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(7, -15 + bob); ctx.lineTo(16, -18 + bob); ctx.lineTo(7, -12 + bob);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
 
       } else if (m.type === 'skeleton') {
         const bone = isHurt ? '#ffffff' : (colors.bone || '#e2e8f0');
         const dark = isHurt ? '#ffffff' : (colors.dark || '#334155');
-        const size = m.isBoss ? 1.7 : 1.0;
+        const size = m.isBoss ? 1.7 : 1.05;
         ctx.scale(size, size);
 
-        // Ribs & Legs
-        drawPixelRect(-5, -8, 3, 8, bone);
-        drawPixelRect(2, -8, 3, 8, bone);
-        drawPixelRect(-6, -20 + bob, 12, 12, dark);
-        drawPixelRect(-4, -18 + bob, 8, 2, bone);
-        drawPixelRect(-4, -14 + bob, 8, 2, bone);
-        // Skull
-        drawPixelRect(-6, -30 + bob, 12, 10, bone);
-        drawPixelRect(-4, -26 + bob, 3, 3, '#020617');
-        drawPixelRect(1, -26 + bob, 3, 3, '#020617');
-        // Spear
-        drawPixelRect(6, -32 + bob, 2, 32, '#78350f');
-        drawPixelRect(5, -36 + bob, 4, 6, '#cbd5e1');
+        ctx.fillStyle = bone;
+        ctx.beginPath();
+        ctx.roundRect(-5, -8, 3.5, 8, 1.5);
+        ctx.roundRect(1.5, -8, 3.5, 8, 1.5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.roundRect(-6, -21 + bob, 12, 13, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = bone;
+        ctx.beginPath();
+        ctx.roundRect(-9, -36 + bob, 18, 16, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#090612';
+        ctx.beginPath();
+        ctx.arc(-3, -28 + bob, 2.5, 0, Math.PI * 2);
+        ctx.arc(4, -28 + bob, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(7, -34 + bob, 2.5, 32);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.moveTo(6, -34 + bob); ctx.lineTo(8.2, -41 + bob); ctx.lineTo(10.5, -34 + bob);
+        ctx.closePath();
+        ctx.fill();
 
       } else if (m.type === 'orc') {
         const skin = isHurt ? '#ffffff' : (colors.skin || '#4d7c0f');
@@ -2031,39 +2530,105 @@
         const size = m.isBoss ? 1.8 : 1.25;
         ctx.scale(size, size);
 
-        // Legs
-        drawPixelRect(-6, -8, 5, 8, clothes);
-        drawPixelRect(2, -8, 5, 8, clothes);
-        // Muscular Torso & Belt
-        drawPixelRect(-8, -24 + bob, 16, 16, skin);
-        drawPixelRect(-7, -12 + bob, 14, 4, clothes);
-        drawPixelRect(-2, -12 + bob, 4, 4, '#ca8a04'); // Belt buckle
-        // Head, Tusks & Jaw
-        drawPixelRect(-7, -34 + bob, 14, 11, skin);
-        drawPixelRect(-5, -29 + bob, 2, 2, '#dc2626');
-        drawPixelRect(2, -29 + bob, 2, 2, '#dc2626');
-        drawPixelRect(-4, -25 + bob, 2, 3, '#fef08a');
-        drawPixelRect(2, -25 + bob, 2, 3, '#fef08a');
-        // Spiked Club
-        drawPixelRect(7, -30 + bob, 4, 26, '#78350f');
-        drawPixelRect(6, -34 + bob, 6, 8, '#64748b');
-        drawPixelRect(4, -32 + bob, 2, 2, '#e2e8f0');
-        drawPixelRect(12, -32 + bob, 2, 2, '#e2e8f0');
+        ctx.fillStyle = clothes;
+        ctx.beginPath();
+        ctx.roundRect(-6, -8, 5, 8, 2);
+        ctx.roundRect(1, -8, 5, 8, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.roundRect(-9, -25 + bob, 18, 17, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.roundRect(-10, -40 + bob, 20, 16, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(-3, -33 + bob, 1.8, 0, Math.PI * 2);
+        ctx.arc(4, -33 + bob, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tusks
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.moveTo(-4, -26 + bob); ctx.lineTo(-3, -30 + bob); ctx.lineTo(-1, -26 + bob);
+        ctx.moveTo(2, -26 + bob); ctx.lineTo(4, -30 + bob); ctx.lineTo(5, -26 + bob);
+        ctx.fill();
+
+        // Club
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath();
+        ctx.roundRect(8, -32 + bob, 6, 18, 3);
+        ctx.fill();
+        ctx.stroke();
 
       } else {
+        // Demon Overlord
         const body = isHurt ? '#ffffff' : (m.isBoss ? '#b91c1c' : '#475569');
         const dark = isHurt ? '#f1f5f9' : '#1e1b4b';
-        ctx.scale(1.8, 1.8);
+        ctx.scale(1.85, 1.85);
 
-        drawPixelRect(-12, -10, 8, 10, dark);
-        drawPixelRect(4, -10, 8, 10, dark);
-        drawPixelRect(-14, -32 + bob, 28, 22, body);
-        drawPixelRect(-8, -42 + bob, 16, 12, dark);
-        // Glowing horns & eyes
-        drawPixelRect(-12, -48 + bob, 5, 8, '#f59e0b');
-        drawPixelRect(7, -48 + bob, 5, 8, '#f59e0b');
-        drawPixelRect(-5, -36 + bob, 3, 2, '#ef4444');
-        drawPixelRect(2, -36 + bob, 3, 2, '#ef4444');
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.roundRect(-9, -10, 6, 10, 2);
+        ctx.roundRect(3, -10, 6, 10, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = body;
+        ctx.beginPath();
+        ctx.roundRect(-13, -31 + bob, 26, 22, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.roundRect(-10, -45 + bob, 20, 16, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // Curved Demon Horns
+        ctx.fillStyle = '#f59e0b';
+        [-1, 1].forEach(side => {
+          ctx.beginPath();
+          ctx.moveTo(side * 6, -44 + bob);
+          ctx.quadraticCurveTo(side * 14, -52 + bob, side * 11, -55 + bob);
+          ctx.quadraticCurveTo(side * 9, -49 + bob, side * 3, -44 + bob);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(-3, -37 + bob, 2, 0, Math.PI * 2);
+        ctx.arc(4, -37 + bob, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Vector Boss Crown (Zero Emoji)
+      if (m.isBoss) {
+        const crownY = (m.type === 'slime') ? -27 : -49;
+        ctx.fillStyle = '#facc15';
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-7, crownY + bob);
+        ctx.lineTo(-8, crownY - 7 + bob);
+        ctx.lineTo(-3, crownY - 3 + bob);
+        ctx.lineTo(0, crownY - 9 + bob);
+        ctx.lineTo(3, crownY - 3 + bob);
+        ctx.lineTo(8, crownY - 7 + bob);
+        ctx.lineTo(7, crownY + bob);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
       }
 
       ctx.restore();
@@ -2083,7 +2648,7 @@
       // Render Monster Name above HP bar
       if (m.name) {
         ctx.save();
-        ctx.font = "bold 9px 'DungGeunMo', monospace";
+        ctx.font = "bold 9px 'Noto Sans KR', sans-serif";
         ctx.fillStyle = m.isBoss ? '#facc15' : '#cbd5e1';
         ctx.textAlign = 'center';
         ctx.shadowColor = '#000000';
@@ -2130,7 +2695,7 @@
       const baseAtk = (5 + game.stage * 1.8) * stageMultiplier * (isBoss ? 2.4 : 1.0);
 
       const m = {
-        x: isBoss ? (canvas.width - 70) : (canvas.width - 35 - Math.random() * 30),
+        x: isBoss ? (canvas.width - 55) : (canvas.width - 25 - Math.random() * 25),
         y: 190,
         type,
         isBoss,
@@ -2171,6 +2736,34 @@
         alpha: 1.0,
         life: 0.8,
       });
+    }
+
+    // Spawn Floating Gold & Gems Reward Text (Direct Visual Feedback)
+    function spawnRewardText(x, y, goldAmount, gemAmount = 0) {
+      if (goldAmount > 0) {
+        damageNumbers.push({
+          x: x + (Math.random() * 16 - 8),
+          y: y - 22,
+          text: `+${formatNumber(goldAmount)}G`,
+          color: '#facc15',
+          size: 11,
+          vy: -1.6,
+          alpha: 1.0,
+          life: 0.85,
+        });
+      }
+      if (gemAmount > 0) {
+        damageNumbers.push({
+          x: x + (Math.random() * 16 - 8),
+          y: y - 36,
+          text: `+${gemAmount} 보석`,
+          color: '#38bdf8',
+          size: 11,
+          vy: -1.8,
+          alpha: 1.0,
+          life: 0.95,
+        });
+      }
     }
 
     // Skill Activation
@@ -2329,6 +2922,9 @@
       }
       game.totalKills++;
 
+      // Floating gold and gem visual feedback!
+      spawnRewardText(m.x, m.y, finalGoldReward, finalGemReward);
+
       // Death explosion particles
       for (let i = 0; i < 12; i++) {
         particles.push({
@@ -2352,11 +2948,11 @@
         game.killCount = 0;
         bossBattle = false;
         enemies = [];
-        hero.x = 100;
+        hero.x = HERO_FIXED_X;
         hero.facing = 1;
         const banner = document.getElementById('bossBanner');
         if (banner) banner.classList.add('hidden');
-        displayToast(`✨ 라운드 종료! 예약된 STAGE ${game.stage}(으)로 자동 전환되었습니다.`);
+        displayToast(` 라운드 종료! 예약된 STAGE ${game.stage}(으)로 자동 전환되었습니다.`);
         updateQuestsUI();
         updateUI();
         return;
@@ -2377,12 +2973,12 @@
             game.highestStage++;
           }
           if (game.stage >= MAX_GAME_STAGE) {
-            displayToast(`🏆 STAGE 5000 최종 정점 정복! [COMING SOON: 차기 대규모 차원 업데이트 준비 중]`);
+            displayToast(` STAGE 5000 최종 정점 정복! [COMING SOON: 차기 대규모 차원 업데이트 준비 중]`);
           } else {
-            displayToast(`🎉 STAGE ${game.stage} 보스 토벌 돌파! (보석 +${firstClearGems})`);
+            displayToast(` STAGE ${game.stage} 보스 토벌 돌파! (보석 +${firstClearGems})`);
           }
         } else {
-          displayToast(`🎉 STAGE ${game.stage} 보스 토벌 성공!`);
+          displayToast(` STAGE ${game.stage} 보스 토벌 성공!`);
         }
 
         if (game.autoStage && game.stage < MAX_GAME_STAGE) {
@@ -2391,7 +2987,7 @@
         } else {
           game.killCount = 0;
         }
-        hero.x = 100;
+        hero.x = HERO_FIXED_X;
         hero.facing = 1;
 
       } else {
@@ -2473,33 +3069,49 @@
         spawnMonster(false);
       }
 
-      // 4. Hero Movement & Combat AI (Strictly bounded to left battle zone)
+      // 4. Center-Locked Hero & Side-Scrolling World AI
       hero.frame += dt * 8;
       if (hero.attackTimer > 0) hero.attackTimer -= dt;
+      hero.x = HERO_FIXED_X; // Hero stays fixed at center position, never leaves screen
 
-      const HERO_MIN_X = 60;
-      const HERO_MAX_X = 220; // Hero stays in player combat zone, never leaves screen
+      const heroMoveSpeed = Math.min(420, Math.max(120, stats.moveSpeed || 120));
 
-      // Find target enemy
-      let target = enemies[0] || null;
+      // Find closest living enemy in front of hero
+      let target = null;
+      let minDist = Infinity;
+      for (let i = 0; i < enemies.length; i++) {
+        const d = Math.abs(enemies[i].x - hero.x);
+        if (d < minDist) {
+          minDist = d;
+          target = enemies[i];
+        }
+      }
       hero.target = target;
+
+      hero.isMoving = false;
+      hero.facing = 1;
+      let worldScrollStep = 0;
 
       if (target) {
         const targetDist = target.x - hero.x;
         const attackRange = 55;
 
         if (targetDist > attackRange) {
-          hero.facing = 1;
-          if (hero.x < HERO_MAX_X) {
-            hero.x += 100 * dt;
-          }
-        } else if (targetDist < -attackRange) {
-          hero.facing = -1;
-          if (hero.x > HERO_MIN_X) {
-            hero.x -= 100 * dt;
-          }
+          // Hero runs in place; background & stationary mobs scroll left at heroMoveSpeed
+          worldScrollStep = Math.min(targetDist - attackRange, heroMoveSpeed * dt);
+          bgScrollX += worldScrollStep;
+          hero.isMoving = true;
+
+          // Scroll all enemies & world-anchored effects with the ground
+          enemies.forEach(m => { m.x -= worldScrollStep; });
+          damageNumbers.forEach(dn => { dn.x -= worldScrollStep; });
+          shockwaves.forEach(sw => { sw.x -= worldScrollStep; });
+          ambientParticles.forEach(ap => {
+            ap.x -= worldScrollStep * 0.25;
+            if (ap.x < 0) ap.x += canvas.width;
+          });
         } else {
-          // Within attack range -> Auto Attack
+          // Within attack range -> Stop scrolling & Auto Attack
           if (hero.attackTimer <= 0) {
             hero.attackDuration = Math.max(0.08, 1.0 / stats.atkSpeed);
             hero.attackTimer = hero.attackDuration;
@@ -2509,37 +3121,18 @@
             applyDamageToMonster(target, dmg, isCrit);
           }
         }
-      } else {
-        // Return smoothly to idle stance at x = 100
-        if (hero.x > 110) {
-          hero.x -= 60 * dt;
-          hero.facing = -1;
-        } else if (hero.x < 90) {
-          hero.x += 60 * dt;
-          hero.facing = 1;
-        } else {
-          hero.facing = 1;
-        }
       }
 
-      // Hard clamp hero position
-      hero.x = Math.max(HERO_MIN_X, Math.min(HERO_MAX_X, hero.x));
-
-      // 5. Enemies AI (Spawn from right, advance toward hero, clamped to screen)
+      // 5. Enemies AI (Stationary in world space; attack hero when in range)
       enemies.forEach(m => {
         m.frame += dt * 6;
         if (m.hurtTime > 0) m.hurtTime -= dt;
+        m.facing = -1;
 
         const dist = m.x - hero.x;
-        const enemyRange = m.isBoss ? 55 : 45;
+        const enemyRange = m.isBoss ? 60 : 58; // Matches hero attackRange (55) so engaged mobs always attack back
 
-        if (dist > enemyRange) {
-          m.x -= m.speed * 45 * dt;
-          m.facing = -1;
-        } else if (dist < -enemyRange) {
-          m.x += m.speed * 45 * dt;
-          m.facing = 1;
-        } else {
+        if (dist <= enemyRange) {
           m.attackCooldown -= dt;
           if (m.attackCooldown <= 0) {
             m.attackCooldown = 1.2;
@@ -2567,10 +3160,9 @@
           }
         }
 
-        // Hard clamp monster within battlefield canvas (never leaves screen)
+        // Prevent monster from ever clipping behind the center-locked hero
         const monsterMinX = hero.x + 35;
-        const monsterMaxX = canvas.width - (m.isBoss ? 45 : 25);
-        m.x = Math.max(monsterMinX, Math.min(monsterMaxX, m.x));
+        if (m.x < monsterMinX) m.x = monsterMinX;
       });
 
       // 6. Boss Battle Timer
@@ -2592,8 +3184,20 @@
         if (p.type === 'wave') {
           p.x += p.vx * 60 * dt;
           p.hitList = p.hitList || [];
-          enemies.forEach(m => {
-            if (!p.hitList.includes(m) && Math.abs(m.x - p.x) < 25) {
+          if (Math.random() < 0.45 && particles.length < 160) {
+            particles.push({
+              x: p.x - 10,
+              y: p.y + (Math.random() * 14 - 7),
+              vx: -1.5,
+              vy: (Math.random() - 0.5) * 1.2,
+              color: '#7dd3fc',
+              life: 0.25,
+              maxLife: 0.25,
+              size: 2,
+            });
+          }
+          [...enemies].forEach(m => {
+            if (!p.hitList.includes(m) && Math.abs(m.x - p.x) < 28) {
               p.hitList.push(m);
               applyDamageToMonster(m, p.damage, true);
             }
@@ -2603,19 +3207,35 @@
           }
         } else if (p.type === 'meteor') {
           p.y += 350 * dt;
+          if (Math.random() < 0.6 && particles.length < 160) {
+            particles.push({
+              x: p.x + (Math.random() * 12 - 6),
+              y: p.y - 8,
+              vx: (Math.random() - 0.5) * 1.5,
+              vy: -2.0,
+              color: Math.random() < 0.5 ? '#f97316' : '#facc15',
+              life: 0.3,
+              maxLife: 0.3,
+              size: 3,
+            });
+          }
           if (p.y >= p.ty) {
             screenShake = 15;
-            enemies.forEach(m => {
+            shockwaves.push({ x: p.tx, y: p.ty, r: 8, maxR: 95, color: '#f97316', life: 0.4, maxLife: 0.4 });
+            [...enemies].forEach(m => {
               applyDamageToMonster(m, p.damage, true);
             });
-            for (let j = 0; j < 20; j++) {
+            for (let j = 0; j < 24; j++) {
+              if (particles.length >= 180) break;
               particles.push({
                 x: p.tx,
                 y: p.ty,
-                vx: (Math.random() - 0.5) * 12,
-                vy: (Math.random() - 0.5) * 12,
-                color: '#f97316',
-                life: 0.6,
+                vx: (Math.random() - 0.5) * 9,
+                vy: -Math.random() * 7 - 1,
+                gravity: 0.25,
+                color: j % 2 === 0 ? '#f97316' : '#facc15',
+                life: 0.55,
+                maxLife: 0.55,
                 size: 4,
               });
             }
@@ -2624,18 +3244,28 @@
         }
       }
 
-      // 8. Particles & Damage Numbers
+      // 8. Shockwaves, Particles & Damage Numbers (dt-normalized for consistent speed across 1x~4x)
+      const ptScale = dt * 55;
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.life -= dt;
+        const progress = 1 - Math.max(0, sw.life / sw.maxLife);
+        sw.r = 8 + (sw.maxR - 8) * progress;
+        if (sw.life <= 0) shockwaves.splice(i, 1);
+      }
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
-        pt.x += pt.vx;
-        pt.y += pt.vy;
+        pt.x += pt.vx * ptScale;
+        pt.y += pt.vy * ptScale;
+        if (pt.gravity) pt.vy += pt.gravity * ptScale;
         pt.life -= dt;
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
       for (let i = damageNumbers.length - 1; i >= 0; i--) {
         const dn = damageNumbers[i];
-        dn.y += dn.vy;
+        dn.y += dn.vy * ptScale;
         dn.life -= dt;
         dn.alpha = Math.max(0, dn.life / 0.8);
         if (dn.life <= 0) damageNumbers.splice(i, 1);
@@ -2648,7 +3278,7 @@
     function handleHeroDefeat() {
       hero.hp = hero.maxHp;
       hero.shield = 0;
-      hero.x = 100;
+      hero.x = HERO_FIXED_X;
       hero.facing = 1;
       bossBattle = false;
       enemies = [];
@@ -2660,7 +3290,7 @@
       }
       game.killCount = 0;
       game.autoStage = false;
-      displayToast('⚠️ 용사가 쓰러져 이전 스테이지에서 재정비합니다.');
+      displayToast('! 용사가 쓰러져 이전 스테이지에서 재정비합니다.');
       updateUI();
     }
 
@@ -2697,39 +3327,86 @@
       // 3. Draw Monsters
       enemies.forEach(m => drawMonster(m));
 
-      // 4. Draw Projectiles
+      // 4. Draw Projectiles (Upgraded Crescent Wave & Fiery Meteor + Target Reticle)
       projectiles.forEach(p => {
         if (p.type === 'wave') {
-          ctx.fillStyle = '#38bdf8';
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
           ctx.beginPath();
-          ctx.ellipse(p.x, p.y, 16, 6, 0, 0, Math.PI * 2);
+          ctx.arc(0, 0, 22, -Math.PI * 0.45, Math.PI * 0.45);
           ctx.fill();
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(-4, 0, 20, -Math.PI * 0.42, Math.PI * 0.42);
+          ctx.stroke();
+          ctx.strokeStyle = '#f8fafc';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(-2, 0, 19, -Math.PI * 0.35, Math.PI * 0.35);
+          ctx.stroke();
+          ctx.restore();
         } else if (p.type === 'meteor') {
+          // Ground target warning reticle
+          ctx.save();
+          ctx.strokeStyle = 'rgba(239, 68, 68, 0.6)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(p.tx, p.ty + 2, 34, 9, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Meteor fireball
+          ctx.fillStyle = 'rgba(234, 88, 12, 0.35)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 24, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = '#ea580c';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 18, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 17, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
           ctx.fill();
         }
       });
 
-      // 5. Draw Particles
-      particles.forEach(pt => {
-        ctx.fillStyle = pt.color;
-        ctx.fillRect(Math.floor(pt.x), Math.floor(pt.y), pt.size, pt.size);
+      // 4.5 Draw Shockwaves
+      shockwaves.forEach(sw => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(sw.x, sw.y, sw.r, sw.r * 0.32, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
       });
 
-      // 6. Draw Floating Damage Numbers
+      // 5. Draw Particles
+      particles.forEach(pt => {
+        ctx.save();
+        if (pt.maxLife) ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(Math.floor(pt.x), Math.floor(pt.y), pt.size, pt.size);
+        ctx.restore();
+      });
+
+      // 6. Draw Floating Damage Numbers with Crisp Pixel Outline
       damageNumbers.forEach(dn => {
         ctx.save();
         ctx.globalAlpha = dn.alpha;
+        ctx.font = `bold ${dn.size}px 'Noto Sans KR', sans-serif`;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#090612';
+        ctx.strokeText(dn.text, Math.floor(dn.x), Math.floor(dn.y));
         ctx.fillStyle = dn.color;
-        ctx.font = `bold ${dn.size}px 'DungGeunMo', monospace`;
-        ctx.shadowColor = '#000000';
-        ctx.shadowBlur = 4;
         ctx.fillText(dn.text, Math.floor(dn.x), Math.floor(dn.y));
         ctx.restore();
       });
@@ -2755,50 +3432,158 @@
       }
     }
 
-    // Parallax Dungeon Pixel Background
+    // Biome-Aware Parallax Dungeon & World Pixel Background (Adapts dynamically to all 50 Regions)
+    function getBiomeTheme(regionId) {
+      if (regionId === 1 || regionId === 23) {
+        return { kind: 'forest', skyTop: '#0b2220', skyBot: '#14362c', wall: '#132a23', brick: '#1b3d32', floorTop: '#0d1f18', floorLine: '#173326', accent: '#4ade80', mote: '#a3e635' };
+      } else if (regionId === 8 || regionId === 32) {
+        return { kind: 'ice', skyTop: '#081b2e', skyBot: '#0f304d', wall: '#0e243b', brick: '#163757', floorTop: '#0b1d2e', floorLine: '#1e4a73', accent: '#38bdf8', mote: '#e0f2fe' };
+      } else if (regionId === 7 || regionId === 26 || regionId === 28 || regionId === 39 || regionId === 45) {
+        return { kind: 'volcano', skyTop: '#260a08', skyBot: '#45120b', wall: '#240d0a', brick: '#381510', floorTop: '#170907', floorLine: '#ea580c', accent: '#f97316', mote: '#facc15' };
+      } else if (regionId === 9 || regionId === 24) {
+        return { kind: 'desert', skyTop: '#24170a', skyBot: '#422810', wall: '#261a0e', brick: '#3b2814', floorTop: '#1c130a', floorLine: '#52371b', accent: '#fbbf24', mote: '#fde047' };
+      } else if (regionId === 14 || regionId === 19 || regionId === 25 || regionId === 30 || regionId === 34 || regionId === 43 || regionId === 47 || regionId === 50) {
+        return { kind: 'holy', skyTop: '#1b1736', skyBot: '#312659', wall: '#221c40', brick: '#32295c', floorTop: '#151129', floorLine: '#4a3d80', accent: '#fde047', mote: '#fef08a' };
+      } else if (regionId >= 11 && (regionId === 11 || regionId === 17 || regionId === 20 || regionId === 21 || regionId === 31 || regionId === 35 || regionId === 40 || regionId === 41 || regionId === 42 || regionId === 44 || regionId === 46 || regionId === 48 || regionId === 49)) {
+        return { kind: 'cosmic', skyTop: '#09051a', skyBot: '#1e103b', wall: '#0f0924', brick: '#1d1240', floorTop: '#080514', floorLine: '#3b2475', accent: '#c084fc', mote: '#38bdf8' };
+      }
+      return { kind: 'dungeon', skyTop: '#110c1f', skyBot: '#1d1433', wall: '#181226', brick: '#241a38', floorTop: '#100b1a', floorLine: '#1e1530', accent: '#f97316', mote: '#fbbf24' };
+    }
+
     function drawDungeonBackground() {
-      // Brick walls
-      ctx.fillStyle = '#181226';
+      const stgInfo = getStageInfo(game.stage);
+      const biome = getBiomeTheme(stgInfo.regionId);
+      const t = hero.frame * 0.15;
+
+      // 1. Atmospheric Sky / Backdrop Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 160);
+      skyGrad.addColorStop(0, biome.skyTop);
+      skyGrad.addColorStop(1, biome.skyBot);
+      ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, canvas.width, 160);
 
-      // Brick pattern
-      ctx.fillStyle = '#221935';
-      for (let y = 10; y < 150; y += 20) {
-        const offset = (y % 40 === 0) ? 0 : 25;
-        for (let x = -25 + offset; x < canvas.width + 50; x += 50) {
-          ctx.fillRect(x, y, 46, 16);
+      const wrapMod = (v, m) => ((v % m) + m) % m;
+
+      // 2. Biome-Specific Midground Silhouettes & Architecture (Parallax Scrolling)
+      if (biome.kind === 'cosmic' || biome.kind === 'holy') {
+        const starOff = bgScrollX * 0.12;
+        for (let i = 0; i < 24; i++) {
+          const sx = wrapMod(i * 73 + 19 - starOff, canvas.width);
+          const sy = ((i * 41 + 11) % 135);
+          const tw = 0.35 + Math.abs(Math.sin(t * 0.8 + i)) * 0.65;
+          ctx.fillStyle = `rgba(255, 255, 255, ${tw})`;
+          ctx.fillRect(sx, sy, (i % 4 === 0) ? 2 : 1, (i % 4 === 0) ? 2 : 1);
+        }
+        const pillarOff = bgScrollX * 0.35;
+        ctx.fillStyle = biome.wall;
+        [55, 165, 315, 425].forEach((basePx, idx) => {
+          const px = wrapMod(basePx - pillarOff, canvas.width + 40) - 20;
+          const h = 70 + (idx % 2) * 25;
+          ctx.fillRect(px - 10, 160 - h, 20, h);
+          ctx.fillStyle = biome.accent;
+          ctx.fillRect(px - 8, 160 - h, 16, 2);
+          ctx.fillStyle = biome.wall;
+        });
+      } else if (biome.kind === 'forest') {
+        const hillOff = wrapMod(bgScrollX * 0.30, 60);
+        ctx.fillStyle = biome.wall;
+        for (let hx = -60 - hillOff; hx < canvas.width + 60; hx += 60) {
+          ctx.beginPath();
+          ctx.arc(hx + 30, 160, 42, Math.PI, 0);
+          ctx.fill();
+        }
+        const treeOff = wrapMod(bgScrollX * 0.55, 160);
+        for (let px = 80 - treeOff; px < canvas.width + 80; px += 160) {
+          ctx.fillStyle = '#1b3d32';
+          ctx.fillRect(px - 12, 85, 24, 75);
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(px - 12, 85, 24, 4);
+        }
+      } else {
+        ctx.fillStyle = biome.wall;
+        ctx.fillRect(0, 0, canvas.width, 160);
+        ctx.fillStyle = biome.brick;
+        const brickOff = wrapMod(bgScrollX * 0.50, 50);
+        for (let y = 10; y < 150; y += 20) {
+          const rowShift = (y % 40 === 0) ? 0 : 25;
+          for (let x = -75 + rowShift - brickOff; x < canvas.width + 50; x += 50) {
+            ctx.fillRect(x, y, 46, 16);
+          }
         }
       }
 
-      // Torches on walls
-      const torchX = [80, 240, 400];
-      torchX.forEach(tx => {
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(tx - 2, 70, 4, 12);
-        const flameOffset = Math.sin(hero.frame * 0.4 + tx) * 2;
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(tx - 4, 60 + flameOffset, 8, 10);
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(tx - 2, 62 + flameOffset, 4, 6);
-        ctx.fillStyle = 'rgba(251, 191, 36, 0.05)';
-        ctx.beginPath();
-        ctx.arc(tx, 65, 35, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      // 3. Torches / Glowing Crystals (Mid-Near Parallax)
+      const torchPeriod = 160;
+      const torchOff = wrapMod(bgScrollX * 0.70, torchPeriod);
+      for (let slot = 0; slot < 4; slot++) {
+        const tx = 80 + slot * torchPeriod - torchOff;
+        if (tx < -50 || tx > canvas.width + 50) continue;
+        if (biome.kind === 'ice' || biome.kind === 'cosmic') {
+          const hover = Math.sin(t + slot * 1.7) * 3;
+          ctx.fillStyle = biome.accent;
+          ctx.fillRect(tx - 3, 56 + hover, 6, 14);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(tx - 1, 59 + hover, 2, 8);
+          ctx.fillStyle = biome.kind === 'ice' ? 'rgba(56, 189, 248, 0.08)' : 'rgba(192, 132, 252, 0.09)';
+          ctx.beginPath();
+          ctx.arc(tx, 63 + hover, 36, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(tx - 2, 70, 4, 12);
+          const flameOffset = Math.sin(hero.frame * 0.4 + slot * 2.1) * 2;
+          ctx.fillStyle = biome.accent;
+          ctx.fillRect(tx - 4, 60 + flameOffset, 8, 10);
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(tx - 2, 62 + flameOffset, 4, 6);
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.06)';
+          ctx.beginPath();
+          ctx.arc(tx, 65, 38, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
-      // Floor tiles
-      ctx.fillStyle = '#100b1a';
+      // 4. Perspective Floor & Biome Ground Details (1:1 Ground Scroll Speed)
+      ctx.fillStyle = biome.floorTop;
       ctx.fillRect(0, 160, canvas.width, canvas.height - 160);
-      ctx.fillStyle = '#2b2142';
+      ctx.fillStyle = biome.floorLine;
       ctx.fillRect(0, 160, canvas.width, 3);
 
-      ctx.fillStyle = '#171126';
-      for (let fx = 0; fx < canvas.width; fx += 40) {
-        ctx.fillRect(fx, 163, 1, canvas.height - 163);
+      const floorOff = wrapMod(bgScrollX, 40);
+      for (let fx = -floorOff; fx < canvas.width + 40; fx += 40) {
+        if (fx >= 0 && fx <= canvas.width) {
+          ctx.fillRect(fx, 163, 1, canvas.height - 163);
+        }
       }
       for (let fy = 185; fy < canvas.height; fy += 25) {
         ctx.fillRect(0, fy, canvas.width, 1);
       }
+
+      // 5. Drifting Ambient Atmospheric Motes
+      if (ambientParticles.length < 18) {
+        ambientParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * 175,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: biome.kind === 'volcano' ? -0.45 : (biome.kind === 'ice' ? 0.45 : -0.15),
+          size: Math.random() < 0.3 ? 2 : 1,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+      ambientParticles.forEach(ap => {
+        ap.x += ap.vx;
+        ap.y += ap.vy;
+        ap.phase += 0.06;
+        if (ap.y < 0) ap.y = 175;
+        if (ap.y > 175) ap.y = 0;
+        if (ap.x < 0) ap.x = canvas.width;
+        if (ap.x > canvas.width) ap.x = 0;
+        ctx.save();
+        ctx.globalAlpha = 0.35 + Math.abs(Math.sin(ap.phase)) * 0.45;
+        ctx.fillStyle = biome.mote;
+        ctx.fillRect(Math.floor(ap.x), Math.floor(ap.y), ap.size, ap.size);
+        ctx.restore();
+      });
     }
 
     /* ============================================================
@@ -2816,7 +3601,7 @@
       // 2. Stage Info (1 ~ 5000)
       const stgInfo = getStageInfo(game.stage);
       const isMaxStage = (game.stage >= MAX_GAME_STAGE);
-      document.getElementById('txtCurrentStage').innerHTML = `<span>STAGE ${game.stage}${isMaxStage ? ' <span class="text-[9px] text-cyan-300 font-bold bg-[#14233a] px-1 py-0.2 rounded border border-cyan-500/40">MAX</span>' : ''}</span> <span class="text-[10px] text-yellow-400/80 group-hover:scale-110 transition-transform">📋</span>`;
+      document.getElementById('txtCurrentStage').innerHTML = `<span>STAGE ${game.stage}${isMaxStage ? ' <span class="text-[9px] text-cyan-300 font-bold bg-[#14233a] px-1 py-0.2 rounded border border-cyan-500/40">MAX</span>' : ''}</span> ${svgIcon('map', 'w-3 h-3 text-yellow-400/80')}`;
       document.getElementById('txtStageName').textContent = `${stgInfo.icon} ${stgInfo.regionName} (${stgInfo.subIndex}/100)`;
 
       // Pending stage reservation indicator
@@ -2837,7 +3622,7 @@
 
       // Kill Count & Progress
       document.getElementById('txtKillCount').textContent = bossBattle 
-        ? '👑 보스 교전 중!' 
+        ? ' 보스 교전 중!' 
         : `처치: ${game.killCount}/10`;
       const killPct = Math.min(100, (game.killCount / 10) * 100);
       document.getElementById('barKillProgress').style.width = bossBattle ? '100%' : `${killPct}%`;
@@ -2853,7 +3638,7 @@
 
       const btnSpeed = document.getElementById('btnSpeedToggle');
       if (btnSpeed) {
-        btnSpeed.textContent = `⏩ ${game.gameSpeed}x`;
+        btnSpeed.textContent = `${game.gameSpeed}x`;
       }
 
       // 3. Render active tab view
@@ -2917,7 +3702,7 @@
         <!-- 1. CORE COMBAT STATS -->
         <div class="pixel-box p-2 bg-[#140e24] border border-[#3b2a59] flex flex-col gap-1.5">
           <div class="text-[11px] font-extrabold text-yellow-300 border-b border-[#2d1e47] pb-1 flex items-center gap-1">
-            <span>⚔️</span> 핵심 전투 능력치
+            <span></span> 핵심 전투 능력치
           </div>
 
           <!-- ATK -->
@@ -2987,7 +3772,7 @@
           </div>
 
           <!-- ATK Speed -->
-          <div class="flex items-center justify-between py-0.5">
+          <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
             <div class="flex flex-col">
               <span class="font-bold text-slate-200">공격 속도 (ATK Speed)</span>
               <span class="text-[9px] text-slate-400">
@@ -2998,18 +3783,31 @@
             </div>
             <span class="font-mono font-extrabold text-sm text-yellow-300">${stats.atkSpeed}회/초</span>
           </div>
+
+          <!-- Move Speed -->
+          <div class="flex items-center justify-between py-0.5">
+            <div class="flex flex-col">
+              <span class="font-bold text-slate-200">이동 속도 (Move Speed)</span>
+              <span class="text-[9px] text-slate-400">
+                기본 Lv.${game.stats.moveSpeed || 1} (${Math.min(360, 120 + ((game.stats.moveSpeed || 1) - 1) * 8)} px/초)
+                ${rHermes > 0 ? ` + 헤르메스(+${10 + (rHermes - 1) * 5}%)` : ''}
+                ${isBerserk ? ' <b class="text-rose-400">[광폭화 +25%]</b>' : ''}
+              </span>
+            </div>
+            <span class="font-mono font-extrabold text-sm text-sky-300">${stats.moveSpeed} px/초</span>
+          </div>
         </div>
 
         <!-- 2. FARMING & UTILITY PASSIVES -->
         <div class="pixel-box p-2 bg-[#140e24] border border-[#3b2a59] flex flex-col gap-1.5">
           <div class="text-[11px] font-extrabold text-cyan-300 border-b border-[#2d1e47] pb-1 flex items-center gap-1">
-            <span>✨</span> 파밍 & 특수 패시브 효과
+            <span></span> 파밍 & 특수 패시브 효과
           </div>
 
           <!-- Gold Bonus -->
           <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
             <div class="flex items-center gap-1.5">
-              <span>💰</span>
+              <span></span>
               <span class="text-slate-200">몬스터 골드 획득량 증가</span>
             </div>
             <span class="font-mono font-bold text-amber-300">+${rMidas > 0 ? (10 + (rMidas - 1) * 2) : 0}%</span>
@@ -3018,7 +3816,7 @@
           <!-- Gem Bonus -->
           <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
             <div class="flex items-center gap-1.5">
-              <span>💎</span>
+              <span></span>
               <span class="text-slate-200">보스 보석 획득량 증가</span>
             </div>
             <span class="font-mono font-bold text-cyan-300">+${rGem > 0 ? (1 + (rGem - 1) * 1) : 0}%</span>
@@ -3027,7 +3825,7 @@
           <!-- Skill Cooldown Reduction -->
           <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
             <div class="flex items-center gap-1.5">
-              <span>⏳</span>
+              <span></span>
               <span class="text-slate-200">전투 스킬 쿨타임 감소</span>
             </div>
             <span class="font-mono font-bold text-purple-300">-${rClock > 0 ? Math.min(50, 10 + (rClock - 1) * 3) : 0}%</span>
@@ -3036,7 +3834,7 @@
           <!-- Shield Skill Info -->
           <div class="flex items-center justify-between py-0.5">
             <div class="flex items-center gap-1.5">
-              <span>🛡️</span>
+              <span></span>
               <span class="text-slate-200">신성한 가호 (보호막/치유)</span>
             </div>
             <span class="font-mono font-bold text-emerald-300">Lv.${game.skills.shield.level}</span>
@@ -3046,13 +3844,13 @@
         <!-- 3. CURRENT EQUIPPED GEAR STATUS -->
         <div class="pixel-box p-2 bg-[#140e24] border border-[#3b2a59] flex flex-col gap-1.5">
           <div class="text-[11px] font-extrabold text-amber-300 border-b border-[#2d1e47] pb-1 flex items-center gap-1">
-            <span>🛡️</span> 현재 장착 장비 상태
+            <span></span> 현재 장착 장비 상태
           </div>
 
           <div class="grid grid-cols-2 gap-1.5 text-[10px]">
             <!-- Weapon -->
             <div class="bg-[#100a20] p-1.5 rounded border border-slate-800 flex items-center gap-1.5">
-              <span class="text-base">🗡️</span>
+              <span class="text-base"></span>
               <div class="min-w-0">
                 <div class="font-bold truncate" style="color: ${wTier ? wTier.color : '#64748b'};">
                   ${wTier ? `[${wTier.name}] ${wItem.level}강` : '무기 없음'}
@@ -3065,7 +3863,7 @@
 
             <!-- Armor -->
             <div class="bg-[#100a20] p-1.5 rounded border border-slate-800 flex items-center gap-1.5">
-              <span class="text-base">🛡️</span>
+              <span class="text-base"></span>
               <div class="min-w-0">
                 <div class="font-bold truncate" style="color: ${aTier ? aTier.color : '#64748b'};">
                   ${aTier ? `[${aTier.name}] ${aItem.level}강` : '갑옷 없음'}
@@ -3078,7 +3876,7 @@
 
             <!-- Helmet -->
             <div class="bg-[#100a20] p-1.5 rounded border border-slate-800 flex items-center gap-1.5">
-              <span class="text-base">🪖</span>
+              <span class="text-base"></span>
               <div class="min-w-0">
                 <div class="font-bold truncate" style="color: ${hTier ? hTier.color : '#64748b'};">
                   ${hTier ? `[${hTier.name}] ${hItem.level}강` : '투구 없음'}
@@ -3091,7 +3889,7 @@
 
             <!-- Ring -->
             <div class="bg-[#100a20] p-1.5 rounded border border-slate-800 flex items-center gap-1.5">
-              <span class="text-base">💍</span>
+              <span class="text-base"></span>
               <div class="min-w-0">
                 <div class="font-bold truncate" style="color: ${rTier ? rTier.color : '#64748b'};">
                   ${rTier ? `[${rTier.name}] ${rItem.level}강` : '반지 없음'}
@@ -3124,20 +3922,22 @@
       if (!container) return;
 
       const statConfigs = [
-        { key: 'atk', name: '공격력 (ATK)', baseCost: 40, costMult: 1.15, icon: '⚔️' },
-        { key: 'maxHp', name: '최대 체력 (HP)', baseCost: 35, costMult: 1.14, icon: '❤️' },
-        { key: 'hpRegen', name: '체력 회복력 (Regen)', baseCost: 50, costMult: 1.18, icon: '💖' },
-        { key: 'critRate', name: '치명타 확률 (Crit Rate)', baseCost: 100, costMult: 1.25, icon: '🎯' },
-        { key: 'critDmg', name: '치명타 피해 (Crit DMG)', baseCost: 80, costMult: 1.20, icon: '💥' },
-        { key: 'atkSpeed', name: '공격 속도 (ATK Speed)', baseCost: 120, costMult: 1.28, icon: '⚡' },
+        { key: 'atk', name: '공격력 (ATK)', baseCost: 40, costMult: 1.15, icon: svgIcon('sword', 'w-4 h-4 text-rose-400') },
+        { key: 'maxHp', name: '최대 체력 (HP)', baseCost: 35, costMult: 1.14, icon: svgIcon('heart', 'w-4 h-4 text-emerald-400') },
+        { key: 'hpRegen', name: '체력 회복력 (Regen)', baseCost: 50, costMult: 1.18, icon: svgIcon('sparkle', 'w-4 h-4 text-pink-400') },
+        { key: 'critRate', name: '치명타 확률 (Crit Rate)', baseCost: 100, costMult: 1.25, icon: svgIcon('target', 'w-4 h-4 text-cyan-400') },
+        { key: 'critDmg', name: '치명타 피해 (Crit DMG)', baseCost: 80, costMult: 1.20, icon: svgIcon('flame', 'w-4 h-4 text-amber-400') },
+        { key: 'atkSpeed', name: '공격 속도 (ATK Speed)', baseCost: 120, costMult: 1.28, icon: svgIcon('bolt', 'w-4 h-4 text-yellow-400') },
+        { key: 'moveSpeed', name: '이동 속도 (Move Speed)', baseCost: 90, costMult: 1.24, icon: svgIcon('wind', 'w-4 h-4 text-sky-400') },
       ];
 
       const effective = getEffectiveStats();
       let html = '';
 
       statConfigs.forEach(st => {
-        const curLvl = game.stats[st.key];
-        const cost = getBulkStatCost(st.baseCost, st.costMult, curLvl, currentBulk);
+        const curLvl = Number(game.stats[st.key]) || 1;
+        const effBulk = st.key === 'moveSpeed' ? Math.max(0, Math.min(currentBulk, 31 - curLvl)) : currentBulk;
+        const cost = effBulk > 0 ? getBulkStatCost(st.baseCost, st.costMult, curLvl, effBulk) : 0;
         const canAfford = game.gold >= cost;
 
         let curValDisplay = '';
@@ -3147,23 +3947,26 @@
         else if (st.key === 'critRate') curValDisplay = `${effective.critRate}%`;
         else if (st.key === 'critDmg') curValDisplay = `${effective.critDmg}%`;
         else if (st.key === 'atkSpeed') curValDisplay = `${effective.atkSpeed}회/초`;
+        else if (st.key === 'moveSpeed') curValDisplay = `${effective.moveSpeed} px/초`;
 
         const isCritRateMaxed = (st.key === 'critRate' && effective.critRate >= 100);
+        const isMoveSpeedMaxed = (st.key === 'moveSpeed' && curLvl >= 31);
+        const isStatMaxed = isCritRateMaxed || isMoveSpeedMaxed;
 
         let buttonContent = '';
-        if (isCritRateMaxed) {
+        if (isStatMaxed) {
           buttonContent = `
             <button class="pixel-btn px-2.5 py-1 rounded font-extrabold text-xs flex flex-col items-center min-w-[85px] sm:min-w-[95px] shrink-0 bg-slate-800 text-yellow-300 cursor-not-allowed border-yellow-500/50" disabled>
               <span class="text-[11px] text-yellow-300 font-bold">MAX</span>
-              <span class="text-[9px] text-slate-400">100% 달성</span>
+              <span class="text-[9px] text-slate-400">${isMoveSpeedMaxed ? '360 달성' : '100% 달성'}</span>
             </button>
           `;
         } else {
           buttonContent = `
             <button class="btn-upgrade-stat pixel-btn px-2.5 py-1 rounded font-extrabold text-xs flex flex-col items-center min-w-[85px] sm:min-w-[95px] shrink-0 ${canAfford ? 'bg-emerald-700 hover:bg-emerald-600 text-white' : 'bg-slate-800 text-slate-500'}"
               data-stat="${st.key}" data-cost="${cost}" ${canAfford ? '' : 'disabled'}>
-              <span class="text-[11px]">+${currentBulk} 강화</span>
-              <span class="text-[10px] text-amber-300 font-bold font-mono">💰 ${formatNumber(cost)}</span>
+              <span class="text-[11px]">+${effBulk} 강화</span>
+              <span class="text-[10px] text-amber-300 font-bold font-mono"> ${formatNumber(cost)}</span>
             </button>
           `;
         }
@@ -3175,7 +3978,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 truncate">
                   <span class="font-extrabold text-slate-100 text-xs truncate">${st.name}</span>
-                  <span class="text-[10px] text-yellow-400 font-mono shrink-0">${isCritRateMaxed ? 'MAX' : `Lv.${curLvl}`}</span>
+                  <span class="text-[10px] text-yellow-400 font-mono shrink-0">${isStatMaxed ? 'MAX' : `Lv.${curLvl}`}</span>
                 </div>
                 <div class="text-[10px] sm:text-[11px] text-slate-300 font-bold truncate">
                   현재: <span class="text-cyan-300 font-mono">${curValDisplay}</span>
@@ -3198,11 +4001,18 @@
             displayToast('치명타 확률이 이미 최대치(100%)에 도달했습니다.');
             return;
           }
+          if (statKey === 'moveSpeed' && (Number(game.stats.moveSpeed) || 1) >= 31) {
+            displayToast('이동 속도가 이미 기본 최대치(Lv.31)에 도달했습니다.');
+            return;
+          }
           const cost = parseFloat(btn.dataset.cost);
           if (game.gold >= cost) {
             game.gold -= cost;
-            game.stats[statKey] += currentBulk;
-            game.totalStatUpgrades += currentBulk;
+            const curStatLvl = Number(game.stats[statKey]) || 1;
+            const nextLvl = statKey === 'moveSpeed' ? Math.min(31, curStatLvl + currentBulk) : (curStatLvl + currentBulk);
+            const appliedBulk = nextLvl - curStatLvl;
+            game.stats[statKey] = nextLvl;
+            game.totalStatUpgrades += appliedBulk;
             audio.playUpgrade();
 
             // Stat upgrades tracked in game.totalStatUpgrades
@@ -3231,7 +4041,7 @@
       const skillConfigs = [
         { 
           key: 'slashWave', 
-          icon: '🌊', 
+          icon: svgIcon('sword', 'w-5 h-5 text-cyan-400'), 
           baseCost: 200, 
           mult: 1.35,
           getDesc: (lvl) => {
@@ -3240,14 +4050,14 @@
             const nextMult = (250 + (lvl + 1) * 40);
             const nextDmg = Math.floor(stats.atk * (nextMult / 100));
             return `
-              <div>전방으로 검기를 날려 관통 피해: <b class="text-cyan-300 font-mono">${mult}% (💥 ${formatNumber(dmg)})</b></div>
-              <div class="text-[9px] text-slate-400 mt-0.5">다음 Lv.${lvl + 1}: <span class="text-emerald-400 font-mono">${nextMult}% (💥 ${formatNumber(nextDmg)})</span></div>
+              <div>전방으로 검기를 날려 관통 피해: <b class="text-cyan-300 font-mono">${mult}% ( ${formatNumber(dmg)})</b></div>
+              <div class="text-[9px] text-slate-400 mt-0.5">다음 Lv.${lvl + 1}: <span class="text-emerald-400 font-mono">${nextMult}% ( ${formatNumber(nextDmg)})</span></div>
             `;
           }
         },
         { 
           key: 'meteor', 
-          icon: '☄️', 
+          icon: svgIcon('flame', 'w-5 h-5 text-orange-400'), 
           baseCost: 1000, 
           mult: 1.45,
           getDesc: (lvl) => {
@@ -3256,14 +4066,14 @@
             const nextMult = (450 + (lvl + 1) * 80);
             const nextDmg = Math.floor(stats.atk * (nextMult / 100));
             return `
-              <div>하늘에서 거대 운석 소환 광역 피해: <b class="text-cyan-300 font-mono">${mult}% (💥 ${formatNumber(dmg)})</b></div>
-              <div class="text-[9px] text-slate-400 mt-0.5">다음 Lv.${lvl + 1}: <span class="text-emerald-400 font-mono">${nextMult}% (💥 ${formatNumber(nextDmg)})</span></div>
+              <div>하늘에서 거대 운석 소환 광역 피해: <b class="text-cyan-300 font-mono">${mult}% ( ${formatNumber(dmg)})</b></div>
+              <div class="text-[9px] text-slate-400 mt-0.5">다음 Lv.${lvl + 1}: <span class="text-emerald-400 font-mono">${nextMult}% ( ${formatNumber(nextDmg)})</span></div>
             `;
           }
         },
         { 
           key: 'berserk', 
-          icon: '🔥', 
+          icon: '', 
           baseCost: 3500, 
           mult: 1.55,
           getDesc: (lvl) => {
@@ -3279,7 +4089,7 @@
         },
         { 
           key: 'shield', 
-          icon: '🛡️', 
+          icon: '', 
           baseCost: 8000, 
           mult: 1.65,
           getDesc: (lvl) => {
@@ -3320,7 +4130,7 @@
               <button class="btn-upgrade-skill pixel-btn px-2.5 py-1 rounded font-extrabold text-xs whitespace-nowrap ${canAfford ? 'bg-purple-700 hover:bg-purple-600 text-white' : 'bg-slate-800 text-slate-500'}"
                 data-skill="${cfg.key}" data-cost="${upgradeCost}" ${canAfford ? '' : 'disabled'}>
                 <span>${sk.level === 0 ? '습득' : '레벨업'}</span>
-                <span class="text-[10px] text-amber-300 font-bold font-mono">💰 ${formatNumber(upgradeCost)}</span>
+                <span class="text-[10px] text-amber-300 font-bold font-mono"> ${formatNumber(upgradeCost)}</span>
               </button>
               ${sk.level > 0 ? `
                 <button class="btn-cast-skill pixel-btn px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${sk.curCd <= 0 ? 'bg-cyan-700 hover:bg-cyan-600 text-cyan-100' : 'bg-slate-800 text-slate-500'}"
@@ -3496,7 +4306,7 @@
 
         if (canAwaken) {
           btnAwaken.className = 'pixel-btn w-full bg-gradient-to-r from-purple-700 via-pink-600 to-amber-500 hover:from-purple-600 hover:to-amber-400 text-white font-extrabold text-xs py-1.5 rounded shadow-lg flex items-center justify-center gap-1 animate-pulse';
-          btnAwaken.innerHTML = `<span>✨</span><span>${nextAwake}각성 진행하기 (${availDuplicates}/${reqDuplicates}개 보유)</span>`;
+          btnAwaken.innerHTML = `<span></span><span>${nextAwake}각성 진행하기 (${availDuplicates}/${reqDuplicates}개 보유)</span>`;
           btnAwaken.disabled = false;
           btnAwaken.onclick = () => {
             consumeSacrifices(item, isEquipped, reqDuplicates);
@@ -3506,11 +4316,11 @@
             saveGame();
             updateUI();
             window.showItemDetail(item.id, isEquipped);
-            displayToast(`✨ [초월] ${name} ${nextAwake}각성 성공! (+${nextAwake * 50}% 스텟 대폭 증가)`);
+            displayToast(` [초월] ${name} ${nextAwake}각성 성공! (+${nextAwake * 50}% 스텟 대폭 증가)`);
           };
         } else {
           btnAwaken.className = 'pixel-btn w-full bg-slate-800 text-slate-500 font-extrabold text-xs py-1.5 rounded flex items-center justify-center gap-1 cursor-not-allowed';
-          btnAwaken.innerHTML = `<span>🔒</span><span>재물 부족 (${availDuplicates}/${reqDuplicates}개 필요)</span>`;
+          btnAwaken.innerHTML = `<span></span><span>재물 부족 (${availDuplicates}/${reqDuplicates}개 필요)</span>`;
           btnAwaken.disabled = true;
           btnAwaken.onclick = null;
         }
@@ -3527,7 +4337,7 @@
       // Upgrade Cost & Button styling based on afford
       const upgradeCost = Math.floor(300 * Math.pow(1.3, item.level) * tier.multiplier);
       const canAfford = game.gold >= upgradeCost;
-      document.getElementById('txtUpgradeBtnCost').textContent = `💰 ${formatNumber(upgradeCost)}`;
+      document.getElementById('txtUpgradeBtnCost').textContent = ` ${formatNumber(upgradeCost)}`;
       
       const btnUpgrade = document.getElementById('btnUpgradeItem');
       btnUpgrade.className = canAfford
@@ -3691,7 +4501,7 @@
       });
 
       if (changed) {
-        displayToast('⚡ 최고의 장비들을 자동으로 선별하여 일괄 장착했습니다!');
+        displayToast(' 최고의 장비들을 자동으로 선별하여 일괄 장착했습니다!');
       } else {
         displayToast('현재 이미 가장 강력한 장비를 착용하고 있습니다.');
       }
@@ -3730,7 +4540,7 @@
 
       if (combinedCount > 0) {
         audio.playGachaFanfare();
-        displayToast(`✨ 총 ${combinedCount}개의 상위 등급 장비로 일괄 합성 성공!`);
+        displayToast(` 총 ${combinedCount}개의 상위 등급 장비로 일괄 합성 성공!`);
         saveGame();
         updateUI();
       } else {
@@ -3822,7 +4632,7 @@
               ${isOwned ? `
                 <button class="pixel-btn px-2.5 py-1 rounded text-xs font-bold whitespace-nowrap ${canUpgrade ? 'bg-gradient-to-r from-purple-700 to-amber-600 hover:from-purple-600 hover:to-amber-500 text-white animate-pulse' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}"
                   onclick="upgradeRelic('${rel.key}')" ${canUpgrade ? '' : 'disabled'}>
-                  <span>${canUpgrade ? '⚡ 강화하기' : '조각 부족'}</span>
+                  <span>${canUpgrade ? ' 강화하기' : '조각 부족'}</span>
                   <span class="text-[9px] font-mono block ${canUpgrade ? 'text-yellow-300' : 'text-slate-500'}">(${state.count}/${reqPieces}개)</span>
                 </button>
               ` : `
@@ -3860,7 +4670,7 @@
         screenShake = 8;
         saveGame();
         updateUI();
-        displayToast(`✨ [유물] ${rel.name} ${state.level}강 달성! (보유 효과 대폭 증가)`);
+        displayToast(` [유물] ${rel.name} ${state.level}강 달성! (보유 효과 대폭 증가)`);
       } else {
         displayToast(`강화에 필요한 유물 조각이 부족합니다. (${state.count}/${reqPieces}개)`);
       }
@@ -3886,7 +4696,7 @@
         screenShake = 12;
         saveGame();
         updateUI();
-        displayToast(`✨ 총 ${totalUpgrades}회의 유물 강화가 일괄 완료되었습니다!`);
+        displayToast(` 총 ${totalUpgrades}회의 유물 강화가 일괄 완료되었습니다!`);
       } else {
         displayToast('강화 가능한 유물 조각이 부족합니다.');
       }
@@ -3912,10 +4722,10 @@
 
       if (type === 'relic') {
         const rLvl = game.relicGachaLevel || 1;
-        if (rateTitle) rateTitle.innerHTML = '🏺 유물 소환 등급별 확률 안내';
+        if (rateTitle) rateTitle.innerHTML = ' 유물 소환 등급별 확률 안내';
         if (rateLvlBadge) rateLvlBadge.textContent = `유물 Lv.${rLvl}`;
         if (rateTip) {
-          rateTip.innerHTML = '💡 유물 소환을 진행할수록 경험치가 누적되어 소환 레벨이 상승하며, <span class="text-amber-300 font-bold">희귀·영웅·전설·신화</span> 유물의 획득 확률이 대폭 증가합니다.';
+          rateTip.innerHTML = ' 유물 소환을 진행할수록 경험치가 누적되어 소환 레벨이 상승하며, <span class="text-amber-300 font-bold">희귀·영웅·전설·신화</span> 유물의 획득 확률이 대폭 증가합니다.';
         }
         if (rateContent) {
           const rates = RELIC_RATES_BY_LEVEL[rLvl - 1] || RELIC_RATES_BY_LEVEL[0];
@@ -3942,10 +4752,10 @@
         }
       } else {
         // Gear Gacha Rates
-        if (rateTitle) rateTitle.innerHTML = '📜 장비 소환 등급별 확률 안내';
+        if (rateTitle) rateTitle.innerHTML = '<svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4h11a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10v4H6a3 3 0 0 1 0-6"/><path d="M10 8h5M10 12h4"/></svg> 장비 소환 등급별 확률 안내';
         if (rateLvlBadge) rateLvlBadge.textContent = `장비 Lv.${game.gachaLevel}`;
         if (rateTip) {
-          rateTip.innerHTML = '💡 소환을 진행할수록 경험치가 누적되어 소환 레벨이 상승하며, <span class="text-yellow-300 font-bold">영웅·전설·신화·초월</span> 등급의 획득 확률이 대폭 증가합니다.';
+          rateTip.innerHTML = '안내: 소환을 진행할수록 경험치가 누적되어 소환 레벨이 상승하며, <span class="text-yellow-300 font-bold">영웅·전설·신화·초월</span> 등급의 획득 확률이 대폭 증가합니다.';
         }
         if (rateContent) {
           const rates = GACHA_RATES_BY_LEVEL[game.gachaLevel - 1] || GACHA_RATES_BY_LEVEL[0];
@@ -4061,7 +4871,7 @@
         if (game.gachaExp >= maxExp && game.gachaLevel < 10) {
           game.gachaExp = 0;
           game.gachaLevel++;
-          displayToast(`🎉 소환 레벨 업! Lv.${game.gachaLevel} 달성 (고급 등급 확률 대폭 증가)`);
+          displayToast(` 소환 레벨 업! Lv.${game.gachaLevel} 달성 (고급 등급 확률 대폭 증가)`);
         } else if (game.gachaLevel >= 10 && game.gachaExp > maxExp) {
           game.gachaExp = maxExp;
         }
@@ -4202,7 +5012,7 @@
         if (game.relicGachaExp >= maxExp && (game.relicGachaLevel || 1) < 10) {
           game.relicGachaExp = 0;
           game.relicGachaLevel = (game.relicGachaLevel || 1) + 1;
-          displayToast(`🎉 유물 소환 레벨 업! Lv.${game.relicGachaLevel} 달성 (전설/신화 유물 확률 증가)`);
+          displayToast(` 유물 소환 레벨 업! Lv.${game.relicGachaLevel} 달성 (전설/신화 유물 확률 증가)`);
         } else if ((game.relicGachaLevel || 1) >= 10 && game.relicGachaExp > maxExp) {
           game.relicGachaExp = maxExp;
         }
@@ -4330,10 +5140,10 @@
         const buttonHtml = q.unclaimed > 0
           ? `<button class="pixel-btn px-2.5 py-1 rounded text-[10px] font-bold bg-cyan-600 hover:bg-cyan-500 text-black animate-pulse whitespace-nowrap"
                onclick="claimInfiniteQuest('${q.id}')">
-               보상 💎 ${formatNumber(q.reward)} ${q.unclaimed > 1 ? `(${q.unclaimed}회)` : ''}
+               보상  ${formatNumber(q.reward)} ${q.unclaimed > 1 ? `(${q.unclaimed}회)` : ''}
              </button>`
           : `<button class="pixel-btn px-2.5 py-1 rounded text-[10px] font-bold bg-slate-800 text-slate-500 whitespace-nowrap" disabled>
-               보상 💎 ${formatNumber(q.reward)}
+               보상  ${formatNumber(q.reward)}
              </button>`;
 
         html += `
@@ -4365,7 +5175,7 @@
       const btnClaimAll = document.getElementById('btnClaimAllQuests');
       if (btnClaimAll) {
         if (totalClaimableGems > 0) {
-          btnClaimAll.textContent = `🎁 모든 보상 일괄 수령 (💎 ${formatNumber(totalClaimableGems)})`;
+          btnClaimAll.textContent = `모든 보상 일괄 수령 ( ${formatNumber(totalClaimableGems)})`;
           btnClaimAll.classList.remove('hidden');
         } else {
           btnClaimAll.classList.add('hidden');
@@ -4383,17 +5193,17 @@
 
       if (category === 'kills') {
         game.questProgress.killsClaimed += q.unclaimed;
-        displayToast(`몬스터 토벌 보상 완료! 보석 💎 ${formatNumber(gemsEarned)} 획득 (${q.unclaimed}회 달성)`);
+        displayToast(`몬스터 토벌 보상 완료! 보석  ${formatNumber(gemsEarned)} 획득 (${q.unclaimed}회 달성)`);
       } else if (category === 'gacha') {
         game.questProgress.gachaClaimed += q.unclaimed;
-        displayToast(`장비 소환 업적 완료! 보석 💎 ${formatNumber(gemsEarned)} 획득 (${q.unclaimed}회 달성)`);
+        displayToast(`장비 소환 업적 완료! 보석  ${formatNumber(gemsEarned)} 획득 (${q.unclaimed}회 달성)`);
       } else if (category === 'stage') {
         game.questProgress.stageMilestoneClaimed += 5 * q.unclaimed;
         const nextStage = game.questProgress.stageMilestoneClaimed + 5;
-        displayToast(`스테이지 돌파 보상 완료! 보석 💎 ${formatNumber(gemsEarned)} 획득! (다음 목표: STAGE ${nextStage})`);
+        displayToast(`스테이지 돌파 보상 완료! 보석  ${formatNumber(gemsEarned)} 획득! (다음 목표: STAGE ${nextStage})`);
       } else if (category === 'stats') {
         game.questProgress.statMilestoneClaimed += q.unclaimed;
-        displayToast(`스텟 50회 강화 업적 완료! 보석 💎 ${formatNumber(gemsEarned)} 획득 (${q.unclaimed}회 달성)`);
+        displayToast(`스텟 50회 강화 업적 완료! 보석  ${formatNumber(gemsEarned)} 획득 (${q.unclaimed}회 달성)`);
       }
 
       audio.playCoin();
@@ -4421,7 +5231,7 @@
       if (totalEarned > 0) {
         game.gems += totalEarned;
         audio.playCoin();
-        displayToast(`🎉 모든 업적 보상 일괄 수령 완료! 총 보석 💎 ${formatNumber(totalEarned)} 획득!`);
+        displayToast(` 모든 업적 보상 일괄 수령 완료! 총 보석  ${formatNumber(totalEarned)} 획득!`);
         saveGame();
         updateUI();
       }
@@ -4524,11 +5334,11 @@
       try {
         if (navigator.clipboard) {
           navigator.clipboard.writeText(txt.value).then(() => {
-            displayToast('🔒 암호화된 세이브 코드가 복사되었습니다!');
+            displayToast(' 암호화된 세이브 코드가 복사되었습니다!');
           });
         } else {
           document.execCommand('copy');
-          displayToast('🔒 암호화된 세이브 코드가 복사되었습니다!');
+          displayToast(' 암호화된 세이브 코드가 복사되었습니다!');
         }
       } catch (e) {
         displayToast('복사 완료! (수동으로 Ctrl+C 가능)');
@@ -4549,10 +5359,10 @@
         saveGame();
         updateUI();
         document.getElementById('backupModal').classList.add('hidden');
-        displayToast('✨ 암호화된 세이브 데이터를 안전하게 복원했습니다!');
+        displayToast(' 암호화된 세이브 데이터를 안전하게 복원했습니다!');
       } catch (e) {
         if (e.message === 'CHECKSUM_TAMPERED') {
-          displayToast('⚠️ 변조되었거나 손상된 세이브 코드입니다.');
+          displayToast('! 변조되었거나 손상된 세이브 코드입니다.');
         } else {
           displayToast('올바른 형식의 암호화 세이브 코드가 아닙니다.');
         }
@@ -4591,7 +5401,7 @@
       isTitleScreen = false;
       lastTimestamp = performance.now(); // Prevent dt surge after sitting on title screen
       document.getElementById('mainTitleScreen').classList.add('hidden');
-      displayToast('⚔️ 모험을 시작합니다!');
+      displayToast(' 모험을 시작합니다!');
     });
 
     document.getElementById('btnReturnToMain').addEventListener('click', () => {
@@ -4614,8 +5424,8 @@
     document.getElementById('btnMainSoundToggle').addEventListener('click', () => {
       audio.init();
       audio.muted = !audio.muted;
-      document.getElementById('btnSoundToggle').textContent = audio.muted ? '🔇 음소거' : '🔊 소리';
-      document.getElementById('btnMainSoundToggle').textContent = audio.muted ? '🔇 음소거' : '🔊 소리 ON';
+      document.getElementById('btnSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리</span>';
+      document.getElementById('btnMainSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리 ON</span>';
       displayToast(audio.muted ? '효과음이 음소거되었습니다.' : '효과음이 켜졌습니다.');
     });
 
@@ -4623,8 +5433,8 @@
     document.getElementById('btnSoundToggle').addEventListener('click', () => {
       audio.init();
       audio.muted = !audio.muted;
-      document.getElementById('btnSoundToggle').textContent = audio.muted ? '🔇 음소거' : '🔊 소리';
-      document.getElementById('btnMainSoundToggle').textContent = audio.muted ? '🔇 음소거' : '🔊 소리 ON';
+      document.getElementById('btnSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리</span>';
+      document.getElementById('btnMainSoundToggle').textContent = audio.muted ? ' 음소거' : '<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리 ON</span>';
       displayToast(audio.muted ? '효과음이 음소거되었습니다.' : '효과음이 켜졌습니다.');
     });
 
@@ -4680,13 +5490,13 @@
       REGION_THEMES.forEach(reg => {
         const opt = document.createElement('option');
         opt.value = reg.id;
-        opt.textContent = `${reg.icon} ${reg.id}구역: ${reg.name} (Lv.${reg.range})`;
+        opt.textContent = `[${String(reg.id).padStart(2, '0')}구역] ${reg.name} (Lv.${reg.range})`;
         sel.appendChild(opt);
       });
       // 51st Option: COMING SOON teaser
       const optNext = document.createElement('option');
       optNext.value = 51;
-      optNext.textContent = `🚀 [NEXT] 51구역: 차원 너머의 신세계 (COMING SOON)`;
+      optNext.textContent = `[NEXT] 51구역: 차원 너머의 신세계 (COMING SOON)`;
       sel.appendChild(optNext);
 
       sel.addEventListener('change', (e) => {
@@ -4711,7 +5521,7 @@
       if (selectedModalRegionId === 51) {
         container.innerHTML = `
           <div class="pixel-box p-4 bg-gradient-to-b from-[#2a134a] to-[#120824] border-2 border-yellow-400/90 rounded text-center shadow-xl flex flex-col items-center gap-2.5 my-auto">
-            <span class="text-3xl animate-bounce">🚀</span>
+            <span class="text-3xl animate-bounce"></span>
             <div class="font-extrabold text-sm sm:text-base text-yellow-300 tracking-wider">
               제 51구역: 차원 너머의 신세계 [COMING SOON]
             </div>
@@ -4719,7 +5529,7 @@
               스테이지 5000 최종 관문을 돌파한 위대한 초월자만을 위한 <span class="text-yellow-400 font-bold">차기 대규모 차원 확장 업데이트</span>가 진행 중입니다!
             </p>
             <div class="flex items-center gap-2 bg-[#1b0d36] px-3 py-1.5 rounded-full border border-yellow-500/40 text-[11px] text-yellow-300 font-bold">
-              <span>✨ 신규 차원 장비 & 궁극 유물 개발 중</span>
+              <span> 신규 차원 장비 & 궁극 유물 개발 중</span>
             </div>
           </div>
         `;
@@ -4741,13 +5551,13 @@
           html += `
             <div class="pixel-box p-2 flex items-center justify-between gap-2 border-2 transition-all ${isCurrent ? 'bg-[#2b1f4d] border-yellow-400 shadow-md' : 'bg-[#19132d] border-[#3d2a63] hover:border-cyan-400'}">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-lg sm:text-xl shrink-0">${isBossStage ? '👑' : reg.icon}</span>
+                <span class="shrink-0">${isBossStage ? svgIcon('crown', 'w-4 h-4 text-yellow-400') : svgIcon('sword', 'w-4 h-4 text-cyan-300')}</span>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="font-extrabold text-xs sm:text-sm text-yellow-300">STAGE ${sId}</span>
                     <span class="text-[11px] font-bold text-slate-200 truncate">${reg.name} ${sId % STAGES_PER_REGION === 0 ? '[최종보스]' : (isBossStage ? '[보스]' : '')}</span>
                     ${isCurrent ? `<span class="bg-yellow-400 text-black font-extrabold text-[9px] px-1.5 py-0.2 rounded animate-pulse">현재 도전 중</span>` : ''}
-                    ${isCleared ? `<span class="bg-emerald-950 text-emerald-300 border border-emerald-600 font-bold text-[9px] px-1.5 py-0.2 rounded">👑 클리어</span>` : ''}
+                    ${isCleared ? `<span class="bg-emerald-950 text-emerald-300 border border-emerald-600 font-bold text-[9px] px-1.5 py-0.2 rounded"> 클리어</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -4766,7 +5576,7 @@
           html += `
             <div class="pixel-box p-2 flex items-center justify-between gap-2 border-2 border-dashed border-slate-700/60 bg-[#120d20] opacity-50">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-lg filter grayscale shrink-0">🔒</span>
+                <span class="shrink-0 text-slate-500">${svgIcon('lock', 'w-4 h-4')}</span>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
                     <span class="font-bold text-xs text-slate-400">STAGE ${sId}</span>
@@ -4785,9 +5595,9 @@
         html += `
           <div class="pixel-box p-3 bg-gradient-to-r from-[#2a134a] to-[#160c2b] border-2 border-yellow-400/80 rounded mt-2 text-center shadow-lg">
             <div class="flex items-center justify-center gap-2 mb-1">
-              <span class="text-lg animate-bounce">🚀</span>
+              <span class="text-lg animate-bounce"></span>
               <span class="font-extrabold text-xs sm:text-sm text-yellow-300 tracking-wider">STAGE 5001+ [COMING SOON]</span>
-              <span class="text-lg animate-bounce">✨</span>
+              <span class="text-lg animate-bounce"></span>
             </div>
             <p class="text-[11px] text-cyan-200">
               초월과 유물의 정점에 도달한 용사님을 위한 <b class="text-yellow-400">차기 대규모 업데이트</b> 준비 중!
@@ -4809,7 +5619,7 @@
       game.killCount = 0;
       bossBattle = false;
       enemies = [];
-      hero.x = 100;
+      hero.x = HERO_FIXED_X;
       hero.facing = 1;
       const banner = document.getElementById('bossBanner');
       if (banner) banner.classList.add('hidden');
@@ -4869,7 +5679,7 @@
     // Auto skill toggle
     document.getElementById('btnAutoSkillToggle').addEventListener('click', () => {
       game.autoSkill = !game.autoSkill;
-      document.getElementById('btnAutoSkillToggle').textContent = game.autoSkill ? '⚡ 자동스킬: ON' : '⚡ 자동스킬: OFF';
+      document.getElementById('btnAutoSkillToggle').textContent = game.autoSkill ? '자동스킬: ON' : ' 자동스킬: OFF';
       displayToast(game.autoSkill ? '자동 스킬 시전 활성화' : '수동 스킬 시전 모드');
     });
 
@@ -4888,7 +5698,7 @@
       if (curIdx === -1) curIdx = 0;
       const nextIdx = (curIdx + 1) % SPEED_STEPS.length;
       game.gameSpeed = SPEED_STEPS[nextIdx];
-      document.getElementById('btnSpeedToggle').textContent = `⏩ ${game.gameSpeed}x`;
+      document.getElementById('btnSpeedToggle').textContent = `${game.gameSpeed}x`;
       displayToast(`게임 배속: ${game.gameSpeed}x`);
       saveGame(false);
     });
@@ -4960,7 +5770,7 @@
       if (sleepClockInterval) clearInterval(sleepClockInterval);
       sleepClockInterval = setInterval(updateSleepInfo, 1000);
 
-      displayToast('🌙 절전 모드가 활성화되었습니다. (배터리 절약 모드)');
+      displayToast(' 절전 모드가 활성화되었습니다. (배터리 절약 모드)');
     }
 
     function exitSleepMode() {
@@ -4971,7 +5781,7 @@
         clearInterval(sleepClockInterval);
         sleepClockInterval = null;
       }
-      displayToast('☀️ 절전 모드가 해제되었습니다.');
+      displayToast('절전 모드가 해제되었습니다.');
     }
 
     function updateSleepInfo() {
@@ -5031,7 +5841,7 @@
 
     function updateFullscreenIcons() {
       const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      const icon = isFs ? '🗗' : '⛶';
+      
       const label = isFs ? '전체화면 해제' : '전체화면';
       const btn = document.getElementById('btnFullscreenToggle');
       if (btn) {
