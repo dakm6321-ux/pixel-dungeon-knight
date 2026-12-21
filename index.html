@@ -1260,6 +1260,16 @@
     // ============================================================
     // 8 EPIC RELICS DATA (보유 시 영구 패시브 적용되는 고대 유물)
     // ============================================================
+    // 시공간의 모래시계 효과 계산 (Lv.1~15: 쿨타임 -10% ~ -50%, Lv.16+: 초과 레벨당 받는 피해 -0.1%)
+    function getChronoClockStats(lvl) {
+      const safeLvl = Math.max(0, Math.floor(Number(lvl) || 0));
+      if (safeLvl <= 0) return { cdrPct: 0, dmgReducePct: 0, excessLevels: 0 };
+      const cdrPct = Math.min(50, 10 + (safeLvl - 1) * 3);
+      const excessLevels = Math.max(0, safeLvl - 15);
+      const dmgReducePct = Math.round(excessLevels * 0.1 * 10) / 10;
+      return { cdrPct, dmgReducePct, excessLevels };
+    }
+
     const RELICS_DATA = [
       {
         key: 'relic_sword',
@@ -1343,11 +1353,27 @@
         name: '시공간의 모래시계',
         icon: svgIcon('clock', 'w-5 h-5 text-purple-400'),
         tier: 6, // 신화
-        optionName: '스킬 쿨타임 감소',
+        optionName: '쿨타임 감소 / 피해 감소',
         baseBuff: 10, // -10%
         perLevel: 3,  // -3%
-        getDesc: (lvl) => `모든 스킬 쿨타임 -${Math.min(50, 10 + (lvl - 1) * 3)}% 영구 감소 (최대 50%)`,
-        getNextDesc: (lvl) => `스킬 쿨타임 -${Math.min(50, 10 + lvl * 3)}% (-3%)`,
+        getDesc: (lvl) => {
+          const { cdrPct, dmgReducePct } = getChronoClockStats(lvl);
+          if (lvl >= 15) {
+            return `모든 스킬 쿨타임 -${cdrPct}% (MAX) · 받는 피해 -${dmgReducePct.toFixed(1)}% 감소`;
+          }
+          return `모든 스킬 쿨타임 -${cdrPct}% 영구 감소 (50% 이후 레벨당 받는 피해 -0.1%)`;
+        },
+        getNextDesc: (lvl) => {
+          const cur = getChronoClockStats(lvl);
+          const next = getChronoClockStats(lvl + 1);
+          if (lvl < 14) {
+            return `스킬 쿨타임 -${next.cdrPct}% (-3%)`;
+          }
+          if (lvl === 14) {
+            return `스킬 쿨타임 -50% (최대 도달! 이후 레벨당 받는 피해 -0.1%)`;
+          }
+          return `받는 피해 -${next.dmgReducePct.toFixed(1)}% (-0.1% 추가, 현재 -${cur.dmgReducePct.toFixed(1)}%)`;
+        },
       },
     ];
 
@@ -3245,7 +3271,7 @@
       audio.playSkill();
       let cdMult = 1.0;
       if (game.relics && game.relics.relic_chrono_clock && game.relics.relic_chrono_clock.level > 0) {
-        const reduction = Math.min(0.50, 0.10 + (game.relics.relic_chrono_clock.level - 1) * 0.03); // -10% ~ -50%
+        const reduction = getChronoClockStats(game.relics.relic_chrono_clock.level).cdrPct / 100; // -10% ~ -50%
         cdMult = (1 - reduction);
       }
       sk.curCd = sk.cd * cdMult;
@@ -3606,7 +3632,13 @@
           m.attackCooldown -= dt;
           if (m.attackCooldown <= 0) {
             m.attackCooldown = 1.2;
-            let mDmg = Math.max(1, Math.floor(m.atk * (0.8 + Math.random() * 0.4)));
+            const rClockLvl = (game.relics && game.relics.relic_chrono_clock) ? game.relics.relic_chrono_clock.level : 0;
+            const dmgReduceRatio = Math.min(80, getChronoClockStats(rClockLvl).dmgReducePct) / 100;
+            let rawMDmg = m.atk * (0.8 + Math.random() * 0.4);
+            if (dmgReduceRatio > 0) {
+              rawMDmg *= (1 - dmgReduceRatio);
+            }
+            let mDmg = Math.max(1, Math.floor(rawMDmg));
 
             if (hero.shield > 0) {
               if (hero.shield >= mDmg) {
@@ -4305,7 +4337,18 @@
               <span></span>
               <span class="text-slate-200">전투 스킬 쿨타임 감소</span>
             </div>
-            <span class="font-mono font-bold text-purple-300">-${rClock > 0 ? Math.min(50, 10 + (rClock - 1) * 3) : 0}%</span>
+            <span class="font-mono font-bold text-purple-300">-${getChronoClockStats(rClock).cdrPct}%${rClock >= 15 ? ' <span class="text-[9px] text-amber-300">(MAX)</span>' : ''}</span>
+          </div>
+
+          <!-- Incoming Damage Reduction (Hourglass Overflow) -->
+          <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
+            <div class="flex flex-col">
+              <span class="text-slate-200">받는 피해량 감소</span>
+              <span class="text-[9px] text-slate-400">
+                ${rClock > 15 ? `모래시계 초과 Lv.${getChronoClockStats(rClock).excessLevels} (렙당 -0.1%)` : '모래시계 쿨감 50%(Lv.15) 이후 적용'}
+              </span>
+            </div>
+            <span class="font-mono font-bold text-sky-300">-${Math.min(80, getChronoClockStats(rClock).dmgReducePct).toFixed(1)}%</span>
           </div>
 
           <!-- Shield Skill Info -->
