@@ -676,13 +676,16 @@
         <!-- ===================================== -->
         <div id="tab-gacha" class="tab-pane hidden flex flex-col gap-2.5">
           
-          <!-- Gacha Sub-Tab Switcher: [  장비 소환 ] vs [  유물 소환 ] -->
-          <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#100a20] rounded border border-[#2d1e47] text-xs font-bold shrink-0">
+          <!-- Gacha Sub-Tab Switcher: [ 장비 소환 ] / [ 유물 소환 ] / [ 펫 소환 ] -->
+          <div class="grid grid-cols-3 gap-1 p-1 bg-[#100a20] rounded border border-[#2d1e47] text-xs font-bold shrink-0">
             <button id="btnGachaSubGear" class="py-1.5 rounded transition-colors bg-[#3b2d66] text-yellow-300 border border-yellow-400 shadow-sm flex items-center justify-center gap-1">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span>장비 소환</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span>장비</span>
             </button>
             <button id="btnGachaSubRelic" class="py-1.5 rounded transition-colors text-slate-400 hover:text-cyan-300 flex items-center justify-center gap-1">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg><span>유물 소환</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5c2.5 1.5 4 4 4 7 0 3.3-3.1 6-7 6s-7-2.7-7-6c0-3 1.5-5.5 4-7L8 3z"/><path d="M9 13h6"/></svg><span>유물</span>
+            </button>
+            <button id="btnGachaSubPet" class="py-1.5 rounded transition-colors text-slate-400 hover:text-emerald-300 flex items-center justify-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="6"/><path d="M9 8l-2-4 4 2"/><path d="M15 8l2-4-4 2"/><circle cx="10" cy="12" r="1" fill="currentColor"/><circle cx="14" cy="12" r="1" fill="currentColor"/></svg><span>펫</span>
             </button>
           </div>
 
@@ -817,6 +820,74 @@
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- GACHA SUB-PANE 3: PET SUMMON & COMPANION -->
+          <div id="gachaSubPanePet" class="hidden flex flex-col gap-2.5">
+            <!-- Pet Summon Level Box -->
+            <div class="pixel-box p-3 bg-[#131e2c] flex flex-col gap-2 border-emerald-500/30">
+              <div class="flex justify-between items-center text-xs">
+                <span class="font-bold text-emerald-300 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="6"/><path d="M9 8l-2-4 4 2"/><path d="M15 8l2-4-4 2"/></svg> 펫 소환 레벨: <span id="txtPetGachaLevel" class="text-emerald-200 font-extrabold text-sm font-mono">Lv.1</span>
+                </span>
+                <span class="text-[10px] text-cyan-300 font-mono">동행 슬롯 1 / 1</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-[10px] text-slate-300 font-mono">
+                  <span>다음 소환 레벨까지</span>
+                  <span id="txtPetGachaExp">0 / 40 회</span>
+                </div>
+                <div class="w-full h-2.5 bg-[#1b293b] rounded-full overflow-hidden border border-emerald-500/30">
+                  <div id="barPetGachaExp" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-300 transition-all duration-200" style="width: 0%"></div>
+                </div>
+              </div>
+              <p class="text-[10px] text-slate-400">
+                <span class="text-emerald-300 font-bold">보유 효과</span>는 얻기만 해도 영구 적용되며, <span class="text-amber-300 font-bold">장착(동행 1마리)</span> 시 자동 행동과 2.5배 강화된 오라가 발동됩니다.
+              </p>
+            </div>
+
+            <!-- Pet Summon Banner -->
+            <div class="pixel-box p-3 bg-gradient-to-b from-[#132b36] to-[#0f172a] flex flex-col items-center gap-2.5 text-center border-emerald-400/35">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">신비한 동행 펫 소환</h3>
+                <p class="text-[11px] text-slate-300 mt-0.5">용사 뒤를 따라다니며 함께 싸우는 정령과 드래곤을 만나보세요!</p>
+              </div>
+              <div class="flex flex-col gap-2 w-full pt-1">
+                <div class="grid grid-cols-3 gap-2 w-full">
+                  <button id="btnPetGacha1" class="pixel-btn bg-[#204258] hover:bg-[#2c5975] p-2 rounded flex flex-col items-center gap-1">
+                    <span class="font-extrabold text-xs text-white">1회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 150</span>
+                  </button>
+                  <button id="btnPetGacha10" class="pixel-btn bg-[#1f4d4b] hover:bg-[#2b6865] p-2 rounded flex flex-col items-center gap-1 border-emerald-400">
+                    <span class="font-extrabold text-xs text-emerald-200">10회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 1,350</span>
+                  </button>
+                  <button id="btnPetGacha30" class="pixel-btn bg-[#2f3d68] hover:bg-[#3f518a] p-2 rounded flex flex-col items-center gap-1 border-cyan-400">
+                    <span class="font-extrabold text-xs text-cyan-200">30회 소환</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 3,800</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 w-full">
+                  <button id="btnPetGacha100" class="pixel-btn bg-gradient-to-r from-[#1d5459] to-[#235e46] hover:brightness-110 p-2 rounded flex flex-col items-center gap-0.5 border-emerald-400/70">
+                    <span class="font-extrabold text-xs text-emerald-100">100회 대량 (20% 할인)</span>
+                    <span class="text-[10px] text-cyan-300 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 12,000</span>
+                  </button>
+                  <button id="btnPetGacha1000" class="pixel-btn bg-gradient-to-r from-teal-700 via-emerald-700 to-cyan-700 hover:brightness-110 p-2 rounded flex flex-col items-center gap-0.5 border-amber-300">
+                    <span class="font-black text-xs text-amber-200">1,000회 초대량 (27% 할인)</span>
+                    <span class="text-[10px] text-cyan-100 font-bold flex items-center gap-0.5"><svg class="w-3 h-3 text-cyan-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 110,000</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Owned Pets List -->
+            <div class="pixel-box p-2.5 bg-[#101827] border-emerald-500/25 flex flex-col gap-2">
+              <div class="flex items-center justify-between text-xs border-b border-white/10 pb-1">
+                <span class="font-extrabold text-emerald-300">보유 펫 목록 (동행 1마리 장착)</span>
+                <span id="txtPetEquippedName" class="text-[10px] text-amber-300 font-bold">미장착</span>
+              </div>
+              <div id="petInventoryList" class="flex flex-col gap-1.5"></div>
             </div>
           </div>
 
@@ -1782,6 +1853,19 @@
       relicGachaLevel: 1,
       relicGachaExp: 0,
 
+      // Pets State (1 equipped companion + owned permanent passive bonuses)
+      pets: {
+        pet_fairy: { level: 0, count: 0 },
+        pet_slime: { level: 0, count: 0 },
+        pet_dragon: { level: 0, count: 0 },
+        pet_fox: { level: 0, count: 0 },
+        pet_gryphon: { level: 0, count: 0 },
+        pet_phoenix: { level: 0, count: 0 },
+      },
+      equippedPet: null,
+      petGachaLevel: 1,
+      petGachaExp: 0,
+
       // Infinite & Cumulative Progressive Achievements State
       questProgress: {
         killsClaimed: 0,
@@ -1861,6 +1945,25 @@
           if (parsed.relics) game.relics = { ...game.relics, ...parsed.relics };
           if (parsed.relicGachaLevel) game.relicGachaLevel = parsed.relicGachaLevel;
           if (parsed.relicGachaExp) game.relicGachaExp = parsed.relicGachaExp;
+          const defaultPets = {
+            pet_fairy: { level: 0, count: 0 },
+            pet_slime: { level: 0, count: 0 },
+            pet_dragon: { level: 0, count: 0 },
+            pet_fox: { level: 0, count: 0 },
+            pet_gryphon: { level: 0, count: 0 },
+            pet_phoenix: { level: 0, count: 0 },
+          };
+          game.pets = { ...defaultPets, ...(parsed.pets || {}) };
+          Object.keys(defaultPets).forEach(k => {
+            if (!game.pets[k] || typeof game.pets[k] !== 'object') game.pets[k] = { level: 0, count: 0 };
+            else {
+              game.pets[k].level = Math.max(0, Number(game.pets[k].level) || 0);
+              game.pets[k].count = Math.max(0, Number(game.pets[k].count) || 0);
+            }
+          });
+          game.equippedPet = (parsed.equippedPet && game.pets[parsed.equippedPet] && game.pets[parsed.equippedPet].level > 0) ? parsed.equippedPet : null;
+          game.petGachaLevel = Math.max(1, Math.min(10, Number(parsed.petGachaLevel) || 1));
+          game.petGachaExp = Math.max(0, Number(parsed.petGachaExp) || 0);
         }
       } catch (err) {
         console.warn('LocalStorage load failed:', err);
@@ -2137,6 +2240,304 @@
       displayToast(`환생 완료! 별의 정수 +${formatNumber(reward)} 획득!`);
     }
 
+    // ============================================================
+    // PET (동행 펫 & 보유 효과) SYSTEM
+    // ============================================================
+    const PET_MAX_LEVEL = 50;
+    const PET_GACHA_EXP_TABLE = [40, 80, 140, 220, 320, 450, 650, 900, 1300, 999999];
+    const PET_RATES_BY_LEVEL = [
+      { tier3: 78, tier4: 19, tier5: 2.7, tier6: 0.3 }, // Lv.1
+      { tier3: 72, tier4: 23, tier5: 4.4, tier6: 0.6 }, // Lv.2
+      { tier3: 65, tier4: 27, tier5: 7.0, tier6: 1.0 }, // Lv.3
+      { tier3: 58, tier4: 31, tier5: 9.5, tier6: 1.5 }, // Lv.4
+      { tier3: 50, tier4: 34, tier5: 13.5, tier6: 2.5 }, // Lv.5
+      { tier3: 42, tier4: 36, tier5: 18.0, tier6: 4.0 }, // Lv.6
+      { tier3: 35, tier4: 37, tier5: 22.0, tier6: 6.0 }, // Lv.7
+      { tier3: 28, tier4: 37, tier5: 26.0, tier6: 9.0 }, // Lv.8
+      { tier3: 22, tier4: 35, tier5: 30.0, tier6: 13.0 }, // Lv.9
+      { tier3: 15, tier4: 33, tier5: 34.0, tier6: 18.0 }, // Lv.10
+    ];
+    const PETS_DATA = [
+      {
+        key: 'pet_fairy', name: '빛의 요정', tier: 3, color: '#a7f3d0', accent: '#34d399',
+        icon: '<svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" fill="#6ee7b7" fill-opacity="0.5"/><path d="M8 12c-3-4-5-3-5 0s2 4 5 0M16 12c3-4 5-3 5 0s-2 4-5 0"/></svg>',
+        stat: 'hpRegen', ownedBase: 8, ownedPerLv: 3, equipMult: 2.5,
+        actionCd: 5.0, actionDesc: (lvl) => `5초마다 최대 체력 ${(3 + Math.min(10, lvl * 0.15)).toFixed(1)}% 회복`,
+        ownedDesc: (v) => `회복력 +${v}%`,
+      },
+      {
+        key: 'pet_slime', name: '황금 슬라임', tier: 3, color: '#fde68a', accent: '#f59e0b',
+        icon: '<svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16c0-5 3-8 7-8s7 3 7 8c0 2-2 3-7 3s-7-1-7-3z" fill="#fbbf24" fill-opacity="0.45"/><path d="M9 8l1-3 2 2 2-2 1 3"/></svg>',
+        stat: 'goldMult', ownedBase: 6, ownedPerLv: 2, equipMult: 2.5,
+        actionCd: 5.5, actionDesc: (lvl) => `5.5초마다 골드탄(${Math.round(80 + lvl * 8)}% ATK)`,
+        ownedDesc: (v) => `골드 +${v}%`,
+      },
+      {
+        key: 'pet_dragon', name: '화염 아기용', tier: 4, color: '#fca5a5', accent: '#ef4444',
+        icon: '<svg class="w-5 h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c2 4 6 5 6 10a6 6 0 11-12 0c0-3 2-5 3-7 1 2 2 2 3-3z" fill="#f87171" fill-opacity="0.45"/></svg>',
+        stat: 'atkMult', ownedBase: 8, ownedPerLv: 3, equipMult: 2.5,
+        actionCd: 2.5, actionDesc: (lvl) => `2.5초마다 화염구(${Math.round(120 + lvl * 12)}% ATK)`,
+        ownedDesc: (v) => `공격력 +${v}%`,
+      },
+      {
+        key: 'pet_fox', name: '서리 여우', tier: 4, color: '#bae6fd', accent: '#38bdf8',
+        icon: '<svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 10l2-5 4 3 4-3 2 5-2 7-4 2-4-2-2-7z" fill="#38bdf8" fill-opacity="0.35"/></svg>',
+        stat: 'critDmg', ownedBase: 15, ownedPerLv: 6, equipMult: 2.5,
+        actionCd: 3.0, actionDesc: (lvl) => `3초마다 관통 얼음창(${Math.round(110 + lvl * 11)}% ATK)`,
+        ownedDesc: (v) => `치명타 피해 +${v}%`,
+      },
+      {
+        key: 'pet_gryphon', name: '별빛 그리폰', tier: 5, color: '#fef08a', accent: '#eab308',
+        icon: '<svg class="w-5 h-5 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 3z" fill="#facc15" fill-opacity="0.45"/></svg>',
+        stat: 'bossDmg', ownedBase: 10, ownedPerLv: 4, equipMult: 2.5,
+        actionCd: 2.0, actionDesc: (lvl) => `2초마다 보스 특화 광선(${Math.round(180 + lvl * 18)}% ATK)`,
+        ownedDesc: (v) => `보스 피해 +${v}%`,
+      },
+      {
+        key: 'pet_phoenix', name: '세라핌 피닉스', tier: 6, color: '#fdba74', accent: '#f97316',
+        icon: '<svg class="w-5 h-5 text-orange-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 2-5 4 1.5 6-5.5-3.2L6.5 20 8 14l-5-4 6-2 3-6z" fill="#fb923c" fill-opacity="0.5"/></svg>',
+        stat: 'phoenix', ownedBase: 12, ownedPerLv: 5, equipMult: 2.5,
+        actionCd: 2.0, actionDesc: (lvl) => `2초마다 광역 유성(${Math.round(250 + lvl * 25)}% ATK)+회복`,
+        ownedDesc: (v) => `공 +${v}% · 피감 -${(v * 0.25).toFixed(1)}%`,
+      },
+    ];
+    let petActionTimer = 1.5;
+    let petCastAnim = 0;
+
+    function getPetUpgradeNeed(lvl) {
+      return Math.max(1, Math.min(25, 2 + Math.floor(lvl / 3)));
+    }
+    function getPetOwnedValue(cfg, lvl) {
+      if (!lvl || lvl <= 0) return 0;
+      return cfg.ownedBase + (lvl - 1) * cfg.ownedPerLv;
+    }
+    function getTotalPetBonuses() {
+      const bonus = { atkMult: 0, hpRegen: 0, goldMult: 0, critDmg: 0, bossDmg: 0, dmgReduce: 0 };
+      if (!game.pets) return bonus;
+      PETS_DATA.forEach(cfg => {
+        const st = game.pets[cfg.key];
+        if (!st || st.level <= 0) return;
+        const ownedVal = getPetOwnedValue(cfg, st.level);
+        const mult = (game.equippedPet === cfg.key) ? cfg.equipMult : 1.0;
+        const total = ownedVal * mult;
+        if (cfg.stat === 'phoenix') {
+          bonus.atkMult += total;
+          bonus.dmgReduce += Math.min(20, total * 0.25);
+        } else {
+          bonus[cfg.stat] += total;
+        }
+      });
+      return bonus;
+    }
+
+    function drawPet(ctx, x, y, t) {
+      if (!game.equippedPet) return;
+      const cfg = PETS_DATA.find(p => p.key === game.equippedPet);
+      if (!cfg) return;
+      const bob = Math.sin(t * 4.2) * 5;
+      const lunge = petCastAnim > 0 ? Math.sin(petCastAnim * Math.PI) * 14 : 0;
+      const px = x + lunge;
+      const py = y + bob;
+
+      ctx.save();
+      ctx.translate(px, py);
+
+      const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
+      grad.addColorStop(0, cfg.color + '88');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      const flap = Math.sin(t * 10) * 0.35;
+      ctx.fillStyle = cfg.color;
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 1.2;
+
+      if (cfg.key === 'pet_slime') {
+        ctx.beginPath();
+        ctx.moveTo(-10, 6);
+        ctx.quadraticCurveTo(-11, -8, 0, -9);
+        ctx.quadraticCurveTo(11, -8, 10, 6);
+        ctx.quadraticCurveTo(0, 9, -10, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(-5, -8); ctx.lineTo(-4, -14); ctx.lineTo(0, -10); ctx.lineTo(4, -14); ctx.lineTo(5, -8); ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.save();
+        ctx.translate(-8, -1);
+        ctx.rotate(-0.4 + flap);
+        ctx.beginPath(); ctx.ellipse(-5, 0, 7, 3.5, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        ctx.save();
+        ctx.translate(8, -1);
+        ctx.rotate(0.4 - flap);
+        ctx.beginPath(); ctx.ellipse(5, 0, 7, 3.5, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = cfg.accent;
+        ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cfg.color;
+        ctx.beginPath(); ctx.arc(-1, -1.5, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        if (cfg.key === 'pet_fox' || cfg.key === 'pet_dragon' || cfg.key === 'pet_gryphon') {
+          ctx.fillStyle = cfg.accent;
+          ctx.beginPath(); ctx.moveTo(-6, -5); ctx.lineTo(-8, -13); ctx.lineTo(-1, -8); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(6, -5); ctx.lineTo(8, -13); ctx.lineTo(1, -8); ctx.fill();
+        } else if (cfg.key === 'pet_phoenix') {
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.moveTo(-3, -7); ctx.lineTo(0, -16); ctx.lineTo(3, -7); ctx.closePath(); ctx.fill();
+        }
+      }
+
+      ctx.fillStyle = '#1e1b4b';
+      ctx.beginPath(); ctx.arc(-3, -1, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(3, -1, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(-3.5, -1.5, 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(2.5, -1.5, 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function renderPetTabUI() {
+      const pLvl = game.petGachaLevel || 1;
+      const pExp = game.petGachaExp || 0;
+      const maxExp = PET_GACHA_EXP_TABLE[pLvl - 1] || 999999;
+      const lvlEl = document.getElementById('txtPetGachaLevel');
+      const expEl = document.getElementById('txtPetGachaExp');
+      const barEl = document.getElementById('barPetGachaExp');
+      if (lvlEl) lvlEl.textContent = `Lv.${pLvl}`;
+      if (expEl) expEl.textContent = pLvl >= 10 ? 'MAX' : `${pExp} / ${maxExp} 회`;
+      if (barEl) barEl.style.width = `${pLvl >= 10 ? 100 : Math.min(100, (pExp / maxExp) * 100)}%`;
+
+      const eqEl = document.getElementById('txtPetEquippedName');
+      const eqCfg = game.equippedPet ? PETS_DATA.find(x => x.key === game.equippedPet) : null;
+      if (eqEl) eqEl.textContent = eqCfg ? `동행중: ${eqCfg.name}` : '미장착';
+
+      const listEl = document.getElementById('petInventoryList');
+      if (!listEl) return;
+      let html = '';
+      PETS_DATA.forEach(cfg => {
+        const st = (game.pets && game.pets[cfg.key]) ? game.pets[cfg.key] : { level: 0, count: 0 };
+        const tier = TIERS[cfg.tier - 1] || TIERS[2];
+        const unlocked = st.level > 0;
+        const isEq = game.equippedPet === cfg.key;
+        const isMax = st.level >= PET_MAX_LEVEL;
+        const need = getPetUpgradeNeed(st.level);
+        const canUp = unlocked && !isMax && st.count >= need;
+        const ownedVal = getPetOwnedValue(cfg, Math.max(1, st.level));
+        html += `
+          <div class="pixel-box p-2 flex items-center justify-between gap-2 ${isEq ? 'border-amber-400/80 bg-[#1f1e36]' : 'border-white/10 bg-[#111524]'} ${unlocked ? '' : 'opacity-55'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border" style="border-color:${tier.border}; background:${cfg.accent}22;">
+                ${cfg.icon}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold truncate" style="color:${tier.color};">${cfg.name}</span>
+                  <span class="text-[9px] font-mono text-slate-300">${unlocked ? (isMax ? 'MAX' : `Lv.${st.level}`) : '미보유'}</span>
+                </div>
+                <div class="text-[9px] text-emerald-300 truncate">보유: ${cfg.ownedDesc(ownedVal)} <span class="text-amber-300">(장착 ×${cfg.equipMult})</span></div>
+                <div class="text-[9px] text-slate-400 truncate">${cfg.actionDesc(Math.max(1, st.level))}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${unlocked ? `
+                <button class="btn-pet-equip pixel-btn px-2 py-1 text-[9px] font-extrabold ${isEq ? 'bg-amber-500 text-slate-950' : 'bg-slate-700 hover:bg-slate-600 text-white'}" data-key="${cfg.key}">${isEq ? '해제' : '장착'}</button>
+                <button class="btn-pet-up pixel-btn px-2 py-1 text-[9px] font-extrabold ${canUp ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500'}" data-key="${cfg.key}" ${canUp ? '' : 'disabled'}>${isMax ? 'MAX' : `강화 ${st.count}/${need}`}</button>
+              ` : `<span class="text-[9px] text-slate-500 px-2">소환 필요</span>`}
+            </div>
+          </div>`;
+      });
+      listEl.innerHTML = html;
+
+      listEl.querySelectorAll('.btn-pet-equip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          if (!game.pets || !game.pets[k] || game.pets[k].level <= 0) return;
+          game.equippedPet = (game.equippedPet === k) ? null : k;
+          audio.playUpgrade();
+          saveGame();
+          updateUI();
+        });
+      });
+      listEl.querySelectorAll('.btn-pet-up').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          const st = game.pets && game.pets[k];
+          if (!st || st.level <= 0 || st.level >= PET_MAX_LEVEL) return;
+          const need = getPetUpgradeNeed(st.level);
+          if (st.count < need) return;
+          st.count -= need;
+          st.level++;
+          audio.playUpgrade();
+          saveGame();
+          updateUI();
+        });
+      });
+    }
+
+    function performPetGacha(pulls, cost) {
+      if (game.gems < cost) {
+        displayToast('보석이 부족합니다! 업적 달성이나 스테이지를 클리어해 보석을 모으세요.');
+        return;
+      }
+      game.gems -= cost;
+      game.totalGachaPulls += pulls;
+      audio.playGachaFanfare();
+
+      const startLvl = game.petGachaLevel || 1;
+      let curLvl = startLvl;
+      let rates = PET_RATES_BY_LEVEL[curLvl - 1] || PET_RATES_BY_LEVEL[0];
+      const results = [];
+
+      if (!game.pets) game.pets = {};
+
+      for (let i = 0; i < pulls; i++) {
+        const rand = Math.random() * 100;
+        let cum = 0;
+        let selectedTier = 3;
+        for (let t = 3; t <= 6; t++) {
+          cum += rates[`tier${t}`] || 0;
+          if (rand <= cum) { selectedTier = t; break; }
+        }
+        const pool = PETS_DATA.filter(p => p.tier === selectedTier);
+        const picked = pool[Math.floor(Math.random() * pool.length)] || PETS_DATA[0];
+        if (!game.pets[picked.key]) game.pets[picked.key] = { level: 0, count: 0 };
+        const st = game.pets[picked.key];
+        const isNew = (st.level === 0);
+        if (isNew) {
+          st.level = 1;
+          st.count = 0;
+          if (!game.equippedPet) game.equippedPet = picked.key;
+        } else {
+          st.count = (st.count || 0) + 1;
+        }
+        results.push({ isPet: true, pet: picked, isNew, tier: picked.tier, name: picked.name, icon: picked.icon });
+
+        game.petGachaExp = (game.petGachaExp || 0) + 1;
+        const maxExp = PET_GACHA_EXP_TABLE[curLvl - 1] || 999999;
+        if (game.petGachaExp >= maxExp && curLvl < 10) {
+          game.petGachaExp = 0;
+          curLvl++;
+          game.petGachaLevel = curLvl;
+          rates = PET_RATES_BY_LEVEL[curLvl - 1] || PET_RATES_BY_LEVEL[0];
+        } else if (curLvl >= 10 && game.petGachaExp > maxExp) {
+          game.petGachaExp = maxExp;
+        }
+      }
+      if (curLvl > startLvl) {
+        displayToast(`펫 소환 레벨 업! Lv.${startLvl} → Lv.${curLvl} 달성!`);
+      }
+      showGachaResultsModal(results, pulls, cost, 'pet');
+      saveGame();
+      updateUI();
+    }
+
     function getEffectiveStats() {
       // 1. Base from stats levels
       let baseAtk = 10 + (game.stats.atk - 1) * 6;
@@ -2225,6 +2626,12 @@
         if (pu.finalDmg > 0) baseAtk *= (1 + pu.finalDmg * 0.15);
         if (pu.maxHpMult > 0) baseMaxHp *= (1 + pu.maxHpMult * 0.20);
       }
+
+      // 5. Pet Owned & Equipped Bonuses
+      const petBonus = getTotalPetBonuses();
+      if (petBonus.atkMult > 0) baseAtk *= (1 + petBonus.atkMult / 100);
+      if (petBonus.hpRegen > 0) baseRegen *= (1 + petBonus.hpRegen / 100);
+      if (petBonus.critDmg > 0) baseCritDmg += petBonus.critDmg;
 
       // Combat Power
       const cp = Math.floor(
@@ -3967,8 +4374,12 @@
 
     // Apply Damage to Monster
     function applyDamageToMonster(m, damage, isCrit = false) {
-      if (m && m.isBoss && game.prestige && game.prestige.upgrades && game.prestige.upgrades.bossDmg > 0) {
-        damage = Math.floor(damage * (1 + game.prestige.upgrades.bossDmg * 0.20));
+      if (m && m.isBoss) {
+        const pBossLv = (game.prestige && game.prestige.upgrades && game.prestige.upgrades.bossDmg > 0) ? game.prestige.upgrades.bossDmg : 0;
+        const petBossPct = getTotalPetBonuses().bossDmg;
+        if (pBossLv > 0 || petBossPct > 0) {
+          damage = Math.floor(damage * (1 + pBossLv * 0.20) * (1 + petBossPct / 100));
+        }
       }
       m.hp -= damage;
       m.hurtTime = 0.12;
@@ -4013,7 +4424,8 @@
       }
       const rawGold = (m.goldReward && !isNaN(m.goldReward) && m.goldReward > 0) ? m.goldReward : 10;
       const pGoldMult = (game.prestige && game.prestige.upgrades && game.prestige.upgrades.goldMult > 0) ? (1 + game.prestige.upgrades.goldMult * 0.25) : 1.0;
-      const finalGoldReward = Math.floor(rawGold * Math.max(1.0, relicGoldMult) * pGoldMult);
+      const petGoldMult = 1 + (getTotalPetBonuses().goldMult / 100);
+      const finalGoldReward = Math.floor(rawGold * Math.max(1.0, relicGoldMult) * pGoldMult * petGoldMult);
       const finalGemReward = (m.gemReward && !isNaN(m.gemReward) && m.gemReward > 0) ? Math.floor(m.gemReward * relicGemMult) : 0;
 
       if (typeof game.gold !== 'number' || isNaN(game.gold) || !isFinite(game.gold)) {
@@ -4262,6 +4674,41 @@
         }
       }
 
+      // 4.5 Companion Pet Auto-Action
+      if (petCastAnim > 0) petCastAnim = Math.max(0, petCastAnim - dt * 3.5);
+      if (game.equippedPet && enemies.length > 0 && hero.hp > 0) {
+        const pCfg = PETS_DATA.find(p => p.key === game.equippedPet);
+        const pSt = pCfg && game.pets && game.pets[pCfg.key];
+        if (pCfg && pSt && pSt.level > 0) {
+          petActionTimer -= dt;
+          if (petActionTimer <= 0) {
+            petActionTimer = pCfg.actionCd;
+            petCastAnim = 1.0;
+            const lv = pSt.level;
+            const px = hero.x - 44;
+            const py = hero.y - 42;
+            if (pCfg.key === 'pet_fairy') {
+              const healAmt = Math.max(1, Math.floor(stats.maxHp * (0.03 + Math.min(0.10, lv * 0.0015))));
+              hero.hp = Math.min(stats.maxHp, hero.hp + healAmt);
+              floatingTexts.push({ x: hero.x, y: hero.y - 54, text: `+${formatNumber(healAmt)}`, color: '#6ee7b7', life: 0.9, vy: -22, size: 12 });
+              shockwaves.push({ x: hero.x, y: hero.y - 22, r: 6, maxR: 38, color: '#34d399', alpha: 0.75 });
+            } else if (pCfg.key === 'pet_slime') {
+              projectiles.push({ type: 'petBolt', x: px, y: py, vx: 8.5, damage: Math.floor(stats.atk * (0.8 + lv * 0.08)), color: '#fbbf24', life: 1.6 });
+            } else if (pCfg.key === 'pet_dragon') {
+              projectiles.push({ type: 'petBolt', x: px, y: py, vx: 9.5, damage: Math.floor(stats.atk * (1.2 + lv * 0.12)), color: '#f87171', life: 1.6 });
+            } else if (pCfg.key === 'pet_fox') {
+              projectiles.push({ type: 'petBolt', x: px, y: py, vx: 11, damage: Math.floor(stats.atk * (1.1 + lv * 0.11)), color: '#38bdf8', life: 1.5, pierce: true, isCrit: true });
+            } else if (pCfg.key === 'pet_gryphon') {
+              projectiles.push({ type: 'petBolt', x: px, y: py, vx: 12, damage: Math.floor(stats.atk * (1.8 + lv * 0.18)), color: '#facc15', life: 1.5, isCrit: true });
+            } else if (pCfg.key === 'pet_phoenix') {
+              const healAmt = Math.max(1, Math.floor(stats.maxHp * 0.025));
+              hero.hp = Math.min(stats.maxHp, hero.hp + healAmt);
+              projectiles.push({ type: 'petBolt', x: px, y: py, vx: 10.5, damage: Math.floor(stats.atk * (2.5 + lv * 0.25)), color: '#fb923c', life: 1.6, aoe: true, isCrit: true });
+            }
+          }
+        }
+      }
+
       // 5. Enemies AI (Stationary in world space; attack hero when in range)
       enemies.forEach(m => {
         m.frame += dt * 6;
@@ -4277,7 +4724,8 @@
             m.attackCooldown = 1.2;
             const rClockLvl = (game.relics && game.relics.relic_chrono_clock) ? game.relics.relic_chrono_clock.level : 0;
             const pDmgReduce = (game.prestige && game.prestige.upgrades && game.prestige.upgrades.dmgReduce > 0) ? (game.prestige.upgrades.dmgReduce * 2) : 0;
-            const dmgReduceRatio = Math.min(80, getChronoClockStats(rClockLvl).dmgReducePct + pDmgReduce) / 100;
+            const petDr = getTotalPetBonuses().dmgReduce;
+            const dmgReduceRatio = Math.min(80, getChronoClockStats(rClockLvl).dmgReducePct + pDmgReduce + petDr) / 100;
             let rawMDmg = m.atk * (0.8 + Math.random() * 0.4);
             if (dmgReduceRatio > 0) {
               rawMDmg *= (1 - dmgReduceRatio);
@@ -4348,6 +4796,34 @@
             }
           });
           if (p.life <= 0 || p.x > canvas.width + 50) {
+            projectiles.splice(i, 1);
+          }
+        } else if (p.type === 'petBolt') {
+          p.x += p.vx * (dt * 60);
+          p.y += (p.vy || 0) * (dt * 60);
+          let hit = false;
+          [...enemies].forEach(m => {
+            if (p.pierce) {
+              p.hitList = p.hitList || [];
+              if (!p.hitList.includes(m) && Math.abs(p.x - m.x) < 28) {
+                p.hitList.push(m);
+                applyDamageToMonster(m, p.damage, p.isCrit);
+                shockwaves.push({ x: m.x, y: m.y - 14, r: 4, maxR: 26, color: p.color, alpha: 0.75 });
+              }
+            } else if (!hit && Math.abs(p.x - m.x) < 26) {
+              hit = true;
+              applyDamageToMonster(m, p.damage, p.isCrit);
+              shockwaves.push({ x: m.x, y: m.y - 14, r: 4, maxR: p.aoe ? 48 : 28, color: p.color, alpha: 0.85 });
+              if (p.aoe) {
+                [...enemies].forEach(o => {
+                  if (o !== m && Math.abs(o.x - m.x) < 70) {
+                    applyDamageToMonster(o, Math.floor(p.damage * 0.7), false);
+                  }
+                });
+              }
+            }
+          });
+          if (hit || p.life <= 0 || p.x > canvas.width + 60) {
             projectiles.splice(i, 1);
           }
         } else if (p.type === 'holyWing') {
@@ -4477,8 +4953,11 @@
       // 1. Draw Retro Dungeon Background
       drawDungeonBackground();
 
-      // 2. Draw Hero
+      // 2. Draw Companion Pet & Hero
       const stats = getEffectiveStats();
+      if (game.equippedPet) {
+        drawPet(ctx, hero.x - 52, hero.y - 44, performance.now() / 1000);
+      }
       drawKnight(
         hero.x, 
         hero.y, 
@@ -4494,7 +4973,23 @@
 
       // 4. Draw Projectiles (Upgraded Crescent Wave & Fiery Meteor + Target Reticle)
       projectiles.forEach(p => {
-        if (p.type === 'wave') {
+        if (p.type === 'petBolt') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          if (p.pierce) {
+            ctx.moveTo(10, 0); ctx.lineTo(-10, -4); ctx.lineTo(-6, 0); ctx.lineTo(-10, 4); ctx.closePath();
+          } else {
+            ctx.arc(0, 0, p.aoe ? 9 : 6, 0, Math.PI * 2);
+          }
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        } else if (p.type === 'wave') {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
@@ -4895,6 +5390,20 @@
       // Berserk active state
       const isBerserk = (game.skills && game.skills.berserk && game.skills.berserk.duration > 0);
 
+      // Prestige permanent upgrades state
+      const pState = game.prestige || { count: 0, essence: 0, upgrades: {} };
+      const pu = pState.upgrades || {};
+      const pFinalDmgLv = Math.max(0, Number(pu.finalDmg) || 0);
+      const pBossDmgLv = Math.max(0, Number(pu.bossDmg) || 0);
+      const pMaxHpLv = Math.max(0, Number(pu.maxHpMult) || 0);
+      const pDmgReduceLv = Math.max(0, Number(pu.dmgReduce) || 0);
+      const pGoldLv = Math.max(0, Number(pu.goldMult) || 0);
+      const pStartGoldLv = Math.max(0, Number(pu.startGold) || 0);
+      const chronoStats = getChronoClockStats(rClock);
+      const totalDmgReducePct = Math.min(80, chronoStats.dmgReducePct + (pDmgReduceLv * 2));
+      const midasGoldPct = rMidas > 0 ? (10 + (rMidas - 1) * 2) : 0;
+      const pGoldPct = pGoldLv * 25;
+
       contentEl.innerHTML = `
         <!-- 1. CORE COMBAT STATS -->
         <div class="pixel-box p-2 bg-[#140e24] border border-[#3b2a59] flex flex-col gap-1.5">
@@ -4910,6 +5419,7 @@
                 기본 Lv.${game.stats.atk} (${formatNumber(5 + (game.stats.atk - 1) * 2)}) 
                 + 무기 ${wTier ? `[${wTier.name}] +${wItem.level}강` : '없음'}
                 ${rSword > 0 ? ` + 성검(+${15 + (rSword - 1) * 10}%)` : ''}
+                ${pFinalDmgLv > 0 ? ` <b class="text-purple-300">[환생 +${pFinalDmgLv * 15}%]</b>` : ''}
                 ${isBerserk ? ' <b class="text-rose-400">[광폭화]</b>' : ''}
               </span>
             </div>
@@ -4924,6 +5434,7 @@
                 기본 Lv.${game.stats.maxHp} (${formatNumber(50 + (game.stats.maxHp - 1) * 15)}) 
                 + 갑옷 ${aTier ? `[${aTier.name}] +${aItem.level}강` : '없음'}
                 ${rTree > 0 ? ` + 세계수(+${20 + (rTree - 1) * 15}%)` : ''}
+                ${pMaxHpLv > 0 ? ` <b class="text-purple-300">[환생 +${pMaxHpLv * 20}%]</b>` : ''}
               </span>
             </div>
             <span class="font-mono font-extrabold text-sm text-emerald-400">${formatNumber(stats.maxHp)}</span>
@@ -5004,11 +5515,11 @@
 
           <!-- Gold Bonus -->
           <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
-            <div class="flex items-center gap-1.5">
-              <span></span>
+            <div class="flex flex-col">
               <span class="text-slate-200">몬스터 골드 획득량 증가</span>
+              ${(midasGoldPct > 0 || pGoldPct > 0) ? `<span class="text-[9px] text-slate-400">성배/황금잔 +${midasGoldPct}%${pGoldPct > 0 ? ` · 환생 +${pGoldPct}%` : ''}</span>` : ''}
             </div>
-            <span class="font-mono font-bold text-amber-300">+${rMidas > 0 ? (10 + (rMidas - 1) * 2) : 0}%</span>
+            <span class="font-mono font-bold text-amber-300">+${Math.round(((1 + midasGoldPct / 100) * (1 + pGoldPct / 100) - 1) * 100)}%</span>
           </div>
 
           <!-- Gem Bonus -->
@@ -5029,15 +5540,15 @@
             <span class="font-mono font-bold text-purple-300">-${getChronoClockStats(rClock).cdrPct}%${rClock >= 15 ? ' <span class="text-[9px] text-amber-300">(MAX)</span>' : ''}</span>
           </div>
 
-          <!-- Incoming Damage Reduction (Hourglass Overflow) -->
+          <!-- Incoming Damage Reduction (Hourglass Overflow + Prestige) -->
           <div class="flex items-center justify-between py-0.5 border-b border-slate-800/60">
             <div class="flex flex-col">
               <span class="text-slate-200">받는 피해량 감소</span>
               <span class="text-[9px] text-slate-400">
-                ${rClock > 15 ? `모래시계 초과 Lv.${getChronoClockStats(rClock).excessLevels} (렙당 -0.1%)` : '모래시계 쿨감 50%(Lv.15) 이후 적용'}
+                ${rClock > 15 ? `모래시계 초과 Lv.${chronoStats.excessLevels} (-${chronoStats.dmgReducePct.toFixed(1)}%)` : '모래시계 -0.0%'}${pDmgReduceLv > 0 ? ` · 환생 Lv.${pDmgReduceLv} (-${(pDmgReduceLv * 2).toFixed(1)}%)` : ''}
               </span>
             </div>
-            <span class="font-mono font-bold text-sky-300">-${Math.min(80, getChronoClockStats(rClock).dmgReducePct).toFixed(1)}%</span>
+            <span class="font-mono font-bold text-sky-300">-${totalDmgReducePct.toFixed(1)}%${totalDmgReducePct >= 80 ? ' <span class="text-[9px] text-amber-300">(MAX)</span>' : ''}</span>
           </div>
 
           <!-- Shield Skill Info -->
@@ -5058,6 +5569,80 @@
             <span class="font-mono font-bold text-yellow-300">Lv.${(game.skills.holyWings ? game.skills.holyWings.level : 0)}${game.skills.holyWings && game.skills.holyWings.duration > 0 ? ' <b class="text-[9px] text-amber-300">[활성]</b>' : ''}</span>
           </div>
         </div>
+
+        <!-- 2.5. PRESTIGE PERMANENT UPGRADES -->
+        <div class="pixel-box p-2 bg-gradient-to-b from-[#1e1338] to-[#120b24] border border-purple-400/35 flex flex-col gap-1.5">
+          <div class="text-[11px] font-extrabold text-purple-200 border-b border-purple-500/25 pb-1 flex items-center justify-between">
+            <span>환생 & 별의 정수 영구 강화</span>
+            <span class="text-[9px] font-mono text-amber-300">누적 ${pState.count || 0}회 · 정수 ${formatNumber(pState.essence || 0)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+            <div class="bg-[#120c24] p-1.5 rounded border border-purple-500/20 flex items-center justify-between">
+              <span class="text-slate-300">최종 공격력</span>
+              <span class="font-mono font-bold text-amber-300">+${pFinalDmgLv * 15}%</span>
+            </div>
+            <div class="bg-[#120c24] p-1.5 rounded border border-purple-500/20 flex items-center justify-between">
+              <span class="text-slate-300">보스 추가 피해</span>
+              <span class="font-mono font-bold text-rose-300">+${pBossDmgLv * 20}%</span>
+            </div>
+            <div class="bg-[#120c24] p-1.5 rounded border border-purple-500/20 flex items-center justify-between">
+              <span class="text-slate-300">최대 체력</span>
+              <span class="font-mono font-bold text-emerald-300">+${pMaxHpLv * 20}%</span>
+            </div>
+            <div class="bg-[#120c24] p-1.5 rounded border border-purple-500/20 flex items-center justify-between">
+              <span class="text-slate-300">받는 피해 감소</span>
+              <span class="font-mono font-bold text-sky-300">-${pDmgReduceLv * 2}%</span>
+            </div>
+            <div class="bg-[#120c24] p-1.5 rounded border border-purple-500/20 flex items-center justify-between">
+              <span class="text-slate-300">골드 획득 배율</span>
+              <span class="font-mono font-bold text-yellow-300">+${pGoldPct}%</span>
+            </div>
+            <div class="bg-[#120c24] p-1.5 rounded border border-purple-500/20 flex items-center justify-between">
+              <span class="text-slate-300">환생 시작 골드</span>
+              <span class="font-mono font-bold text-cyan-300">+${formatNumber(pStartGoldLv * 50000)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.7. PET COMPANION & OWNED BONUSES -->
+        ${(() => {
+          const pb = getTotalPetBonuses();
+          const eqP = game.equippedPet ? PETS_DATA.find(x => x.key === game.equippedPet) : null;
+          const eqSt = eqP && game.pets ? game.pets[eqP.key] : null;
+          return `
+        <div class="pixel-box p-2 bg-gradient-to-b from-[#11242b] to-[#0d1620] border border-emerald-400/35 flex flex-col gap-1.5">
+          <div class="text-[11px] font-extrabold text-emerald-300 border-b border-emerald-500/25 pb-1 flex items-center justify-between">
+            <span>동행 펫 & 보유 효과</span>
+            <span class="text-[9px] font-mono text-amber-300">${eqP ? `${eqP.name} Lv.${eqSt ? eqSt.level : 1}` : '미장착'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+            <div class="bg-[#0e1a22] p-1.5 rounded border border-emerald-500/20 flex items-center justify-between">
+              <span class="text-slate-300">공격력</span>
+              <span class="font-mono font-bold text-amber-300">+${Math.round(pb.atkMult)}%</span>
+            </div>
+            <div class="bg-[#0e1a22] p-1.5 rounded border border-emerald-500/20 flex items-center justify-between">
+              <span class="text-slate-300">보스 추가 피해</span>
+              <span class="font-mono font-bold text-rose-300">+${Math.round(pb.bossDmg)}%</span>
+            </div>
+            <div class="bg-[#0e1a22] p-1.5 rounded border border-emerald-500/20 flex items-center justify-between">
+              <span class="text-slate-300">치명타 피해</span>
+              <span class="font-mono font-bold text-cyan-300">+${Math.round(pb.critDmg)}%</span>
+            </div>
+            <div class="bg-[#0e1a22] p-1.5 rounded border border-emerald-500/20 flex items-center justify-between">
+              <span class="text-slate-300">체력 회복력</span>
+              <span class="font-mono font-bold text-emerald-300">+${Math.round(pb.hpRegen)}%</span>
+            </div>
+            <div class="bg-[#0e1a22] p-1.5 rounded border border-emerald-500/20 flex items-center justify-between">
+              <span class="text-slate-300">골드 획득</span>
+              <span class="font-mono font-bold text-yellow-300">+${Math.round(pb.goldMult)}%</span>
+            </div>
+            <div class="bg-[#0e1a22] p-1.5 rounded border border-emerald-500/20 flex items-center justify-between">
+              <span class="text-slate-300">받는 피해 감소</span>
+              <span class="font-mono font-bold text-sky-300">-${pb.dmgReduce.toFixed(1)}%</span>
+            </div>
+          </div>
+        </div>`;
+        })()}
 
         <!-- 3. CURRENT EQUIPPED GEAR STATUS -->
         <div class="pixel-box p-2 bg-[#140e24] border border-[#3b2a59] flex flex-col gap-1.5">
@@ -6017,6 +6602,7 @@
 
     // GACHA / SUMMON LOGIC (Supports Gear & Relic Sub-Panes)
     function renderGachaTab() {
+      renderPetTabUI();
       // 1. Gear Gacha Level
       document.getElementById('txtGachaLevel').textContent = `Lv.${game.gachaLevel}`;
       const maxExp = GACHA_EXP_TABLE[game.gachaLevel - 1] || 9999;
@@ -6130,7 +6716,7 @@
         // 대량 소환(100회/1,000회) 시 동일 항목 합산 및 높은 등급 순 정렬
         const grouped = new Map();
         results.forEach(it => {
-          const key = it.isRelic ? `r_${it.relic.key}` : `g_${it.type}_${it.tier}`;
+          const key = it.isPet ? `p_${it.pet.key}` : (it.isRelic ? `r_${it.relic.key}` : `g_${it.type}_${it.tier}`);
           if (!grouped.has(key)) {
             grouped.set(key, { ...it, count: 0, hasNew: false });
           }
@@ -6144,7 +6730,14 @@
           const itemBox = document.createElement('div');
           itemBox.className = `pixel-box p-1 bg-[#19132e] flex flex-col items-center justify-center text-center border-2 relative`;
           itemBox.style.borderColor = tier.border;
-          if (it.isRelic) {
+          if (it.isPet) {
+            itemBox.innerHTML = `
+              <span class="absolute top-0.5 right-0.5 bg-emerald-400/95 text-slate-950 text-[8px] font-black px-1 rounded font-mono">×${formatNumber(it.count)}</span>
+              <span class="text-base">${it.icon}</span>
+              <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${it.hasNew ? '신규!' : `+${formatNumber(it.count)} 조각`}</span>
+              <span class="text-[8px] text-slate-300 truncate w-full">${it.name}</span>
+            `;
+          } else if (it.isRelic) {
             itemBox.innerHTML = `
               <span class="absolute top-0.5 right-0.5 bg-amber-500/90 text-slate-950 text-[8px] font-black px-1 rounded font-mono">×${formatNumber(it.count)}</span>
               <span class="text-base">${it.icon}</span>
@@ -6170,7 +6763,7 @@
           itemBox.className = `pixel-box p-1 bg-[#19132e] flex flex-col items-center justify-center text-center border-2`;
           itemBox.style.borderColor = tier.border;
 
-          if (it.isRelic) {
+          if (it.isPet || it.isRelic) {
             itemBox.innerHTML = `
               <span class="text-base">${it.icon}</span>
               <span class="text-[9px] font-bold truncate w-full" style="color: ${tier.color};">${it.isNew ? '신규 획득!' : '+1 조각'}</span>
@@ -6202,7 +6795,9 @@
 
       document.getElementById('btnGachaAgain').onclick = () => {
         modal.classList.add('hidden');
-        if (isRelicGacha) {
+        if (isRelicGacha === 'pet') {
+          performPetGacha(pulls, cost);
+        } else if (isRelicGacha) {
           performRelicGacha(pulls, cost);
         } else {
           performGacha(pulls, cost);
@@ -6216,20 +6811,25 @@
     document.getElementById('btnGacha100').addEventListener('click', () => performGacha(100, 8000));
     document.getElementById('btnGacha1000').addEventListener('click', () => performGacha(1000, 75000));
 
-    // Gacha Sub-Tab Switcher Listeners
-    document.getElementById('btnGachaSubGear').addEventListener('click', () => {
-      document.getElementById('btnGachaSubGear').className = 'py-1.5 rounded transition-colors bg-[#3b2d66] text-yellow-300 border border-yellow-400 shadow-sm flex items-center justify-center gap-1';
-      document.getElementById('btnGachaSubRelic').className = 'py-1.5 rounded transition-colors text-slate-400 hover:text-cyan-300 flex items-center justify-center gap-1';
-      document.getElementById('gachaSubPaneGear').classList.remove('hidden');
-      document.getElementById('gachaSubPaneRelic').classList.add('hidden');
-    });
-
-    document.getElementById('btnGachaSubRelic').addEventListener('click', () => {
-      document.getElementById('btnGachaSubRelic').className = 'py-1.5 rounded transition-colors bg-[#3b2d66] text-yellow-300 border border-yellow-400 shadow-sm flex items-center justify-center gap-1';
-      document.getElementById('btnGachaSubGear').className = 'py-1.5 rounded transition-colors text-slate-400 hover:text-cyan-300 flex items-center justify-center gap-1';
-      document.getElementById('gachaSubPaneRelic').classList.remove('hidden');
-      document.getElementById('gachaSubPaneGear').classList.add('hidden');
-    });
+    // Gacha Sub-Tab Switcher Listeners (Gear / Relic / Pet)
+    const switchGachaSubTab = (tab) => {
+      const inactive = 'py-1.5 rounded transition-colors text-slate-400 hover:text-white flex items-center justify-center gap-1';
+      document.getElementById('btnGachaSubGear').className = tab === 'gear' ? 'py-1.5 rounded transition-colors bg-[#3b2d66] text-yellow-300 border border-yellow-400 shadow-sm flex items-center justify-center gap-1' : inactive;
+      document.getElementById('btnGachaSubRelic').className = tab === 'relic' ? 'py-1.5 rounded transition-colors bg-[#3b2d66] text-amber-300 border border-amber-400 shadow-sm flex items-center justify-center gap-1' : inactive;
+      document.getElementById('btnGachaSubPet').className = tab === 'pet' ? 'py-1.5 rounded transition-colors bg-[#1b3c46] text-emerald-300 border border-emerald-400 shadow-sm flex items-center justify-center gap-1' : inactive;
+      document.getElementById('gachaSubPaneGear').classList.toggle('hidden', tab !== 'gear');
+      document.getElementById('gachaSubPaneRelic').classList.toggle('hidden', tab !== 'relic');
+      document.getElementById('gachaSubPanePet').classList.toggle('hidden', tab !== 'pet');
+      if (tab === 'pet') renderPetTabUI();
+    };
+    document.getElementById('btnGachaSubGear').addEventListener('click', () => switchGachaSubTab('gear'));
+    document.getElementById('btnGachaSubRelic').addEventListener('click', () => switchGachaSubTab('relic'));
+    document.getElementById('btnGachaSubPet').addEventListener('click', () => switchGachaSubTab('pet'));
+    document.getElementById('btnPetGacha1').addEventListener('click', () => performPetGacha(1, 150));
+    document.getElementById('btnPetGacha10').addEventListener('click', () => performPetGacha(10, 1350));
+    document.getElementById('btnPetGacha30').addEventListener('click', () => performPetGacha(30, 3800));
+    document.getElementById('btnPetGacha100').addEventListener('click', () => performPetGacha(100, 12000));
+    document.getElementById('btnPetGacha1000').addEventListener('click', () => performPetGacha(1000, 110000));
 
     // Relic Gacha Pull Function
     function performRelicGacha(pulls, cost) {
