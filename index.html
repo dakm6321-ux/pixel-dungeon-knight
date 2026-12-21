@@ -147,6 +147,27 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0));
       pointer-events: none;
     }
+    @keyframes btnShimmer {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      55%, 100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 100%);
+      animation: btnShimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes moteDrift {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
+      50% { transform: translateY(-16px) translateX(6px); opacity: 0.85; }
+    }
+    .title-mote {
+      animation: moteDrift var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
   </style>
 </head>
 <body class="h-full h-[100dvh] flex justify-center bg-[#07050d] text-slate-100 overflow-hidden">
@@ -157,79 +178,172 @@
     <!-- ========================================== -->
     <!-- 0. MAIN TITLE SCREEN (메인 시작 화면) -->
     <!-- ========================================== -->
-    <div id="mainTitleScreen" class="absolute inset-0 z-40 bg-gradient-to-b from-[#16102b] via-[#100b21] to-[#080512] flex flex-col justify-between p-4 sm:p-6 select-none overflow-y-auto">
-      
-      <!-- Top Title Actions -->
-      <div class="flex justify-between items-center w-full">
-        <span class="text-[10px] text-yellow-400 font-mono tracking-widest bg-[#22163d] px-2 py-0.5 rounded border border-[#3f2a6e]">
-          SD VECTOR EDITION
+    <div id="mainTitleScreen" class="absolute inset-0 z-40 flex flex-col justify-between p-4 sm:p-6 select-none overflow-hidden bg-gradient-to-b from-[#171130] via-[#100b24] to-[#080512]">
+
+      <!-- Atmospheric Key-Art Backdrop (Moon, Rays, Castle Silhouette, Floating Motes) -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <!-- Arcane Moon Halo -->
+        <div class="absolute top-12 left-1/2 -translate-x-1/2 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.20)_0%,rgba(139,92,246,0.14)_42%,rgba(0,0,0,0)_72%)]"></div>
+        <!-- Soft God Rays -->
+        <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-[520px] h-72 opacity-20 bg-[conic-gradient(from_165deg_at_50%_0%,transparent_0deg,rgba(253,224,71,0.45)_12deg,transparent_26deg,rgba(125,211,252,0.35)_38deg,transparent_54deg)]"></div>
+        <!-- Floating Golden Star Motes -->
+        <span class="title-mote absolute top-[18%] left-[14%] w-1.5 h-1.5 rounded-full bg-amber-300" style="--dur:3.8s;--delay:0s"></span>
+        <span class="title-mote absolute top-[26%] right-[16%] w-1 h-1 rounded-full bg-sky-300" style="--dur:4.4s;--delay:0.8s"></span>
+        <span class="title-mote absolute top-[44%] left-[10%] w-1 h-1 rounded-full bg-pink-300" style="--dur:5.0s;--delay:1.5s"></span>
+        <span class="title-mote absolute top-[38%] right-[12%] w-1.5 h-1.5 rounded-full bg-yellow-200" style="--dur:3.5s;--delay:0.4s"></span>
+        <span class="title-mote absolute top-[62%] left-[20%] w-1 h-1 rounded-full bg-purple-300" style="--dur:4.6s;--delay:1.2s"></span>
+        <span class="title-mote absolute top-[58%] right-[22%] w-1 h-1 rounded-full bg-cyan-300" style="--dur:4.1s;--delay:2.0s"></span>
+        <!-- Distant Fantasy Castle Silhouette -->
+        <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-44 opacity-35" viewBox="0 0 480 160" preserveAspectRatio="xMidYMax slice" fill="none">
+          <path d="M0 160V118L42 104L74 114L108 82L126 82L134 52L144 82L164 82L192 108L220 96L240 44L260 96L288 108L318 80L338 80L346 56L354 80L372 80L406 112L442 100L480 116V160H0Z" fill="#0d081d"/>
+          <path d="M0 160V132Q120 116 240 128T480 126V160H0Z" fill="#090514"/>
+          <rect x="236" y="72" width="8" height="14" rx="4" fill="#fbbf24" fill-opacity="0.45"/>
+          <rect x="131" y="92" width="6" height="10" rx="3" fill="#38bdf8" fill-opacity="0.4"/>
+          <rect x="343" y="90" width="6" height="10" rx="3" fill="#38bdf8" fill-opacity="0.4"/>
+        </svg>
+      </div>
+
+      <!-- Top Title Utility Bar -->
+      <div class="relative z-10 flex justify-between items-center w-full">
+        <span class="inline-flex items-center gap-1.5 text-[10px] text-amber-300 font-bold tracking-widest bg-white/[0.06] backdrop-blur-md px-2.5 py-1 rounded-full border border-amber-400/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          SD EDITION
         </span>
         <div class="flex items-center gap-1.5">
-          <button id="btnMainSoundToggle" class="pixel-btn bg-[#2d224d] hover:bg-[#3c2f66] text-xs px-2 py-1 rounded text-yellow-300">
+          <button id="btnMainSoundToggle" class="pixel-btn bg-white/[0.07] hover:bg-white/[0.14] backdrop-blur-md text-xs px-2.5 py-1 text-yellow-200 font-bold">
             <span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg> 소리 ON</span>
           </button>
-          <button id="btnMainInfo" class="pixel-btn bg-[#2d224d] hover:bg-[#3c2f66] text-xs px-2 py-1 rounded text-cyan-300">
+          <button id="btnMainInfo" class="pixel-btn bg-white/[0.07] hover:bg-white/[0.14] backdrop-blur-md text-xs px-2.5 py-1 text-cyan-200 font-bold">
             <span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg> 도움말</span>
           </button>
         </div>
       </div>
 
-      <!-- Center Brand & Animated Graphic -->
-      <div class="flex flex-col items-center text-center my-auto py-4 relative">
-        <div class="relative mb-3 animate-float-slow">
-          <div class="absolute inset-0 bg-yellow-400/20 blur-xl rounded-full scale-125"></div>
-          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-[#2b1d4d] to-[#140d26] border-2 border-yellow-400/80 shadow-2xl flex items-center justify-center">
-            <!-- Custom 2D SD Knight Crest SVG -->
-            <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
-              <path d="M32 6L52 14V30C52 43 43 52 32 58C21 52 12 43 12 30V14L32 6Z" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
-              <path d="M32 10L47 16V29C47 39 40 46 32 51C24 46 17 39 17 29V16L32 10Z" fill="#334155"/>
-              <circle cx="32" cy="27" r="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
-              <rect x="24" y="25" width="16" height="5" rx="2.5" fill="#0f172a"/>
-              <rect x="27" y="26.5" width="4" height="2" rx="1" fill="#38bdf8"/>
-              <rect x="33" y="26.5" width="4" height="2" rx="1" fill="#38bdf8"/>
-              <path d="M29 17L32 11L35 17H29Z" fill="#e11d48"/>
-              <path d="M22 44L42 20" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-              <path d="M20 40L26 46" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
+      <!-- Center Bespoke Vector Game Logo & Save Card -->
+      <div class="relative z-10 flex flex-col items-center text-center my-auto py-2">
+
+        <!-- Custom Winged Crest & Moe Knight Emblem Logo -->
+        <div class="relative animate-float-slow mb-1">
+          <svg class="w-56 h-32 sm:w-64 sm:h-36 drop-shadow-[0_12px_24px_rgba(0,0,0,0.75)]" viewBox="0 0 260 150" fill="none">
+            <defs>
+              <linearGradient id="logoGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="45%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+              <linearGradient id="logoShield" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="55%" stop-color="#1e1b4b"/>
+                <stop offset="100%" stop-color="#0f0a24"/>
+              </linearGradient>
+              <linearGradient id="logoWing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="65%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </linearGradient>
+              <linearGradient id="logoBlade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7dd3fc"/>
+                <stop offset="50%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Crossed Hero Swords -->
+            <g opacity="0.95">
+              <path d="M52 24L188 112L180 120L46 30L52 24Z" fill="url(#logoBlade)" stroke="#1e293b" stroke-width="2"/>
+              <path d="M208 24L72 112L80 120L214 30L208 24Z" fill="url(#logoBlade)" stroke="#1e293b" stroke-width="2"/>
+              <!-- Guards -->
+              <rect x="64" y="102" width="22" height="6" rx="3" transform="rotate(-33 64 102)" fill="url(#logoGold)" stroke="#451a03" stroke-width="1.5"/>
+              <rect x="176" y="90" width="22" height="6" rx="3" transform="rotate(33 176 90)" fill="url(#logoGold)" stroke="#451a03" stroke-width="1.5"/>
+            </g>
+
+            <!-- Sweeping Guardian Wings -->
+            <path d="M98 66C70 46 36 42 18 52C34 58 42 66 44 74C28 70 18 76 12 84C32 82 48 86 58 96C46 96 38 102 34 110C58 108 82 98 102 82Z" fill="url(#logoWing)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M162 66C190 46 224 42 242 52C226 58 218 66 216 74C232 70 242 76 248 84C228 82 212 86 202 96C214 96 222 102 226 110C202 108 178 98 158 82Z" fill="url(#logoWing)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- Royal Crown on Top -->
+            <path d="M108 26L115 10L130 22L145 10L152 26H108Z" fill="url(#logoGold)" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="130" cy="21" r="2.6" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+
+            <!-- Center Shield Frame -->
+            <path d="M130 28L166 42V72C166 98 148 115 130 124C112 115 94 98 94 72V42L130 28Z" fill="url(#logoShield)" stroke="url(#logoGold)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M130 35L159 46V71C159 93 145 107 130 116C115 107 101 93 101 71V46L130 35Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+
+            <!-- Cute Moe Knight Silhouette Portrait Inside Crest -->
+            <!-- Twintails -->
+            <path d="M112 68C104 72 101 86 105 94C110 92 114 82 116 74Z" fill="#f59e0b" stroke="#2a1b2e" stroke-width="1.8"/>
+            <path d="M148 68C156 72 159 86 155 94C150 92 146 82 144 74Z" fill="#f59e0b" stroke="#2a1b2e" stroke-width="1.8"/>
+            <!-- Blue Ribbons -->
+            <ellipse cx="111" cy="67" rx="5" ry="2.8" transform="rotate(-25 111 67)" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
+            <ellipse cx="149" cy="67" rx="5" ry="2.8" transform="rotate(25 149 67)" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
+            <!-- Face -->
+            <ellipse cx="130" cy="76" rx="16" ry="15" fill="#ffece0" stroke="#2a1b2e" stroke-width="2"/>
+            <!-- Hair Bangs -->
+            <path d="M113 72C113 58 147 58 147 72L144 75C140 66 135 66 132 76C128 65 122 66 117 75Z" fill="#fde047" stroke="#2a1b2e" stroke-width="1.8" stroke-linejoin="round"/>
+            <ellipse cx="124" cy="64" rx="6" ry="2" transform="rotate(-14 124 64)" fill="rgba(255,255,255,0.65)"/>
+            <!-- Cute Eyes & Blush -->
+            <ellipse cx="123.5" cy="78" rx="3" ry="3.6" fill="#2563eb"/>
+            <ellipse cx="136.5" cy="78" rx="3" ry="3.6" fill="#2563eb"/>
+            <circle cx="122.4" cy="76.5" r="1.2" fill="#ffffff"/>
+            <circle cx="135.4" cy="76.5" r="1.2" fill="#ffffff"/>
+            <ellipse cx="119" cy="82.5" rx="2.8" ry="1.3" fill="rgba(251,113,133,0.55)"/>
+            <ellipse cx="141" cy="82.5" rx="2.8" ry="1.3" fill="rgba(251,113,133,0.55)"/>
+            <path d="M127.5 83.5Q130 86 132.5 83.5" stroke="#be123c" stroke-width="1.6" stroke-linecap="round"/>
+
+            <!-- Bottom Curved Gold Banner Ribbon -->
+            <path d="M44 124Q130 108 216 124L206 142Q130 128 54 142Z" fill="#1e1b4b" stroke="url(#logoGold)" stroke-width="2.4" stroke-linejoin="round"/>
+            <text x="130" y="132" text-anchor="middle" fill="#fde047" font-family="'Noto Sans KR', sans-serif" font-weight="900" font-size="11.5" letter-spacing="2.6">DUNGEON KNIGHT SD</text>
+
+            <!-- Sparkle Stars -->
+            <path d="M46 42L48 48L54 50L48 52L46 58L44 52L38 50L44 48Z" fill="#fef08a"/>
+            <path d="M214 38L216 43L221 45L216 47L214 52L212 47L207 45L212 43Z" fill="#7dd3fc"/>
+          </svg>
         </div>
-        
-        <h1 class="text-2xl sm:text-3xl font-black text-yellow-400 tracking-wider title-glow">
+
+        <!-- Metallic Gold Game Title -->
+        <h1 class="text-[28px] sm:text-[34px] font-black tracking-wide leading-tight bg-gradient-to-b from-[#fef9c3] via-[#facc15] to-[#d97706] bg-clip-text text-transparent drop-shadow-[0_4px_14px_rgba(250,204,21,0.35)]">
           픽셀 던전 나이트
         </h1>
-        <div class="flex items-center gap-2 mt-1">
-          <span class="h-[1px] w-6 bg-purple-500/50"></span>
-          <p class="text-[10px] sm:text-[11px] text-purple-300 font-mono tracking-[0.22em]">
-            DUNGEON KNIGHT SD
-          </p>
-          <span class="h-[1px] w-6 bg-purple-500/50"></span>
-        </div>
-        <p class="text-xs text-slate-300 mt-2.5 max-w-xs leading-relaxed">
-          마왕의 저주를 풀고 5,000층의 차원을 돌파하라!<br>
-          <span class="text-cyan-300 font-bold">초고속 성장 레트로 도트 방치형 RPG</span>
+        <p class="text-[11px] sm:text-xs text-slate-300/90 mt-1.5 max-w-xs leading-relaxed">
+          5,000층 차원을 돌파하는 <span class="text-sky-300 font-bold">초고속 성장 SD 방치형 RPG</span>
         </p>
 
-        <!-- Save Game Progress Info Card -->
-        <div id="mainSaveInfoCard" class="w-full max-w-xs mt-4 pixel-box p-3 bg-[#19122e] border-yellow-500/40 text-xs text-left flex flex-col gap-1.5 shadow-xl">
-          <div class="flex justify-between items-center border-b border-[#362758] pb-1 text-yellow-300 font-bold">
-            <span class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4h11a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10v4H6a3 3 0 0 1 0-6"/><path d="M10 8h5M10 12h4"/></svg> 저장된 모험 기록</span>
-            <span id="mainSaveStageBadge" class="text-[10px] bg-[#2d1e52] text-cyan-300 px-1.5 py-0.5 rounded font-mono">STAGE 1</span>
+        <!-- Frosted Glass Save Record Card -->
+        <div id="mainSaveInfoCard" class="w-full max-w-xs mt-4 pixel-box p-3 border-amber-400/25 text-xs text-left flex flex-col gap-2">
+          <div class="flex justify-between items-center border-b border-white/10 pb-1.5">
+            <span class="flex items-center gap-1.5 text-amber-200 font-bold text-[11px]">
+              <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4h11a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10v4H6a3 3 0 0 1 0-6"/><path d="M10 8h5M10 12h4"/></svg>
+              저장된 모험 기록
+            </span>
+            <span id="mainSaveStageBadge" class="text-[10px] bg-sky-500/15 text-sky-300 px-2 py-0.5 rounded-full border border-sky-400/30 font-bold">STAGE 1</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300 pt-0.5">
-            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-rose-400" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg> 전투력:</span> <b id="mainSaveCp" class="text-rose-300 font-mono">100</b></div>
-            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 골드:</span> <b id="mainSaveGold" class="text-amber-300 font-mono">500</b></div>
-            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보석:</span> <b id="mainSaveGems" class="text-cyan-300 font-mono">300</b></div>
-            <div><span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/></svg> 소환:</span> <b id="mainSaveGacha" class="text-yellow-300 font-mono">Lv.1</b></div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+            <div class="bg-white/[0.04] rounded-lg px-2 py-1.5 border border-white/[0.06] flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 text-slate-300"><svg class="w-3 h-3 text-rose-400" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg> 전투력</span>
+              <b id="mainSaveCp" class="text-rose-300 font-extrabold">100</b>
+            </div>
+            <div class="bg-white/[0.04] rounded-lg px-2 py-1.5 border border-white/[0.06] flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 text-slate-300"><svg class="w-3 h-3 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 골드</span>
+              <b id="mainSaveGold" class="text-amber-300 font-extrabold">500</b>
+            </div>
+            <div class="bg-white/[0.04] rounded-lg px-2 py-1.5 border border-white/[0.06] flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 text-slate-300"><svg class="w-3 h-3 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보석</span>
+              <b id="mainSaveGems" class="text-cyan-300 font-extrabold">300</b>
+            </div>
+            <div class="bg-white/[0.04] rounded-lg px-2 py-1.5 border border-white/[0.06] flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 text-slate-300"><svg class="w-3 h-3 text-yellow-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/></svg> 소환</span>
+              <b id="mainSaveGacha" class="text-yellow-300 font-extrabold">Lv.1</b>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Play Buttons -->
-      <div class="flex flex-col items-center gap-2 w-full max-w-xs mx-auto pb-2">
-        <button id="btnStartGame" class="pixel-btn w-full bg-gradient-to-r from-yellow-500 to-amber-400 hover:from-yellow-400 hover:to-amber-300 text-black font-extrabold text-sm sm:text-base py-3 rounded-lg shadow-xl animate-pulse">
-          <span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> 모험 시작하기</span>
+      <!-- Bottom Shimmer Play CTA -->
+      <div class="relative z-10 flex flex-col items-center gap-2.5 w-full max-w-xs mx-auto pb-2">
+        <button id="btnStartGame" class="pixel-btn btn-shimmer overflow-hidden w-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-sm sm:text-base py-3.5 rounded-xl shadow-[0_10px_28px_-6px_rgba(250,204,21,0.55)]">
+          <span class="relative z-10 inline-flex items-center justify-center gap-1.5 tracking-wide"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> 모험 시작하기</span>
         </button>
-        <button id="btnResetFromMain" class="text-[11px] text-slate-400 hover:text-rose-400 underline pt-1">
+        <button id="btnResetFromMain" class="text-[11px] text-slate-400 hover:text-rose-400 transition-colors underline underline-offset-2 pt-0.5">
           처음부터 새로 시작 (데이터 초기화)
         </button>
       </div>
@@ -1870,6 +1984,7 @@
       facing: 1,
       frame: 0,
       slashFx: null,
+      comboStep: 0,
     };
 
     let enemies = [];
@@ -1896,13 +2011,28 @@
       const isMoving = hero.isMoving;
       const isAttacking = (hero.attackDuration > 0 && hero.attackTimer > 0);
       const slashProg = isAttacking ? Math.max(0, Math.min(1, 1.0 - (hero.attackTimer / hero.attackDuration))) : 0;
-      const comboFlip = (Math.floor(hero.frame / 18) % 2) === 1;
+      const comboStep = (hero.comboStep || 0) % 4; // 0: Down-Slash, 1: Up-Slash, 2: Thrust, 3: 360° Spin
+
+      // Smooth animation easing helpers
+      const easeInQuad = (p) => p * p;
+      const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+      const easeOutBack = (p) => { const c1 = 1.70158; const c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
 
       const runCycle = frame * 0.65;
       const idleCycle = frame * 0.20;
-      const bob = isMoving
+      let attackBob = 0;
+      if (isAttacking) {
+        if (comboStep === 1 && slashProg > 0.2 && slashProg < 0.68) {
+          attackBob = -Math.sin(((slashProg - 0.2) / 0.48) * Math.PI) * 4.5; // Rising hop
+        } else if (comboStep === 3 && slashProg > 0.16 && slashProg < 0.78) {
+          attackBob = -Math.sin(((slashProg - 0.16) / 0.62) * Math.PI) * 6.8; // Spinning jump
+        } else if (comboStep === 1 && slashProg <= 0.2) {
+          attackBob = (slashProg / 0.2) * 2.5; // Crouch anticipation
+        }
+      }
+      const bob = (isMoving
         ? -Math.abs(Math.sin(runCycle)) * 4.4
-        : Math.sin(idleCycle) * 1.5;
+        : Math.sin(idleCycle) * 1.5) + attackBob;
       const squashX = isMoving
         ? 1.0 + Math.cos(runCycle * 2) * 0.042
         : (isAttacking && slashProg > 0.22 && slashProg < 0.56 ? 1.075 : 1.0);
@@ -2003,22 +2133,58 @@
         ctx.stroke();
       }
 
-      // Body Lean & Combat Lunge
+      // Smooth Body Lean & Combat Lunge per Combo Motion
       let bodyLean = isMoving ? 0.12 : Math.sin(idleCycle) * 0.018;
       let lungeX = 0;
       if (isHurt) {
         bodyLean = -0.18;
         lungeX = -3;
       } else if (isAttacking) {
-        if (slashProg < 0.24) {
-          bodyLean = -0.14;
-          lungeX = -2.2;
-        } else if (slashProg < 0.58) {
-          bodyLean = 0.21;
-          lungeX = 6.2;
+        if (comboStep === 2) {
+          // Thrust: pull back then explosive forward pierce
+          if (slashProg < 0.28) {
+            const p = easeInQuad(slashProg / 0.28);
+            bodyLean = -0.16 * p;
+            lungeX = -5.5 * p;
+          } else if (slashProg < 0.6) {
+            const p = easeOutCubic((slashProg - 0.28) / 0.32);
+            bodyLean = -0.16 + 0.42 * p;
+            lungeX = -5.5 + 16.5 * p;
+          } else {
+            const p = (slashProg - 0.6) / 0.4;
+            bodyLean = 0.26 * (1 - easeOutCubic(p));
+            lungeX = 11.0 * (1 - easeOutCubic(p));
+          }
+        } else if (comboStep === 3) {
+          // 360° Spin: lively agile tilt
+          if (slashProg < 0.18) {
+            const p = easeInQuad(slashProg / 0.18);
+            bodyLean = -0.12 * p;
+            lungeX = -2.5 * p;
+          } else if (slashProg < 0.78) {
+            const p = (slashProg - 0.18) / 0.6;
+            bodyLean = Math.sin(p * Math.PI * 2) * 0.18;
+            lungeX = Math.sin(p * Math.PI) * 8.5;
+          } else {
+            const p = (slashProg - 0.78) / 0.22;
+            bodyLean = 0;
+            lungeX = 2.0 * (1 - p);
+          }
         } else {
-          bodyLean = 0.07 * (1 - slashProg);
-          lungeX = 2.5 * (1 - slashProg);
+          // Slash 1 (Down) & Slash 2 (Up)
+          if (slashProg < 0.24) {
+            const p = easeInQuad(slashProg / 0.24);
+            bodyLean = -0.14 * p;
+            lungeX = -2.4 * p;
+          } else if (slashProg < 0.60) {
+            const p = easeOutCubic((slashProg - 0.24) / 0.36);
+            bodyLean = -0.14 + (comboStep === 0 ? 0.36 : 0.28) * p;
+            lungeX = -2.4 + 9.2 * p;
+          } else {
+            const p = easeOutCubic((slashProg - 0.60) / 0.40);
+            bodyLean = (comboStep === 0 ? 0.22 : 0.14) * (1 - p);
+            lungeX = 6.8 * (1 - p);
+          }
         }
       }
 
@@ -2534,41 +2700,83 @@
 
       ctx.restore();
 
-      // 8. Ornate Winged Hero Sword & 2-Hit Combo Slash
+      // 8. Ornate Winged Hero Sword & Smooth Eased 4-Hit Anime Combo
       let swordAngle = -0.35 + Math.sin(idleCycle) * 0.08;
       let swordOffsetX = 0;
-      let showSlashArc = false;
+      let swordOffsetY = 0;
+      let showSlashFx = false;
 
       if (isAttacking) {
-        if (!comboFlip) {
-          if (slashProg < 0.25) {
-            const p = slashProg / 0.25;
-            swordAngle = -0.35 - p * 1.55;
-            swordOffsetX = -2 * p;
-          } else if (slashProg < 0.62) {
-            const p = (slashProg - 0.25) / 0.37;
-            swordAngle = -1.9 + p * 3.05;
-            swordOffsetX = 8.5 * Math.sin(p * Math.PI);
-            showSlashArc = true;
+        if (comboStep === 0) {
+          // Hit 1: Diagonal Down-Slash (easeIn windup -> easeOutBack cleave -> smooth recovery)
+          if (slashProg < 0.22) {
+            const p = easeInQuad(slashProg / 0.22);
+            swordAngle = -0.35 - 1.65 * p;
+            swordOffsetX = -3.0 * p;
+            swordOffsetY = -2.5 * p;
+          } else if (slashProg < 0.60) {
+            const p = easeOutBack((slashProg - 0.22) / 0.38);
+            swordAngle = -2.0 + 3.22 * p;
+            swordOffsetX = 9.0 * Math.sin(Math.min(1, p) * Math.PI);
+            showSlashFx = true;
           } else {
-            const p = (slashProg - 0.62) / 0.38;
-            swordAngle = 1.15 - p * 1.5;
-            swordOffsetX = 2 * (1 - p);
+            const p = easeOutCubic((slashProg - 0.60) / 0.40);
+            swordAngle = 1.22 - 1.57 * p;
+            swordOffsetX = 3.0 * (1 - p);
+          }
+        } else if (comboStep === 1) {
+          // Hit 2: Rising Up-Slash (low tuck -> sweeping uppercut -> graceful settle)
+          if (slashProg < 0.22) {
+            const p = easeInQuad(slashProg / 0.22);
+            swordAngle = -0.35 + 2.1 * p;
+            swordOffsetX = -2.5 * p;
+            swordOffsetY = 3.0 * p;
+          } else if (slashProg < 0.60) {
+            const p = easeOutCubic((slashProg - 0.22) / 0.38);
+            swordAngle = 1.75 - 3.35 * p;
+            swordOffsetX = 8.5 * Math.sin(p * Math.PI);
+            swordOffsetY = 3.0 - 6.0 * p;
+            showSlashFx = true;
+          } else {
+            const p = easeOutCubic((slashProg - 0.60) / 0.40);
+            swordAngle = -1.6 + 1.25 * p;
+            swordOffsetY = -3.0 * (1 - p);
+          }
+        } else if (comboStep === 2) {
+          // Hit 3: Blazing Horizontal Thrust (pull back -> snappy straight pierce)
+          if (slashProg < 0.28) {
+            const p = easeInQuad(slashProg / 0.28);
+            swordAngle = -0.35 + (Math.PI * 0.5 + 0.35) * p; // Horizontal forward aim
+            swordOffsetX = -9.5 * p;
+            swordOffsetY = 1.2 * p;
+          } else if (slashProg < 0.62) {
+            const p = easeOutCubic((slashProg - 0.28) / 0.34);
+            swordAngle = Math.PI * 0.5;
+            swordOffsetX = -9.5 + 26.5 * p;
+            swordOffsetY = 1.2;
+            showSlashFx = true;
+          } else {
+            const p = easeOutCubic((slashProg - 0.62) / 0.38);
+            swordAngle = Math.PI * 0.5 - (Math.PI * 0.5 + 0.35) * p;
+            swordOffsetX = 17.0 * (1 - p);
+            swordOffsetY = 1.2 * (1 - p);
           }
         } else {
-          if (slashProg < 0.25) {
-            const p = slashProg / 0.25;
-            swordAngle = 0.8 + p * 0.9;
-            swordOffsetX = -2 * p;
-          } else if (slashProg < 0.62) {
-            const p = (slashProg - 0.25) / 0.37;
-            swordAngle = 1.7 - p * 3.2;
-            swordOffsetX = 8.5 * Math.sin(p * Math.PI);
-            showSlashArc = true;
+          // Hit 4: 360° Spinning Cyclone Finisher
+          if (slashProg < 0.16) {
+            const p = easeInQuad(slashProg / 0.16);
+            swordAngle = -0.35 - 1.2 * p;
+            swordOffsetX = -3.0 * p;
+          } else if (slashProg < 0.80) {
+            const p = easeOutCubic((slashProg - 0.16) / 0.64);
+            swordAngle = -1.55 + Math.PI * 2.25 * p;
+            swordOffsetX = Math.cos(p * Math.PI * 2) * 5.0;
+            swordOffsetY = Math.sin(p * Math.PI * 2) * 3.0;
+            showSlashFx = true;
           } else {
-            const p = (slashProg - 0.62) / 0.38;
-            swordAngle = -1.5 + p * 1.15;
-            swordOffsetX = 2 * (1 - p);
+            const p = easeOutCubic((slashProg - 0.80) / 0.20);
+            swordAngle = -1.55 + Math.PI * 2.25 + (-0.35 - (-1.55 + Math.PI * 2.25 - Math.PI * 2)) * p;
+            swordOffsetX = 2.0 * (1 - p);
           }
         }
       }
@@ -2583,7 +2791,7 @@
       ctx.stroke();
 
       ctx.save();
-      ctx.translate(9.5 + swordOffsetX, -14.8 + bob);
+      ctx.translate(9.5 + swordOffsetX, -14.8 + bob + swordOffsetY);
       ctx.rotate(swordAngle);
 
       if (wTier >= 5) {
@@ -2655,35 +2863,90 @@
       ctx.shadowBlur = 0;
       ctx.restore();
 
-      // Multi-Layer Crescent Slash Trail + Twinkling Star Sparkles
-      if (showSlashArc) {
+      // Distinct Multi-Layer VFX for All 4 Combo Motions
+      if (showSlashFx) {
         ctx.save();
-        ctx.translate(7, -18 + bob);
-        const alpha = Math.max(0.18, 1 - (slashProg - 0.25) * 1.9);
-        const startA = comboFlip ? -0.95 : -1.18;
-        const endA = comboFlip ? 0.95 : 0.85;
-        ctx.globalAlpha = alpha;
         ctx.lineCap = 'round';
-        ctx.strokeStyle = bladeColor;
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.arc(0, 0, 34, startA, endA);
-        ctx.stroke();
-        ctx.strokeStyle = edgeColor;
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, 35, startA + 0.08, endA - 0.08);
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        [0.12, 0.45, 0.78].forEach(frac => {
-          const ang = startA + (endA - startA) * frac;
-          const sx = Math.cos(ang) * 37;
-          const sy = Math.sin(ang) * 37;
+        if (comboStep === 2) {
+          // Thrust VFX: piercing speed lines + shock ring
+          const p = Math.max(0, Math.min(1, (slashProg - 0.28) / 0.34));
+          const alpha = Math.max(0.15, 1 - p * 0.85);
+          ctx.translate(20 + p * 12, -14 + bob);
+          ctx.globalAlpha = alpha;
+          // Diamond pierce ring
+          ctx.strokeStyle = edgeColor;
+          ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.arc(sx, sy, 2.1, 0, Math.PI * 2);
-          ctx.fill();
-        });
+          ctx.ellipse(0, 0, 5 + p * 5, 14 + p * 8, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          // Triple speed streaks
+          ctx.strokeStyle = bladeColor;
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(-18, 0); ctx.lineTo(28 + p * 10, 0);
+          ctx.stroke();
+          ctx.strokeStyle = edgeColor;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(-12, -6); ctx.lineTo(20 + p * 8, -2);
+          ctx.moveTo(-12, 6); ctx.lineTo(20 + p * 8, 2);
+          ctx.stroke();
+        } else if (comboStep === 3) {
+          // 360° Cyclone Finisher VFX: sweeping full luminous ring + 6 orbiting star sparks
+          const p = Math.max(0, Math.min(1, (slashProg - 0.16) / 0.64));
+          const alpha = Math.max(0.18, Math.sin(p * Math.PI));
+          ctx.translate(4, -18 + bob);
+          ctx.globalAlpha = alpha;
+          const baseAng = p * Math.PI * 2;
+          ctx.strokeStyle = bladeColor;
+          ctx.lineWidth = 9.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 36, baseAng - 1.4, baseAng + 1.4);
+          ctx.stroke();
+          ctx.strokeStyle = edgeColor;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 38, baseAng - 1.0, baseAng + 1.1);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.arc(0, 0, 30, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          for (let si = 0; si < 6; si++) {
+            const ang = baseAng + (si * Math.PI) / 3;
+            ctx.beginPath();
+            ctx.arc(Math.cos(ang) * 40, Math.sin(ang) * 40, 2.0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          // Hit 1 (Down-Slash) & Hit 2 (Up-Slash) dual crescent trails
+          const p = Math.max(0, Math.min(1, (slashProg - 0.22) / 0.38));
+          const alpha = Math.max(0.18, 1 - p * 0.88);
+          ctx.translate(7, -18 + bob);
+          ctx.globalAlpha = alpha;
+          const isUp = (comboStep === 1);
+          const startA = isUp ? (-1.05 + (1 - p) * 1.1) : (-1.22);
+          const endA = isUp ? 0.92 : (-1.22 + 2.15 * Math.min(1, p * 1.15));
+          ctx.strokeStyle = bladeColor;
+          ctx.lineWidth = 10.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 34, startA, endA);
+          ctx.stroke();
+          ctx.strokeStyle = edgeColor;
+          ctx.lineWidth = 3.6;
+          ctx.beginPath();
+          ctx.arc(0, 0, 35.5, startA + 0.06, endA - 0.06);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          [0.15, 0.5, 0.85].forEach(frac => {
+            const ang = startA + (endA - startA) * frac;
+            ctx.beginPath();
+            ctx.arc(Math.cos(ang) * 38, Math.sin(ang) * 38, 2.0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
         ctx.restore();
       }
 
@@ -3612,6 +3875,7 @@
           if (hero.attackTimer <= 0) {
             const MAX_REAL_ATK_SPD = 12.5; // 1 / 0.08s floor
             const atkSpdOverflowMult = stats.atkSpeed > MAX_REAL_ATK_SPD ? (stats.atkSpeed / MAX_REAL_ATK_SPD) : 1.0;
+            hero.comboStep = ((hero.comboStep || 0) + 1) % 4;
             hero.attackDuration = Math.max(0.08, 1.0 / stats.atkSpeed);
             hero.attackTimer = hero.attackDuration;
             const isCrit = Math.random() * 100 < stats.critRate;
