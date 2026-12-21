@@ -1222,11 +1222,58 @@
   </div>
 
   <!-- TOAST NOTIFICATION CONTAINER (Compact Sleek Pill Badge, Never Obstructs UI) -->
-  <div id="toastContainer" class="fixed top-20 sm:top-16 left-1/2 -translate-x-1/2 pointer-events-none z-50 flex flex-col items-center w-max max-w-[85vw]"></div>
+  <div id="toastContainer" class="fixed top-20 sm:top-16 left-1/2 -translate-x-1/2 pointer-events-none z-[60] flex flex-col items-center w-max max-w-[85vw]"></div>
 
   <!-- ========================================== -->
   <!-- 4. JAVASCRIPT GAME LOGIC -->
   <!-- ========================================== -->
+  <!-- ========================================== -->
+  <!-- PRESTIGE (환생 & 영구 강화) MODAL -->
+  <!-- ========================================== -->
+  <div id="prestigeModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="pixel-box w-full max-w-md max-h-[88dvh] flex flex-col border-purple-400/45 overflow-hidden">
+      <div class="px-3.5 py-2.5 bg-gradient-to-r from-indigo-950 via-purple-950 to-fuchsia-950 border-b border-white/10 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg>
+          <div>
+            <div class="text-sm font-black text-amber-200 leading-tight">환생 & 별의 정수</div>
+            <div class="text-[10px] text-purple-200/80">영구 강화는 환생해도 초기화되지 않습니다</div>
+          </div>
+        </div>
+        <button id="btnClosePrestigeModal" class="pixel-btn px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">✕</button>
+      </div>
+      <div class="p-3 overflow-y-auto flex-1 flex flex-col gap-3">
+        <div class="pixel-box p-3 border-amber-400/35 bg-gradient-to-b from-purple-950/70 to-[#130d24] flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-bold">보유 별의 정수</span>
+            <span id="modalPrestigeEssence" class="text-base font-black text-amber-300 font-mono">0</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-slate-300">현재 스테이지 <b id="modalPrestigeStage" class="text-cyan-300 font-mono">STAGE 1</b></span>
+            <span class="text-purple-200">누적 환생 <b id="modalPrestigeCount" class="text-amber-200 font-mono">0회</b></span>
+          </div>
+          <div class="text-[10px] text-slate-300/90 bg-black/30 rounded-lg p-2 border border-white/10 leading-relaxed">
+            <div class="text-rose-300 font-bold">초기화: 현재 스테이지(1층), 골드, 기본 스탯 레벨</div>
+            <div class="text-emerald-300 font-bold">유지: 장비, 각성, 유물, 스킬, 보석, 업적, 최고 기록</div>
+          </div>
+          <button id="btnConfirmPrestige" class="pixel-btn w-full py-2.5 bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-slate-950 font-black text-xs">
+            환생하기 (+0 별의 정수 획득)
+          </button>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <div class="text-[11px] font-extrabold text-purple-200 flex items-center justify-between px-0.5">
+            <span>영구 강화 (별의 정수 사용)</span>
+            <span class="text-[9px] text-slate-400 font-normal">즉시 적용 · 영구 유지</span>
+          </div>
+          <div id="prestigeUpgradesList" class="flex flex-col gap-2"></div>
+        </div>
+      </div>
+      <div class="p-2.5 border-t border-white/10 bg-[#0d091a] shrink-0">
+        <button id="btnClosePrestigeModalBottom" class="pixel-btn w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ============================================================
      * RETRO SOUND SYNTHESIZER (Web Audio API - Zero External Files)
@@ -7049,6 +7096,10 @@
     if (btnClosePM) btnClosePM.addEventListener('click', closePrestigeModal);
     if (btnClosePMB) btnClosePMB.addEventListener('click', closePrestigeModal);
     if (btnConfirmP) btnConfirmP.addEventListener('click', performPrestige);
+    const prestigeModalEl = document.getElementById('prestigeModal');
+    if (prestigeModalEl) prestigeModalEl.addEventListener('click', (e) => {
+      if (e.target === prestigeModalEl) closePrestigeModal();
+    });
 
     // Start Game
     window.onload = () => {
@@ -7058,52 +7109,5 @@
       requestAnimationFrame(gameLoop);
     };
   </script>
-  <!-- ========================================== -->
-  <!-- PRESTIGE (환생 & 영구 강화) MODAL -->
-  <!-- ========================================== -->
-  <div id="prestigeModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="pixel-box w-full max-w-md max-h-[88dvh] flex flex-col border-purple-400/45 overflow-hidden">
-      <div class="px-3.5 py-2.5 bg-gradient-to-r from-indigo-950 via-purple-950 to-fuchsia-950 border-b border-white/10 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2">
-          <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg>
-          <div>
-            <div class="text-sm font-black text-amber-200 leading-tight">환생 & 별의 정수</div>
-            <div class="text-[10px] text-purple-200/80">영구 강화는 환생해도 초기화되지 않습니다</div>
-          </div>
-        </div>
-        <button id="btnClosePrestigeModal" class="pixel-btn px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">✕</button>
-      </div>
-      <div class="p-3 overflow-y-auto flex-1 flex flex-col gap-3">
-        <div class="pixel-box p-3 border-amber-400/35 bg-gradient-to-b from-purple-950/70 to-[#130d24] flex flex-col gap-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-300 font-bold">보유 별의 정수</span>
-            <span id="modalPrestigeEssence" class="text-base font-black text-amber-300 font-mono">0</span>
-          </div>
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-300">현재 스테이지 <b id="modalPrestigeStage" class="text-cyan-300 font-mono">STAGE 1</b></span>
-            <span class="text-purple-200">누적 환생 <b id="modalPrestigeCount" class="text-amber-200 font-mono">0회</b></span>
-          </div>
-          <div class="text-[10px] text-slate-300/90 bg-black/30 rounded-lg p-2 border border-white/10 leading-relaxed">
-            <div class="text-rose-300 font-bold">초기화: 현재 스테이지(1층), 골드, 기본 스탯 레벨</div>
-            <div class="text-emerald-300 font-bold">유지: 장비, 각성, 유물, 스킬, 보석, 업적, 최고 기록</div>
-          </div>
-          <button id="btnConfirmPrestige" class="pixel-btn w-full py-2.5 bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-slate-950 font-black text-xs">
-            환생하기 (+0 별의 정수 획득)
-          </button>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <div class="text-[11px] font-extrabold text-purple-200 flex items-center justify-between px-0.5">
-            <span>영구 강화 (별의 정수 사용)</span>
-            <span class="text-[9px] text-slate-400 font-normal">즉시 적용 · 영구 유지</span>
-          </div>
-          <div id="prestigeUpgradesList" class="flex flex-col gap-2"></div>
-        </div>
-      </div>
-      <div class="p-2.5 border-t border-white/10 bg-[#0d091a] shrink-0">
-        <button id="btnClosePrestigeModalBottom" class="pixel-btn w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs">닫기</button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
