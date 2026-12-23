@@ -1,39 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
   <defs>
-    <linearGradient id="skBone" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="skIvory" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="65%" stop-color="#cbd5e1"/>
-      <stop offset="100%" stop-color="#64748b"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="skCloak" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#581c87"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
+    <linearGradient id="skMantle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7e22ce"/>
+      <stop offset="55%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#090612"/>
     </linearGradient>
+    <radialGradient id="skSoul" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="55%" stop-color="#06b6d4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <!-- Tattered Crypt Cloak -->
-  <path d="M44 66 L84 66 L94 106 L78 98 L64 110 L50 98 L34 106 Z" fill="url(#skCloak)" stroke="#090612" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- Ribcage -->
-  <rect x="52" y="70" width="24" height="22" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
-  <path d="M50 74 H78 M51 80 H77 M52 86 H76" stroke="url(#skBone)" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Tattered Crypt Mantle -->
+  <path d="M64 96 L128 96 L146 164 L120 150 L96 170 L72 150 L46 164 Z" fill="url(#skMantle)" stroke="#090612" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M68 98 Q96 112 124 98" fill="none" stroke="#facc15" stroke-width="3.2"/>
+  <circle cx="96" cy="106" r="5" fill="#facc15" stroke="#451a03" stroke-width="1.8"/>
+  <!-- Sculpted Spine & Ribcage -->
+  <rect x="78" y="106" width="36" height="34" rx="6" fill="#090612" stroke="#1e293b" stroke-width="2.4"/>
+  <path d="M74 112 Q96 118 118 112 M75 122 Q96 128 117 122 M76 132 Q96 138 116 132" fill="none" stroke="url(#skIvory)" stroke-width="5" stroke-linecap="round"/>
   <!-- Bony Legs -->
-  <rect x="52" y="94" width="7" height="18" rx="3" fill="url(#skBone)" stroke="#0f172a" stroke-width="2"/>
-  <rect x="69" y="94" width="7" height="18" rx="3" fill="url(#skBone)" stroke="#0f172a" stroke-width="2"/>
-  <!-- Skull -->
-  <path d="M44 46 C44 26 84 26 84 46 C84 56 78 62 74 64 L74 70 L54 70 L54 64 C50 62 44 56 44 46 Z" fill="url(#skBone)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- Skull Crack -->
-  <path d="M70 30 L66 38 L70 42" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- Glowing Cyan Soul Eye Sockets -->
-  <ellipse cx="55" cy="49" rx="6" ry="6.5" fill="#090612"/>
-  <ellipse cx="73" cy="49" rx="6" ry="6.5" fill="#090612"/>
-  <circle cx="55" cy="49" r="3" fill="#22d3ee"/>
-  <circle cx="73" cy="49" r="3" fill="#22d3ee"/>
-  <path d="M62 56 L66 56 L64 60 Z" fill="#090612"/>
-  <!-- Teeth -->
-  <path d="M58 64 V70 M64 64 V70 M70 64 V70" stroke="#0f172a" stroke-width="1.8"/>
-  <!-- Round Iron Buckler -->
-  <circle cx="38" cy="78" r="14" fill="#334155" stroke="#94a3b8" stroke-width="2.8"/>
-  <circle cx="38" cy="78" r="4.5" fill="#22d3ee" stroke="#0f172a" stroke-width="1.6"/>
-  <!-- Notched Sword -->
-  <path d="M90 74 L98 30 L103 34 L98 74 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-  <rect x="84" y="72" width="18" height="4.5" rx="2" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="77" y="142" width="11" height="28" rx="4" fill="url(#skIvory)" stroke="#0f172a" stroke-width="2.8"/>
+  <rect x="104" y="142" width="11" height="28" rx="4" fill="url(#skIvory)" stroke="#0f172a" stroke-width="2.8"/>
+  <!-- Sculpted Cracked Skull -->
+  <path d="M64 68 C64 36 128 36 128 68 C128 84 118 94 112 97 L112 106 L80 106 L80 97 C74 94 64 84 64 68 Z" fill="url(#skIvory)" stroke="#0f172a" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Fracture Lines -->
+  <path d="M108 42 L102 54 L108 60 L103 68" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Glowing Cyan Soul-Fire Eye Sockets -->
+  <circle cx="82" cy="72" r="14" fill="url(#skSoul)"/>
+  <circle cx="110" cy="72" r="14" fill="url(#skSoul)"/>
+  <ellipse cx="82" cy="72" rx="9" ry="10" fill="#090612"/>
+  <ellipse cx="110" cy="72" rx="9" ry="10" fill="#090612"/>
+  <circle cx="82" cy="72" r="4.5" fill="#22d3ee"/>
+  <circle cx="110" cy="72" r="4.5" fill="#22d3ee"/>
+  <circle cx="82" cy="72" r="2" fill="#ffffff"/>
+  <circle cx="110" cy="72" r="2" fill="#ffffff"/>
+  <path d="M93 84 L99 84 L96 91 Z" fill="#090612"/>
+  <path d="M86 96 V106 M92 96 V106 M98 96 V106 M104 96 V106" stroke="#0f172a" stroke-width="2.4"/>
+  <!-- Ornate Rune Buckler -->
+  <circle cx="54" cy="118" r="22" fill="#334155" stroke="#94a3b8" stroke-width="4.2"/>
+  <circle cx="54" cy="118" r="15" fill="#1e293b" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="54" cy="118" r="6" fill="#22d3ee" stroke="#0f172a" stroke-width="2"/>
+  <!-- Chipped Crypt Broadsword -->
+  <path d="M136 112 L150 42 L158 50 L152 64 L156 72 L148 112 Z" fill="url(#skIvory)" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="128" y="109" width="28" height="7" rx="3" fill="#facc15" stroke="#451a03" stroke-width="2"/>
 </svg>

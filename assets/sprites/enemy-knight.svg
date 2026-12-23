@@ -1,35 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
   <defs>
-    <linearGradient id="dkSteel" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="dkMetal" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#64748b"/>
-      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="48%" stop-color="#1e293b"/>
       <stop offset="100%" stop-color="#090d16"/>
     </linearGradient>
-    <linearGradient id="dkCrimson" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f43f5e"/>
-      <stop offset="100%" stop-color="#881337"/>
+    <linearGradient id="dkRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="55%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#4c0519"/>
     </linearGradient>
   </defs>
-  <!-- Dark Flowing Cape -->
-  <path d="M40 62 L88 62 L98 110 L64 102 L30 110 Z" fill="url(#dkCrimson)" stroke="#090612" stroke-width="2.6"/>
-  <!-- Helmet Plume -->
-  <path d="M64 24 C74 8 92 14 94 34 C84 26 74 28 64 32 Z" fill="url(#dkCrimson)" stroke="#090612" stroke-width="2.2"/>
-  <!-- Legs -->
-  <rect x="47" y="92" width="13" height="22" rx="4" fill="url(#dkSteel)" stroke="#090612" stroke-width="2.5"/>
-  <rect x="68" y="92" width="13" height="22" rx="4" fill="url(#dkSteel)" stroke="#090612" stroke-width="2.5"/>
-  <!-- Plate Torso -->
-  <path d="M42 62 L86 62 L82 96 Q64 102 46 96 Z" fill="url(#dkSteel)" stroke="#090612" stroke-width="2.8"/>
-  <polygon points="64,66 72,78 64,90 56,78" fill="none" stroke="#f43f5e" stroke-width="2"/>
-  <!-- Pauldrons -->
-  <ellipse cx="40" cy="64" rx="12" ry="9" fill="url(#dkSteel)" stroke="#f43f5e" stroke-width="1.8"/>
-  <ellipse cx="88" cy="64" rx="12" ry="9" fill="url(#dkSteel)" stroke="#f43f5e" stroke-width="1.8"/>
-  <!-- Full Great Helm -->
-  <path d="M46 42 C46 24 82 24 82 42 L80 62 L48 62 Z" fill="url(#dkSteel)" stroke="#090612" stroke-width="2.8"/>
-  <path d="M52 46 H76 V52 H52 Z" fill="#090612"/>
-  <rect x="54" y="47.5" width="20" height="3" rx="1" fill="#fb7185"/>
+  <!-- Sweeping Tattered Crimson Cape -->
+  <path d="M58 92 L134 92 L152 168 L116 154 L96 168 L76 154 L40 168 Z" fill="url(#dkRed)" stroke="#090612" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Helmet Crimson Plume -->
+  <path d="M96 34 C112 8 144 18 146 52 C128 38 112 40 96 46 Z" fill="url(#dkRed)" stroke="#090612" stroke-width="3"/>
+  <!-- Armored Legs -->
+  <rect x="68" y="138" width="21" height="34" rx="5" fill="url(#dkMetal)" stroke="#090612" stroke-width="3.6"/>
+  <rect x="103" y="138" width="21" height="34" rx="5" fill="url(#dkMetal)" stroke="#090612" stroke-width="3.6"/>
+  <!-- Gothic Fluted Cuirass -->
+  <path d="M62 92 L130 92 L124 144 Q96 154 68 144 Z" fill="url(#dkMetal)" stroke="#090612" stroke-width="3.8"/>
+  <polygon points="96,98 110,118 96,138 82,118" fill="none" stroke="#f43f5e" stroke-width="2.8"/>
+  <!-- Spiked Pauldrons -->
+  <ellipse cx="58" cy="96" rx="18" ry="13" transform="rotate(-12 58 96)" fill="url(#dkMetal)" stroke="#f43f5e" stroke-width="2.6"/>
+  <ellipse cx="134" cy="96" rx="18" ry="13" transform="rotate(12 134 96)" fill="url(#dkMetal)" stroke="#f43f5e" stroke-width="2.6"/>
+  <!-- Engraved Great Helm -->
+  <path d="M68 62 C68 34 124 34 124 62 L120 92 L72 92 Z" fill="url(#dkMetal)" stroke="#090612" stroke-width="3.8"/>
+  <path d="M76 68 H116 V77 H76 Z" fill="#090612"/>
+  <rect x="80" y="70.5" width="32" height="4" rx="1.5" fill="#fb7185"/>
+  <path d="M96 36 V66" stroke="#94a3b8" stroke-width="2.4" stroke-opacity="0.5"/>
   <!-- Runic Tower Shield -->
-  <path d="M22 60 L44 60 L42 96 L33 106 L24 96 Z" fill="url(#dkSteel)" stroke="#e11d48" stroke-width="2.4"/>
-  <!-- Dark Halberd -->
-  <line x1="98" y1="18" x2="98" y2="112" stroke="#cbd5e1" stroke-width="3.2"/>
-  <path d="M98 20 L116 32 L98 48 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <path d="M30 88 L64 88 L61 144 L47 160 L33 144 Z" fill="url(#dkMetal)" stroke="#e11d48" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M47 98 V146 M38 114 H56" stroke="#f43f5e" stroke-width="2.6"/>
+  <!-- Wicked Crescent Dark Halberd -->
+  <line x1="150" y1="20" x2="150" y2="174" stroke="#cbd5e1" stroke-width="4.4"/>
+  <path d="M150 26 L180 48 L150 74 L158 50 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M150 32 L170 48" stroke="#f43f5e" stroke-width="2"/>
 </svg>

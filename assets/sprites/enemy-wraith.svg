@@ -1,31 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
   <defs>
-    <linearGradient id="wRobe" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6d28d9"/>
-      <stop offset="50%" stop-color="#2e1065"/>
-      <stop offset="100%" stop-color="#090612" stop-opacity="0.15"/>
+    <linearGradient id="wrCloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="48%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#090612" stop-opacity="0.1"/>
     </linearGradient>
-    <radialGradient id="wCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e879f9"/>
-      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.5"/>
+    <radialGradient id="wrAura" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#f0abfc" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#a855f7" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#581c87" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <!-- Spectral Halo Aura -->
-  <circle cx="64" cy="60" r="46" fill="url(#wCore)"/>
-  <!-- Floating Spectral Wisps -->
-  <circle cx="24" cy="48" r="5" fill="#d8b4fe" fill-opacity="0.75"/>
-  <circle cx="104" cy="42" r="4" fill="#38bdf8" fill-opacity="0.75"/>
-  <circle cx="98" cy="78" r="3.5" fill="#e879f9" fill-opacity="0.65"/>
-  <!-- Tattered Ghost Robe -->
-  <path d="M64 16 C40 20 26 44 26 70 L20 104 L36 92 L46 112 L64 96 L82 112 L92 92 L108 104 L102 70 C102 44 88 20 64 16 Z" fill="url(#wRobe)" stroke="#c084fc" stroke-width="2.2" stroke-linejoin="round"/>
-  <!-- Dark Void Inside Hood -->
-  <ellipse cx="64" cy="48" rx="18" ry="20" fill="#05020b" stroke="#7c3aed" stroke-width="2"/>
-  <!-- Twin Glowing Violet Eyes -->
-  <ellipse cx="56" cy="48" rx="4.5" ry="2.6" fill="#e879f9"/>
-  <ellipse cx="72" cy="48" rx="4.5" ry="2.6" fill="#e879f9"/>
-  <circle cx="56" cy="48" r="1.4" fill="#ffffff"/>
-  <circle cx="72" cy="48" r="1.4" fill="#ffffff"/>
-  <!-- Chest Rune Core -->
-  <polygon points="64,68 72,80 64,92 56,80" fill="#a855f7" stroke="#f5d0fe" stroke-width="1.8"/>
+  <circle cx="96" cy="92" r="76" fill="url(#wrAura)"/>
+  <!-- Orbiting Soul Lantern Wisps -->
+  <circle cx="32" cy="72" r="9" fill="#e879f9" fill-opacity="0.82"/>
+  <circle cx="32" cy="72" r="4" fill="#ffffff"/>
+  <circle cx="160" cy="64" r="7.5" fill="#38bdf8" fill-opacity="0.82"/>
+  <circle cx="160" cy="64" r="3.2" fill="#ffffff"/>
+  <circle cx="152" cy="122" r="5" fill="#c084fc" fill-opacity="0.7"/>
+  <!-- Outer Billowing Tattered Robes -->
+  <path d="M96 22 C58 28 38 66 36 106 L26 160 L54 140 L70 172 L96 146 L122 172 L138 140 L166 160 L156 106 C154 66 134 28 96 22 Z" fill="url(#wrCloth)" stroke="#c084fc" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Brass Mantle Clasp & Chain -->
+  <path d="M62 92 Q96 108 130 92" fill="none" stroke="#facc15" stroke-width="3.4"/>
+  <!-- Hood Void -->
+  <ellipse cx="96" cy="72" rx="28" ry="30" fill="#05020b" stroke="#a855f7" stroke-width="2.8"/>
+  <!-- Twin Glowing Amethyst Eyes -->
+  <path d="M74 70 Q84 62 92 72 Q84 78 74 70 Z" fill="#f0abfc"/>
+  <path d="M118 70 Q108 62 100 72 Q108 78 118 70 Z" fill="#f0abfc"/>
+  <circle cx="83" cy="71" r="2.6" fill="#ffffff"/>
+  <circle cx="109" cy="71" r="2.6" fill="#ffffff"/>
+  <!-- Floating Arcane Sigil Core -->
+  <circle cx="96" cy="122" r="16" fill="none" stroke="#f0abfc" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <polygon points="96,104 108,122 96,140 84,122" fill="#a855f7" stroke="#f5d0fe" stroke-width="2.4"/>
+  <circle cx="96" cy="122" r="4" fill="#ffffff"/>
 </svg>

@@ -1,43 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
   <defs>
-    <linearGradient id="oSkin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#65a30d"/>
-      <stop offset="60%" stop-color="#3f6212"/>
+    <linearGradient id="ocSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="55%" stop-color="#3f6212"/>
       <stop offset="100%" stop-color="#1a2e05"/>
     </linearGradient>
-    <linearGradient id="oIron" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#94a3b8"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+    <linearGradient id="ocSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
   </defs>
-  <!-- Heavy Legs -->
-  <rect x="40" y="92" width="19" height="22" rx="6" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="2.8"/>
-  <rect x="69" y="92" width="19" height="22" rx="6" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="2.8"/>
-  <!-- Broad Armored Torso -->
-  <path d="M32 58 L96 58 L92 98 Q64 106 36 98 Z" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="3"/>
-  <path d="M34 62 L94 62 L90 86 Q64 92 38 86 Z" fill="#451a03" stroke="#1c0d02" stroke-width="2.4"/>
-  <!-- Iron Cross Straps & Belt -->
-  <path d="M38 62 L88 86 M90 62 L40 86" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="64" cy="74" r="7" fill="url(#oIron)" stroke="#0f172a" stroke-width="2"/>
-  <!-- Spiked Pauldrons -->
-  <ellipse cx="34" cy="62" rx="14" ry="10" fill="url(#oIron)" stroke="#0f172a" stroke-width="2.6"/>
-  <ellipse cx="94" cy="62" rx="14" ry="10" fill="url(#oIron)" stroke="#0f172a" stroke-width="2.6"/>
-  <polygon points="24,56 18,44 30,52" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
-  <polygon points="104,56 110,44 98,52" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
-  <!-- Massive Orc Head -->
-  <rect x="42" y="28" width="44" height="36" rx="12" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="2.8"/>
-  <!-- War Paint Stripe -->
-  <path d="M44 40 H84" stroke="#dc2626" stroke-width="3.5" stroke-opacity="0.8"/>
-  <!-- Fierce Amber Eyes -->
-  <ellipse cx="53" cy="46" rx="4.5" ry="3.5" fill="#fb923c" stroke="#0f1a05" stroke-width="1.6"/>
-  <ellipse cx="75" cy="46" rx="4.5" ry="3.5" fill="#fb923c" stroke="#0f1a05" stroke-width="1.6"/>
-  <!-- Prominent Tusks -->
-  <polygon points="48,60 52,48 56,60" fill="#fefce8" stroke="#451a03" stroke-width="1.8"/>
-  <polygon points="72,60 76,48 80,60" fill="#fefce8" stroke="#451a03" stroke-width="1.8"/>
-  <!-- Huge Spiked Battle Club -->
-  <g transform="rotate(14 108 66)">
-    <rect x="101" y="26" width="14" height="54" rx="6" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>
-    <polygon points="101,34 94,30 101,40" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
-    <polygon points="115,44 122,40 115,50" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Heavy Boots & Muscular Legs -->
+  <rect x="58" y="140" width="28" height="34" rx="8" fill="url(#ocSkin)" stroke="#0f1a05" stroke-width="3.8"/>
+  <rect x="106" y="140" width="28" height="34" rx="8" fill="url(#ocSkin)" stroke="#0f1a05" stroke-width="3.8"/>
+  <rect x="56" y="156" width="32" height="18" rx="5" fill="#3f2718" stroke="#140d07" stroke-width="3"/>
+  <rect x="104" y="156" width="32" height="18" rx="5" fill="#3f2718" stroke="#140d07" stroke-width="3"/>
+  <!-- Massive Barrel Torso -->
+  <path d="M46 84 L146 84 L140 148 Q96 160 52 148 Z" fill="url(#ocSkin)" stroke="#0f1a05" stroke-width="4"/>
+  <!-- Leather Armor Harness & Skull Buckle -->
+  <path d="M50 92 L142 92 L136 130 Q96 138 56 130 Z" fill="#451a03" stroke="#1c0d02" stroke-width="3.2"/>
+  <path d="M54 92 L134 130 M138 92 L58 130" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="96" cy="112" r="11" fill="url(#ocSteel)" stroke="#0f172a" stroke-width="2.6"/>
+  <circle cx="96" cy="112" r="4" fill="#facc15"/>
+  <!-- Spiked Horned Pauldrons -->
+  <ellipse cx="48" cy="92" rx="22" ry="15" transform="rotate(-12 48 92)" fill="url(#ocSteel)" stroke="#0f172a" stroke-width="3.6"/>
+  <ellipse cx="144" cy="92" rx="22" ry="15" transform="rotate(12 144 92)" fill="url(#ocSteel)" stroke="#0f172a" stroke-width="3.6"/>
+  <polygon points="34,82 22,60 44,74" fill="#fefce8" stroke="#451a03" stroke-width="2.4"/>
+  <polygon points="158,82 170,60 148,74" fill="#fefce8" stroke="#451a03" stroke-width="2.4"/>
+  <!-- Head with War Paint & Fierce Eyes -->
+  <rect x="60" y="38" width="72" height="56" rx="18" fill="url(#ocSkin)" stroke="#0f1a05" stroke-width="3.8"/>
+  <path d="M64 56 H128" stroke="#dc2626" stroke-width="5.5" stroke-opacity="0.82"/>
+  <path d="M74 44 L80 56 M118 44 L112 56" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="79" cy="68" rx="7" ry="5" fill="#fb923c" stroke="#0f1a05" stroke-width="2.2"/>
+  <ellipse cx="113" cy="68" rx="7" ry="5" fill="#fb923c" stroke="#0f1a05" stroke-width="2.2"/>
+  <circle cx="79" cy="68" r="2.2" fill="#7c2d12"/>
+  <circle cx="113" cy="68" r="2.2" fill="#7c2d12"/>
+  <!-- Huge Curved Orc Tusks -->
+  <polygon points="70,92 76,72 82,92" fill="#fefce8" stroke="#451a03" stroke-width="2.6"/>
+  <polygon points="110,92 116,72 122,92" fill="#fefce8" stroke="#451a03" stroke-width="2.6"/>
+  <!-- Iron-Banded Spiked War-Maul -->
+  <g transform="rotate(14 162 96)">
+    <rect x="155" y="42" width="14" height="92" rx="5" fill="#78350f" stroke="#29150a" stroke-width="3"/>
+    <rect x="142" y="28" width="40" height="32" rx="6" fill="url(#ocSteel)" stroke="#0f172a" stroke-width="3.4"/>
+    <polygon points="142,38 130,44 142,50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="182,38 194,44 182,50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
   </g>
 </svg>

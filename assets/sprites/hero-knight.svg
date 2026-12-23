@@ -1,82 +1,217 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
-    <linearGradient id="hCape" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ef4444"/>
-      <stop offset="60%" stop-color="#b91c1c"/>
-      <stop offset="100%" stop-color="#7f1d1d"/>
+    <!-- Soft Warm Anime Gradients -->
+    <linearGradient id="hkHairMain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="32%" stop-color="#fde047"/>
+      <stop offset="72%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#c2410c"/>
     </linearGradient>
-    <linearGradient id="hHair" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="55%" stop-color="#facc15"/>
-      <stop offset="100%" stop-color="#d97706"/>
+    <linearGradient id="hkHairShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#9a3412"/>
     </linearGradient>
-    <linearGradient id="hArmor" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="45%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#1e3a8a"/>
+    <linearGradient id="hkSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff5ee"/>
+      <stop offset="70%" stop-color="#ffe4d6"/>
+      <stop offset="100%" stop-color="#fecaca"/>
     </linearGradient>
-    <linearGradient id="hGold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fef9c3"/>
-      <stop offset="50%" stop-color="#facc15"/>
-      <stop offset="100%" stop-color="#b45309"/>
+    <linearGradient id="hkEyeIris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="30%" stop-color="#1d4ed8"/>
+      <stop offset="68%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
     </linearGradient>
-    <linearGradient id="hSkin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff1e6"/>
-      <stop offset="100%" stop-color="#fed7aa"/>
+    <linearGradient id="hkCape" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="38%" stop-color="#e11d48"/>
+      <stop offset="85%" stop-color="#9f1239"/>
+      <stop offset="100%" stop-color="#4c0519"/>
     </linearGradient>
-    <linearGradient id="hEye" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0ea5e9"/>
-      <stop offset="60%" stop-color="#2563eb"/>
+    <linearGradient id="hkArmor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="35%" stop-color="#7dd3fc"/>
+      <stop offset="70%" stop-color="#2563eb"/>
       <stop offset="100%" stop-color="#1e1b4b"/>
     </linearGradient>
+    <linearGradient id="hkGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="48%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="hkRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <radialGradient id="hkBlush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#fda4af" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hkHalo" cx="50%" cy="45%" r="52%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <!-- Flowing Crimson Cape -->
-  <path d="M52 64 C32 66 18 82 14 104 C28 100 38 106 48 102 L58 76 Z" fill="url(#hCape)" stroke="#1e1326" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M48 70 C34 74 26 86 24 98" fill="none" stroke="#fca5a5" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- Back Twintail Hair -->
-  <path d="M46 44 C30 48 24 68 30 82 C38 78 44 66 48 54 Z" fill="url(#hHair)" stroke="#271a0d" stroke-width="2.4" stroke-linejoin="round"/>
-  <!-- Boots / Legs -->
-  <rect x="48" y="92" width="13" height="20" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2.4"/>
-  <rect x="65" y="92" width="13" height="20" rx="5" fill="#334155" stroke="#0f172a" stroke-width="2.4"/>
-  <rect x="47" y="102" width="16" height="10" rx="4" fill="url(#hGold)" stroke="#451a03" stroke-width="2"/>
-  <rect x="64" y="102" width="16" height="10" rx="4" fill="url(#hGold)" stroke="#451a03" stroke-width="2"/>
-  <!-- Armored Torso & Skirt -->
-  <path d="M44 68 L84 68 L90 94 Q64 102 38 94 Z" fill="url(#hArmor)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M44 68 L84 68 L80 86 Q64 90 48 86 Z" fill="#f8fafc" fill-opacity="0.18"/>
-  <!-- Gold Belt & Emblem -->
-  <rect x="44" y="81" width="40" height="6" rx="3" fill="url(#hGold)" stroke="#451a03" stroke-width="1.8"/>
-  <polygon points="64,78 69,84 64,90 59,84" fill="#38bdf8" stroke="#fef9c3" stroke-width="1.5"/>
-  <!-- Left Pauldron -->
-  <ellipse cx="45" cy="70" rx="11" ry="8" fill="url(#hArmor)" stroke="#0f172a" stroke-width="2.4"/>
-  <path d="M36 69 Q45 63 54 69" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Head / Face -->
-  <ellipse cx="64" cy="48" rx="23" ry="21" fill="url(#hSkin)" stroke="#2a1b2e" stroke-width="2.6"/>
-  <!-- Anime Hair Base & Bangs -->
-  <path d="M39 46 C38 22 90 22 89 46 C86 38 80 35 76 45 C72 34 65 34 61 46 C57 34 50 35 46 44 Z" fill="url(#hHair)" stroke="#271a0d" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- Hair Gloss Arc -->
-  <ellipse cx="59" cy="31" rx="10" ry="3.2" transform="rotate(-12 59 31)" fill="#ffffff" fill-opacity="0.65"/>
-  <!-- Winged Valkyrie Ribbon / Crown -->
-  <path d="M52 24 L57 12 L64 20 L71 12 L76 24 Z" fill="url(#hGold)" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="64" cy="20" r="3" fill="#38bdf8" stroke="#fef9c3" stroke-width="1.2"/>
-  <path d="M40 36 L26 24 L31 39 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M88 36 L102 24 L97 39 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-  <!-- Blue Ribbon Bow -->
-  <ellipse cx="44" cy="45" rx="7" ry="4" transform="rotate(-24 44 45)" fill="#38bdf8" stroke="#0f172a" stroke-width="1.8"/>
-  <!-- Expressive Anime Eyes (looking slightly right) -->
-  <ellipse cx="58" cy="52" rx="4.6" ry="5.6" fill="url(#hEye)" stroke="#0f172a" stroke-width="1.4"/>
-  <ellipse cx="74" cy="52" rx="4.6" ry="5.6" fill="url(#hEye)" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="56.5" cy="49.8" r="2" fill="#ffffff"/>
-  <circle cx="72.5" cy="49.8" r="2" fill="#ffffff"/>
-  <circle cx="59.8" cy="54.2" r="1" fill="#bae6fd"/>
-  <circle cx="75.8" cy="54.2" r="1" fill="#bae6fd"/>
-  <!-- Soft Blush & Determined Smile -->
-  <ellipse cx="52" cy="58.5" rx="4.2" ry="1.8" fill="#fb7185" fill-opacity="0.5"/>
-  <ellipse cx="80" cy="58.5" rx="4.2" ry="1.8" fill="#fb7185" fill-opacity="0.5"/>
-  <path d="M63 59.5 Q66.5 62.5 70 59.5" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="round"/>
-  <!-- Front Right Pauldron & Gauntlet -->
-  <ellipse cx="82" cy="70" rx="11" ry="8" fill="url(#hArmor)" stroke="#0f172a" stroke-width="2.4"/>
-  <path d="M73 69 Q82 63 91 69" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="88" cy="82" r="6.5" fill="url(#hGold)" stroke="#451a03" stroke-width="2"/>
-  <!-- Front Shield Emblem on off-hand side -->
-  <path d="M36 74 L48 74 L48 88 Q42 96 36 88 Z" fill="url(#hArmor)" stroke="url(#hGold)" stroke-width="2.2"/>
+
+  <!-- Soft Character Aura -->
+  <ellipse cx="128" cy="126" rx="92" ry="96" fill="url(#hkHalo)"/>
+
+  <!-- === BACK LAYER: Flowing Crimson Silk Cape with Gold Trim === -->
+  <path d="M100 142 C66 146 38 172 30 218 C48 208 66 218 82 212 C94 208 102 214 114 208 L122 152 Z" fill="url(#hkCape)" stroke="#3b1322" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M38 208 C54 202 68 208 82 204 C92 200 100 205 110 201" fill="none" stroke="url(#hkGold)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M96 154 C72 162 56 180 48 200" fill="none" stroke="#fda4af" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- === BACK LAYER: Lush Flowing Blonde Twintails === -->
+  <!-- Left Twintail -->
+  <path d="M84 96 C54 102 36 128 38 164 C40 182 52 192 58 186 C54 176 58 164 68 158 C60 174 68 190 76 186 C86 176 92 146 92 114 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M78 108 C58 118 50 140 50 162" fill="none" stroke="#fffbeb" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M84 128 C74 144 70 164 72 178" fill="none" stroke="#c2410c" stroke-opacity="0.35" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Right Twintail (slightly behind right shoulder) -->
+  <path d="M172 96 C202 102 220 128 218 164 C216 182 204 192 198 186 C202 176 198 164 188 158 C196 174 188 190 180 186 C170 176 164 146 164 114 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M178 108 C198 118 206 140 206 162" fill="none" stroke="#fffbeb" stroke-opacity="0.48" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- === CUTE LEGS & WINGED ANKLE BOOTS === -->
+  <!-- Thighs / White Knee-High Stockings -->
+  <rect x="102" y="192" width="19" height="24" rx="9" fill="#ffe4d6" stroke="#3b1b28" stroke-width="3.4"/>
+  <rect x="135" y="192" width="19" height="24" rx="9" fill="#ffe4d6" stroke="#3b1b28" stroke-width="3.4"/>
+  <path d="M101 200 H122 V214 H101 Z" fill="#f8fafc" stroke="#3b1b28" stroke-width="3"/>
+  <path d="M134 200 H155 V214 H134 Z" fill="#f8fafc" stroke="#3b1b28" stroke-width="3"/>
+  <!-- Armored Paladin Boots -->
+  <path d="M98 210 H124 L126 227 Q112 232 97 227 Z" fill="url(#hkArmor)" stroke="#1e1b4b" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M132 210 H158 L161 227 Q146 232 131 227 Z" fill="url(#hkArmor)" stroke="#1e1b4b" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- Golden Boot Cuffs & Tiny Wings -->
+  <rect x="97" y="209" width="28" height="6" rx="3" fill="url(#hkGold)" stroke="#78350f" stroke-width="2.2"/>
+  <rect x="131" y="209" width="28" height="6" rx="3" fill="url(#hkGold)" stroke="#78350f" stroke-width="2.2"/>
+  <path d="M98 214 L87 207 L92 219 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M158 214 L169 207 L164 219 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- === CHIBI PLEATED ARMORED SKIRT & FRILLS === -->
+  <!-- White Lace Petticoat Peek -->
+  <path d="M84 190 Q96 202 108 193 Q120 203 132 193 Q144 203 156 193 Q168 202 174 190 L166 178 L90 178 Z" fill="#ffffff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Sapphire Pleated Armored Battle Skirt -->
+  <path d="M96 164 L160 164 L175 190 Q128 202 81 190 Z" fill="url(#hkArmor)" stroke="#1e1b4b" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M110 166 L102 192 M128 166 V195 M146 166 L154 192" stroke="#1e3a8a" stroke-width="2.6" stroke-opacity="0.55" stroke-linecap="round"/>
+  <!-- Gold Skirt Hem Filigree -->
+  <path d="M84 186 Q128 197 172 186" fill="none" stroke="url(#hkGold)" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- === ADORABLE TORSO, BREASTPLATE & PUFFY SLEEVES === -->
+  <!-- Puffy White Sleeves -->
+  <ellipse cx="89" cy="155" rx="14" ry="12" fill="#f8fafc" stroke="#2b182e" stroke-width="3.2"/>
+  <ellipse cx="167" cy="155" rx="14" ry="12" fill="#f8fafc" stroke="#2b182e" stroke-width="3.2"/>
+  <!-- Armored Bodice -->
+  <path d="M99 138 L157 138 L159 167 Q128 175 97 167 Z" fill="url(#hkArmor)" stroke="#1e1b4b" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M104 140 L152 140 L149 156 Q128 160 107 156 Z" fill="#ffffff" fill-opacity="0.28"/>
+  <!-- Gold Waist Belt & Heart Buckle -->
+  <rect x="95" y="160" width="66" height="9" rx="4.5" fill="url(#hkGold)" stroke="#78350f" stroke-width="2.4"/>
+  <path d="M128 169 C121 163 119 156 124 155 C126 155 128 157 128 157 C128 157 130 155 132 155 C137 156 135 163 128 169 Z" fill="#fb7185" stroke="#fef9c3" stroke-width="2"/>
+  <!-- Neck Collar & Sapphire Brooch Ribbon -->
+  <path d="M110 134 L128 144 L146 134 L142 148 L128 154 L114 148 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="128,139 134,146 128,153 122,146" fill="#38bdf8" stroke="#fef08a" stroke-width="2"/>
+
+  <!-- Ornate Winged Pauldrons -->
+  <ellipse cx="90" cy="144" rx="16" ry="11" transform="rotate(-14 90 144)" fill="url(#hkArmor)" stroke="#1e1b4b" stroke-width="3.2"/>
+  <path d="M77 143 Q90 134 103 142" fill="none" stroke="url(#hkGold)" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="166" cy="144" rx="16" ry="11" transform="rotate(14 166 144)" fill="url(#hkArmor)" stroke="#1e1b4b" stroke-width="3.2"/>
+  <path d="M153 142 Q166 134 179 143" fill="none" stroke="url(#hkGold)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiny Cute Hands / Gauntlets -->
+  <circle cx="84" cy="169" r="8.5" fill="url(#hkGold)" stroke="#78350f" stroke-width="2.4"/>
+  <circle cx="172" cy="169" r="8.5" fill="url(#hkGold)" stroke="#78350f" stroke-width="2.4"/>
+
+  <!-- === OFF-HAND MINI ROYAL CREST SHIELD === -->
+  <path d="M64 150 L88 150 L87 174 Q76 189 65 174 Z" fill="url(#hkArmor)" stroke="url(#hkGold)" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M76 157 L81 166 L76 175 L71 166 Z" fill="#fef08a"/>
+
+  <!-- === HEAD: SOFT ROUNDED CHIBI ANIME FACE === -->
+  <path d="M78 96 C76 54 180 54 178 96 C178 124 156 140 128 140 C100 140 78 124 78 96 Z" fill="url(#hkSkin)" stroke="#4a2414" stroke-width="3.8" stroke-linejoin="round"/>
+
+  <!-- Soft Rosy Anime Blush Ovals -->
+  <ellipse cx="96" cy="116" rx="14" ry="7.5" fill="url(#hkBlush)"/>
+  <ellipse cx="160" cy="116" rx="14" ry="7.5" fill="url(#hkBlush)"/>
+  <path d="M90 116 L93 113 M97 117 L100 114" stroke="#fb7185" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  <path d="M156 114 L159 117 M163 113 L166 116" stroke="#fb7185" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- === HUGE SPARKLING JEWEL-LIKE MOE EYES === -->
+  <!-- Left Eye -->
+  <g transform="translate(106, 102)">
+    <ellipse cx="0" cy="1" rx="13.5" ry="15" fill="#ffffff" stroke="#3b1b28" stroke-width="2.4"/>
+    <ellipse cx="0.8" cy="2" rx="10.8" ry="12.8" fill="url(#hkEyeIris)"/>
+    <!-- Deep Pupil -->
+    <ellipse cx="0.8" cy="3" rx="5.2" ry="6.5" fill="#0f172a"/>
+    <!-- Bright Lower Crescent Glow -->
+    <path d="M-7 8 Q0.8 14 8.5 8 Q1 10.5 -7 8 Z" fill="#e0f2fe" fill-opacity="0.85"/>
+    <!-- Thick Cute Upper Eyelash with Outer Flick -->
+    <path d="M-15 -2 Q-4 -18 14 -10 Q4 -12 -12 0 Z" fill="#3b1b28"/>
+    <path d="M-14 -3 L-18 -7" stroke="#3b1b28" stroke-width="3" stroke-linecap="round"/>
+    <!-- Triple Sparkle Catchlights -->
+    <ellipse cx="-4.2" cy="-3.2" rx="4.2" ry="4.6" fill="#ffffff"/>
+    <circle cx="5.2" cy="5.5" r="2.2" fill="#ffffff" fill-opacity="0.92"/>
+    <circle cx="4.5" cy="-5" r="1.4" fill="#bae6fd"/>
+  </g>
+  <!-- Right Eye -->
+  <g transform="translate(150, 102)">
+    <ellipse cx="0" cy="1" rx="13.5" ry="15" fill="#ffffff" stroke="#3b1b28" stroke-width="2.4"/>
+    <ellipse cx="-0.8" cy="2" rx="10.8" ry="12.8" fill="url(#hkEyeIris)"/>
+    <ellipse cx="-0.8" cy="3" rx="5.2" ry="6.5" fill="#0f172a"/>
+    <path d="M-8.5 8 Q-0.8 14 7 8 Q-1 10.5 -8.5 8 Z" fill="#e0f2fe" fill-opacity="0.85"/>
+    <path d="M15 -2 Q4 -18 -14 -10 Q-4 -12 12 0 Z" fill="#3b1b28"/>
+    <path d="M14 -3 L18 -7" stroke="#3b1b28" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="-4.8" cy="-3.2" rx="4.2" ry="4.6" fill="#ffffff"/>
+    <circle cx="4.6" cy="5.5" r="2.2" fill="#ffffff" fill-opacity="0.92"/>
+    <circle cx="4.2" cy="-5" r="1.4" fill="#bae6fd"/>
+  </g>
+
+  <!-- Delicate Eyebrows -->
+  <path d="M92 80 Q105 74 116 79" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M140 79 Q151 74 164 80" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Tiny Cute Nose Dot -->
+  <circle cx="128" cy="113" r="1.5" fill="#e11d48" fill-opacity="0.32"/>
+  <!-- Adorable Happy Anime Smile (Cat-like hint + tiny pink tongue) -->
+  <path d="M119 122 Q128 132 137 122 Q128 126 119 122 Z" fill="#fda4af" stroke="#881337" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- === LUSH LAYERED HAIR TOP, SIDE LOCKS & BANGS === -->
+  <!-- Main Rounded Hair Crown -->
+  <path d="M71 96 C66 42 190 42 185 96 C178 72 158 58 128 58 C98 58 78 72 71 96 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Layered Overlapping Sculpted Bangs -->
+  <path d="M76 88 C78 66 96 58 108 62 C98 76 92 92 90 104 C82 96 76 94 76 88 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M100 60 C112 56 122 60 124 72 C122 86 116 96 112 99 C110 86 104 72 100 60 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 58 C134 56 144 62 142 74 C138 88 132 95 129 98 C126 86 124 72 120 58 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M138 60 C152 58 164 68 164 84 C162 94 156 100 152 102 C150 88 144 74 138 60 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M158 64 C174 66 184 82 182 102 C176 96 170 90 166 96 C164 82 162 72 158 64 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Cute Cheek-Framing Side Locks -->
+  <path d="M77 96 C70 112 72 134 80 144 C84 130 86 114 86 102 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M179 96 C186 112 184 134 176 144 C172 130 170 114 170 102 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Angel-Ring Glossy Hair Highlights -->
+  <path d="M90 66 Q106 58 118 64" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="4.8" stroke-linecap="round"/>
+  <path d="M136 63 Q150 58 164 66" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="4.8" stroke-linecap="round"/>
+  <!-- Signature Cute Ahoge (Cowlick Strand) -->
+  <path d="M126 48 C118 22 146 14 150 32 C142 26 132 32 132 48 Z" fill="url(#hkHairMain)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- === WINGED VALKYRIE TIARA & TWIN-TAIL RIBBON BOWS === -->
+  <!-- Left Ribbon Bow -->
+  <g transform="translate(82, 92) rotate(-22)">
+    <path d="M0 0 L-16 -10 Q-22 0 -16 10 Z" fill="url(#hkRibbon)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M0 0 L14 -8 Q18 0 14 8 Z" fill="url(#hkRibbon)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="5" fill="#facc15" stroke="#78350f" stroke-width="1.8"/>
+  </g>
+  <!-- Right Ribbon Bow -->
+  <g transform="translate(174, 92) rotate(22)">
+    <path d="M0 0 L16 -10 Q22 0 16 10 Z" fill="url(#hkRibbon)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M0 0 L-14 -8 Q-18 0 -14 8 Z" fill="url(#hkRibbon)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="5" fill="#facc15" stroke="#78350f" stroke-width="1.8"/>
+  </g>
+  <!-- Mini Gold Paladin Crown -->
+  <path d="M104 54 L112 34 L128 46 L144 34 L152 54 Q128 60 104 54 Z" fill="url(#hkGold)" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="128" cy="48" r="4.5" fill="#38bdf8" stroke="#fef9c3" stroke-width="1.8"/>
+  <circle cx="112" cy="34" r="2.8" fill="#fef08a"/>
+  <circle cx="144" cy="34" r="2.8" fill="#fef08a"/>
+  <!-- Cute Head Wings -->
+  <path d="M74 72 C52 58 38 60 32 70 C44 70 50 74 52 80 C60 76 66 78 72 82 Z" fill="#ffffff" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M182 72 C204 58 218 60 224 70 C212 70 206 74 204 80 C196 76 190 78 184 82 Z" fill="#ffffff" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Cute Sparkle Glints -->
+  <path d="M44 48 L47 56 L55 59 L47 62 L44 70 L41 62 L33 59 L41 56 Z" fill="#fef08a"/>
+  <path d="M210 56 L212 62 L218 64 L212 66 L210 72 L208 66 L202 64 L208 62 Z" fill="#7dd3fc"/>
 </svg>
