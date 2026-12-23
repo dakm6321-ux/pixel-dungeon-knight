@@ -2578,6 +2578,37 @@
       ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
     }
 
+    // External Character & Enemy Sprite Asset Loader (assets/sprites/*.svg)
+    const SPRITE_ASSETS = {};
+    const SPRITE_ASSET_PATHS = {
+      hero: './assets/sprites/hero-knight.svg',
+      slime: './assets/sprites/enemy-slime.svg',
+      goblin: './assets/sprites/enemy-goblin.svg',
+      skeleton: './assets/sprites/enemy-skeleton.svg',
+      orc: './assets/sprites/enemy-orc.svg',
+      wraith: './assets/sprites/enemy-wraith.svg',
+      golem: './assets/sprites/enemy-golem.svg',
+      knight: './assets/sprites/enemy-knight.svg',
+      dragon: './assets/sprites/enemy-dragon.svg',
+      overlord: './assets/sprites/enemy-overlord.svg'
+    };
+    if (typeof Image !== 'undefined') {
+      Object.entries(SPRITE_ASSET_PATHS).forEach(([key, url]) => {
+        const img = new Image();
+        img.src = url;
+        SPRITE_ASSETS[key] = img;
+      });
+    }
+    function isSpriteReady(key) {
+      const img = SPRITE_ASSETS[key];
+      return !!(img && img.complete && img.naturalWidth > 0);
+    }
+    function getHeroWeaponColor() {
+      const t = (game.equipped && game.equipped.weapon) ? (game.equipped.weapon.tier || 1) : 1;
+      const map = { 1: '#cbd5e1', 2: '#4ade80', 3: '#38bdf8', 4: '#c084fc', 5: '#facc15', 6: '#fb7185', 7: '#22d3ee' };
+      return map[t] || '#e0f2fe';
+    }
+
     // Draw 2D SD Moe Anime Knight (High-Detail Chibi Craftsmanship & Fluid Procedural Motion)
     function drawKnight(x, y, facing, frame, isHurt, hasShield, isBerserk) {
       ctx.save();
@@ -2619,6 +2650,116 @@
       ctx.beginPath();
       ctx.ellipse(0, 3, 19 * shadowScale, 5.5 * shadowScale, 0, 0, Math.PI * 2);
       ctx.fill();
+
+      // External Asset Sprite Fast-Path (assets/sprites/hero-knight.svg)
+      if (isSpriteReady('hero')) {
+        if (isMoving) {
+          for (let di = 0; di < 2; di++) {
+            const dp = ((frame * 0.9 + di * 0.5) % 1);
+            const dx = -10 - dp * 18;
+            const dy = 1 - Math.sin(dp * Math.PI) * 5;
+            ctx.fillStyle = `rgba(226, 232, 240, ${(1 - dp) * 0.35})`;
+            ctx.beginPath();
+            ctx.arc(dx, dy, 2.2 + (1 - dp) * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        if (isBerserk) {
+          const bPulse = 0.28 + Math.sin(frame * 0.45) * 0.14;
+          const bGrad = ctx.createRadialGradient(0, -28 + bob, 6, 0, -28 + bob, 38);
+          bGrad.addColorStop(0, `rgba(251, 146, 60, ${bPulse})`);
+          bGrad.addColorStop(0.6, `rgba(239, 68, 68, ${bPulse * 0.55})`);
+          bGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(0, -28 + bob, 38, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.save();
+        if (facing < 0) ctx.scale(-1, 1);
+        ctx.translate(0, bob);
+        ctx.scale(squashX, squashY);
+        if (isHurt && Math.floor(frame) % 2 === 0) {
+          ctx.filter = 'brightness(1.75) saturate(0.7)';
+        }
+        // Subtle run/attack lean
+        const lean = isAttacking ? 0.11 : (isMoving ? 0.06 : 0);
+        ctx.rotate(lean);
+        ctx.drawImage(SPRITE_ASSETS.hero, -31, -60, 62, 62);
+        ctx.filter = 'none';
+
+        // Dynamic Tier-Colored Runic Sword + 4-Hit Combo Swing Arc
+        const wepCol = getHeroWeaponColor();
+        ctx.save();
+        ctx.translate(14, -22);
+        let swAng = -0.35 + Math.sin(idleCycle) * 0.08;
+        if (isAttacking) {
+          if (comboStep === 0) swAng = -1.6 + easeOutCubic(slashProg) * 2.9;
+          else if (comboStep === 1) swAng = 1.4 - easeOutCubic(slashProg) * 2.8;
+          else if (comboStep === 2) { swAng = 0.08; ctx.translate(Math.sin(slashProg * Math.PI) * 16, 0); }
+          else swAng = -0.8 + slashProg * Math.PI * 2;
+        }
+        ctx.rotate(swAng);
+        // Hilt & Guard
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(-3, -2, 6, 12);
+        ctx.fillStyle = '#facc15';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-8, -4, 16, 4.5, 2);
+        ctx.fill();
+        ctx.stroke();
+        // Glowing Blade
+        ctx.fillStyle = wepCol;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-3.5, -4);
+        ctx.lineTo(-2.5, -34);
+        ctx.lineTo(0, -41);
+        ctx.lineTo(2.5, -34);
+        ctx.lineTo(3.5, -4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.fillRect(-0.8, -33, 1.6, 26);
+        ctx.restore();
+
+        // Combo Slash Ribbon VFX
+        if (isAttacking && slashProg > 0.14 && slashProg < 0.84) {
+          const arcAlpha = Math.sin(((slashProg - 0.14) / 0.70) * Math.PI) * 0.78;
+          ctx.save();
+          ctx.strokeStyle = wepCol;
+          ctx.globalAlpha = arcAlpha;
+          ctx.lineWidth = 6.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          if (comboStep === 1) ctx.arc(10, -24, 34, 0.9, -1.2, true);
+          else if (comboStep === 3) ctx.arc(4, -24, 36, 0, Math.PI * 1.85);
+          else ctx.arc(10, -24, 34, -1.3, 1.0, false);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Holy Shield Dome
+        if (hasShield) {
+          const sPulse = 0.48 + Math.sin(frame * 0.28) * 0.16;
+          ctx.save();
+          ctx.strokeStyle = `rgba(56, 189, 248, ${sPulse})`;
+          ctx.fillStyle = `rgba(56, 189, 248, ${sPulse * 0.18})`;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(0, -28 + bob, 32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        return;
+      }
 
       // Delicate Footstep Dust Puffs while Running
       if (isMoving) {
@@ -3602,6 +3743,73 @@
       const outline = '#090612';
       ctx.lineWidth = 2;
       ctx.strokeStyle = outline;
+
+      // External Asset Sprite Fast-Path (assets/sprites/enemy-*.svg)
+      const spriteKey = SPRITE_ASSET_PATHS[m.type] ? m.type : 'overlord';
+      if (isSpriteReady(spriteKey)) {
+        const baseSize = m.isBoss ? 86 : (m.type === 'slime' ? 44 : 52);
+        const wobble = 1 + Math.sin(m.frame * 0.26) * 0.04;
+        ctx.save();
+        ctx.translate(0, bob);
+        ctx.scale(wobble, 1 / wobble);
+        if (isHurt) {
+          ctx.filter = 'brightness(2.4) contrast(0.9)';
+        }
+        // Subtle tint ring for bosses so they pop vividly
+        if (m.isBoss) {
+          ctx.shadowColor = 'rgba(239, 68, 68, 0.72)';
+          ctx.shadowBlur = 14;
+        }
+        ctx.drawImage(SPRITE_ASSETS[spriteKey], -baseSize / 2, -baseSize + 6, baseSize, baseSize);
+        ctx.filter = 'none';
+        ctx.shadowBlur = 0;
+        ctx.restore();
+
+        // Vector Boss Crown (Zero Emoji)
+        if (m.isBoss) {
+          const crownY = -baseSize + 10;
+          ctx.fillStyle = '#facc15';
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-9, crownY + bob);
+          ctx.lineTo(-10, crownY - 9 + bob);
+          ctx.lineTo(-4, crownY - 4 + bob);
+          ctx.lineTo(0, crownY - 12 + bob);
+          ctx.lineTo(4, crownY - 4 + bob);
+          ctx.lineTo(10, crownY - 9 + bob);
+          ctx.lineTo(9, crownY + bob);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        // Enemy HP Bar
+        const barW = m.isBoss ? 54 : 30;
+        const barH = 4;
+        const hpPct = Math.max(0, m.hp / m.maxHp);
+        const barX = m.x - barW / 2;
+        const barY = m.y - (m.isBoss ? baseSize + 10 : baseSize + 2);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+        ctx.fillRect(barX - 1, barY - 1, barW + 2, barH + 2);
+        ctx.fillStyle = m.isBoss ? '#ef4444' : '#22c55e';
+        ctx.fillRect(barX, barY, barW * hpPct, barH);
+
+        if (m.name) {
+          ctx.save();
+          ctx.font = "bold 9px 'Noto Sans KR', sans-serif";
+          ctx.fillStyle = m.isBoss ? '#facc15' : '#cbd5e1';
+          ctx.textAlign = 'center';
+          ctx.shadowColor = '#000000';
+          ctx.shadowBlur = 3;
+          ctx.fillText(m.name, m.x, barY - 3);
+          ctx.restore();
+        }
+        return;
+      }
 
       if (m.type === 'slime') {
         const bodyColor = isHurt ? '#ffffff' : (m.isBoss ? (colors.bossBody || '#a855f7') : (colors.body || '#22c55e'));

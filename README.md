@@ -23,6 +23,17 @@ pixel-dungeon-knight/
         ├── bg-backdrop.svg
         ├── castle-silhouette.svg
         └── title-crest.svg
+    └── sprites/
+        ├── hero-knight.svg
+        ├── enemy-slime.svg
+        ├── enemy-goblin.svg
+        ├── enemy-skeleton.svg
+        ├── enemy-orc.svg
+        ├── enemy-wraith.svg
+        ├── enemy-golem.svg
+        ├── enemy-knight.svg
+        ├── enemy-dragon.svg
+        └── enemy-overlord.svg
 ```
 
 ---

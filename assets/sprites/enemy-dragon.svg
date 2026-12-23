@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="drScale" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="50%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="drWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+  </defs>
+  <!-- Sweeping Dragon Wings -->
+  <path d="M46 58 L8 22 L18 52 L28 48 L36 68 L48 68 Z" fill="url(#drWing)" stroke="#450a0a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M82 58 L120 22 L110 52 L100 48 L92 68 L80 68 Z" fill="url(#drWing)" stroke="#450a0a" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Curving Tail -->
+  <path d="M82 96 Q106 106 112 86 Q100 94 84 86 Z" fill="url(#drScale)" stroke="#450a0a" stroke-width="2.2"/>
+  <!-- Dragon Body -->
+  <ellipse cx="64" cy="78" rx="24" ry="26" fill="url(#drScale)" stroke="#450a0a" stroke-width="2.8"/>
+  <!-- Golden Belly Plates -->
+  <ellipse cx="64" cy="82" rx="14" ry="18" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+  <path d="M52 76 H76 M50 84 H78 M54 92 H74" stroke="#b45309" stroke-width="1.8"/>
+  <!-- Claws -->
+  <rect x="46" y="100" width="12" height="12" rx="4" fill="url(#drScale)" stroke="#450a0a" stroke-width="2.2"/>
+  <rect x="70" y="100" width="12" height="12" rx="4" fill="url(#drScale)" stroke="#450a0a" stroke-width="2.2"/>
+  <!-- Dragon Head -->
+  <ellipse cx="64" cy="44" rx="22" ry="18" fill="url(#drScale)" stroke="#450a0a" stroke-width="2.8"/>
+  <!-- Golden Horns -->
+  <path d="M48 32 L38 12 L56 26 Z" fill="#facc15" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M80 32 L90 12 L72 26 Z" fill="#facc15" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Glowing Amber Eyes -->
+  <ellipse cx="54" cy="44" rx="5" ry="4" fill="#fef08a" stroke="#450a0a" stroke-width="1.6"/>
+  <ellipse cx="74" cy="44" rx="5" ry="4" fill="#fef08a" stroke="#450a0a" stroke-width="1.6"/>
+  <rect x="53" y="41" width="2" height="6" rx="1" fill="#450a0a"/>
+  <rect x="73" y="41" width="2" height="6" rx="1" fill="#450a0a"/>
+</svg>

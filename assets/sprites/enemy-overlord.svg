@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="ovArmor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#090612"/>
+    </linearGradient>
+    <linearGradient id="ovGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="ovHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Dark Solar Halo -->
+  <circle cx="64" cy="36" r="34" fill="url(#ovHalo)"/>
+  <circle cx="64" cy="36" r="24" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Blazing Overlord Cape -->
+  <path d="M32 56 L96 56 L112 114 L82 102 L64 116 L46 102 L16 114 Z" fill="#991b1b" stroke="#090612" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Legs -->
+  <rect x="44" y="92" width="15" height="22" rx="4" fill="url(#ovArmor)" stroke="#090612" stroke-width="2.6"/>
+  <rect x="69" y="92" width="15" height="22" rx="4" fill="url(#ovArmor)" stroke="#090612" stroke-width="2.6"/>
+  <!-- Armored Torso -->
+  <path d="M36 58 L92 58 L86 96 Q64 104 42 96 Z" fill="url(#ovArmor)" stroke="url(#ovGold)" stroke-width="2.4"/>
+  <polygon points="64,66 74,78 64,90 54,78" fill="#ef4444" stroke="#fef08a" stroke-width="1.8"/>
+  <!-- Horned Shoulders -->
+  <ellipse cx="34" cy="60" rx="14" ry="10" fill="url(#ovArmor)" stroke="url(#ovGold)" stroke-width="2"/>
+  <ellipse cx="94" cy="60" rx="14" ry="10" fill="url(#ovArmor)" stroke="url(#ovGold)" stroke-width="2"/>
+  <!-- Demon Head -->
+  <rect x="45" y="26" width="38" height="34" rx="12" fill="#1e1b4b" stroke="url(#ovGold)" stroke-width="2.4"/>
+  <!-- Curved Overlord Horns -->
+  <path d="M48 30 Q26 10 34 4 Q42 18 54 26 Z" fill="url(#ovGold)" stroke="#451a03" stroke-width="2"/>
+  <path d="M80 30 Q102 10 94 4 Q86 18 74 26 Z" fill="url(#ovGold)" stroke="#451a03" stroke-width="2"/>
+  <!-- Blazing Crimson Eyes -->
+  <path d="M52 42 L62 46 L52 48 Z" fill="#ff3b5c"/>
+  <path d="M76 42 L66 46 L76 48 Z" fill="#ff3b5c"/>
+</svg>

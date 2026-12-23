@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="skBone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="skCloak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <!-- Tattered Crypt Cloak -->
+  <path d="M44 66 L84 66 L94 106 L78 98 L64 110 L50 98 L34 106 Z" fill="url(#skCloak)" stroke="#090612" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Ribcage -->
+  <rect x="52" y="70" width="24" height="22" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <path d="M50 74 H78 M51 80 H77 M52 86 H76" stroke="url(#skBone)" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Bony Legs -->
+  <rect x="52" y="94" width="7" height="18" rx="3" fill="url(#skBone)" stroke="#0f172a" stroke-width="2"/>
+  <rect x="69" y="94" width="7" height="18" rx="3" fill="url(#skBone)" stroke="#0f172a" stroke-width="2"/>
+  <!-- Skull -->
+  <path d="M44 46 C44 26 84 26 84 46 C84 56 78 62 74 64 L74 70 L54 70 L54 64 C50 62 44 56 44 46 Z" fill="url(#skBone)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Skull Crack -->
+  <path d="M70 30 L66 38 L70 42" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Glowing Cyan Soul Eye Sockets -->
+  <ellipse cx="55" cy="49" rx="6" ry="6.5" fill="#090612"/>
+  <ellipse cx="73" cy="49" rx="6" ry="6.5" fill="#090612"/>
+  <circle cx="55" cy="49" r="3" fill="#22d3ee"/>
+  <circle cx="73" cy="49" r="3" fill="#22d3ee"/>
+  <path d="M62 56 L66 56 L64 60 Z" fill="#090612"/>
+  <!-- Teeth -->
+  <path d="M58 64 V70 M64 64 V70 M70 64 V70" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Round Iron Buckler -->
+  <circle cx="38" cy="78" r="14" fill="#334155" stroke="#94a3b8" stroke-width="2.8"/>
+  <circle cx="38" cy="78" r="4.5" fill="#22d3ee" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Notched Sword -->
+  <path d="M90 74 L98 30 L103 34 L98 74 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="84" y="72" width="18" height="4.5" rx="2" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6"/>
+</svg>

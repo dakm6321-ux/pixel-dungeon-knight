@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="oSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#65a30d"/>
+      <stop offset="60%" stop-color="#3f6212"/>
+      <stop offset="100%" stop-color="#1a2e05"/>
+    </linearGradient>
+    <linearGradient id="oIron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <!-- Heavy Legs -->
+  <rect x="40" y="92" width="19" height="22" rx="6" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="2.8"/>
+  <rect x="69" y="92" width="19" height="22" rx="6" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="2.8"/>
+  <!-- Broad Armored Torso -->
+  <path d="M32 58 L96 58 L92 98 Q64 106 36 98 Z" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="3"/>
+  <path d="M34 62 L94 62 L90 86 Q64 92 38 86 Z" fill="#451a03" stroke="#1c0d02" stroke-width="2.4"/>
+  <!-- Iron Cross Straps & Belt -->
+  <path d="M38 62 L88 86 M90 62 L40 86" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="74" r="7" fill="url(#oIron)" stroke="#0f172a" stroke-width="2"/>
+  <!-- Spiked Pauldrons -->
+  <ellipse cx="34" cy="62" rx="14" ry="10" fill="url(#oIron)" stroke="#0f172a" stroke-width="2.6"/>
+  <ellipse cx="94" cy="62" rx="14" ry="10" fill="url(#oIron)" stroke="#0f172a" stroke-width="2.6"/>
+  <polygon points="24,56 18,44 30,52" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+  <polygon points="104,56 110,44 98,52" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Massive Orc Head -->
+  <rect x="42" y="28" width="44" height="36" rx="12" fill="url(#oSkin)" stroke="#0f1a05" stroke-width="2.8"/>
+  <!-- War Paint Stripe -->
+  <path d="M44 40 H84" stroke="#dc2626" stroke-width="3.5" stroke-opacity="0.8"/>
+  <!-- Fierce Amber Eyes -->
+  <ellipse cx="53" cy="46" rx="4.5" ry="3.5" fill="#fb923c" stroke="#0f1a05" stroke-width="1.6"/>
+  <ellipse cx="75" cy="46" rx="4.5" ry="3.5" fill="#fb923c" stroke="#0f1a05" stroke-width="1.6"/>
+  <!-- Prominent Tusks -->
+  <polygon points="48,60 52,48 56,60" fill="#fefce8" stroke="#451a03" stroke-width="1.8"/>
+  <polygon points="72,60 76,48 80,60" fill="#fefce8" stroke="#451a03" stroke-width="1.8"/>
+  <!-- Huge Spiked Battle Club -->
+  <g transform="rotate(14 108 66)">
+    <rect x="101" y="26" width="14" height="54" rx="6" fill="#475569" stroke="#0f172a" stroke-width="2.6"/>
+    <polygon points="101,34 94,30 101,40" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="115,44 122,40 115,50" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+  </g>
+</svg>

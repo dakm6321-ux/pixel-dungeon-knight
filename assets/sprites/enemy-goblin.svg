@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="65%" stop-color="#4d7c0f"/>
+      <stop offset="100%" stop-color="#1a2e05"/>
+    </linearGradient>
+    <linearGradient id="gHood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#29150a"/>
+    </linearGradient>
+    <linearGradient id="gBlade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+  <!-- Pointed Goblin Ears -->
+  <path d="M40 50 L16 40 L34 62 Z" fill="url(#gSkin)" stroke="#142105" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M88 50 L112 40 L94 62 Z" fill="url(#gSkin)" stroke="#142105" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Legs -->
+  <rect x="48" y="92" width="12" height="20" rx="5" fill="#3f2718" stroke="#140d07" stroke-width="2.4"/>
+  <rect x="68" y="92" width="12" height="20" rx="5" fill="#3f2718" stroke="#140d07" stroke-width="2.4"/>
+  <!-- Leather Tunic & Belt -->
+  <path d="M44 68 L84 68 L88 96 Q64 102 40 96 Z" fill="url(#gHood)" stroke="#140d07" stroke-width="2.6"/>
+  <rect x="42" y="83" width="44" height="6" rx="2" fill="#b45309" stroke="#29150a" stroke-width="1.8"/>
+  <rect x="59" y="82" width="10" height="8" rx="1.5" fill="#facc15" stroke="#451a03" stroke-width="1.4"/>
+  <!-- Head -->
+  <ellipse cx="64" cy="52" rx="23" ry="19" fill="url(#gSkin)" stroke="#142105" stroke-width="2.6"/>
+  <!-- Bandana / Hood Top -->
+  <path d="M40 46 Q64 20 88 46 Q64 38 40 46 Z" fill="#dc2626" stroke="#450a0a" stroke-width="2.4"/>
+  <!-- Fierce Glowing Eyes -->
+  <path d="M48 52 L60 55 L52 60 Z" fill="#fde047" stroke="#142105" stroke-width="1.5"/>
+  <path d="M80 52 L68 55 L76 60 Z" fill="#fde047" stroke="#142105" stroke-width="1.5"/>
+  <!-- Snarling Grin -->
+  <path d="M52 63 Q64 69 76 63" fill="none" stroke="#142105" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="56,64 59,68 62,64" fill="#fefce8"/>
+  <polygon points="66,64 69,68 72,64" fill="#fefce8"/>
+  <!-- Gleaming Jagged Dagger -->
+  <g transform="rotate(-18 96 72)">
+    <path d="M92 68 L104 34 L106 68 Z" fill="url(#gBlade)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="88" y="68" width="22" height="5" rx="2" fill="#f59e0b" stroke="#451a03" stroke-width="1.8"/>
+    <rect x="95" y="73" width="8" height="14" rx="2" fill="#78350f" stroke="#29150a" stroke-width="1.8"/>
+  </g>
+</svg>

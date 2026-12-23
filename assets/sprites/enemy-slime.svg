@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="sBody" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#bbf7d0"/>
+      <stop offset="45%" stop-color="#22c55e"/>
+      <stop offset="85%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </radialGradient>
+    <radialGradient id="sCore" cx="50%" cy="55%" r="38%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Main Jelly Dome -->
+  <path d="M18 96 C14 58 34 32 64 30 C94 32 114 58 110 96 C110 108 92 114 64 114 C36 114 18 108 18 96 Z" fill="url(#sBody)" stroke="#052e16" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Inner Core Glow -->
+  <ellipse cx="64" cy="78" rx="28" ry="20" fill="url(#sCore)"/>
+  <!-- Floating Inner Bubbles -->
+  <circle cx="42" cy="64" r="5" fill="#dcfce7" fill-opacity="0.45"/>
+  <circle cx="88" cy="68" r="4" fill="#dcfce7" fill-opacity="0.4"/>
+  <circle cx="76" cy="48" r="3" fill="#ffffff" fill-opacity="0.5"/>
+  <!-- Glossy Specular Highlight -->
+  <ellipse cx="45" cy="48" rx="14" ry="7" transform="rotate(-22 45 48)" fill="#ffffff" fill-opacity="0.55"/>
+  <circle cx="35" cy="58" r="3.2" fill="#ffffff" fill-opacity="0.65"/>
+  <!-- Tiny Cute Horns / Droplets -->
+  <path d="M64 30 Q68 18 76 22 Q70 28 70 32" fill="#4ade80" stroke="#052e16" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Expressive Mischievous Eyes -->
+  <ellipse cx="49" cy="78" rx="6" ry="7.5" fill="#052e16"/>
+  <ellipse cx="79" cy="78" rx="6" ry="7.5" fill="#052e16"/>
+  <circle cx="47" cy="75" r="2.5" fill="#ffffff"/>
+  <circle cx="77" cy="75" r="2.5" fill="#ffffff"/>
+  <circle cx="51" cy="81" r="1.1" fill="#86efac"/>
+  <circle cx="81" cy="81" r="1.1" fill="#86efac"/>
+  <!-- Cute Wobbly Mouth -->
+  <path d="M56 91 Q64 98 72 91" fill="none" stroke="#052e16" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="40" cy="86" rx="5.5" ry="2.6" fill="#4ade80" fill-opacity="0.8"/>
+  <ellipse cx="88" cy="86" rx="5.5" ry="2.6" fill="#4ade80" fill-opacity="0.8"/>
+</svg>
