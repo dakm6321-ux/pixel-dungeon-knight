@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150" width="180" height="150">
+  <defs>
+    <linearGradient id="rhHair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="32%" stop-color="#fde047"/>
+      <stop offset="72%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="rhSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff5ee"/>
+      <stop offset="72%" stop-color="#ffe4d6"/>
+      <stop offset="100%" stop-color="#fecaca"/>
+    </linearGradient>
+    <linearGradient id="rhIris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="28%" stop-color="#1d4ed8"/>
+      <stop offset="68%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="rhGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="48%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="rhBlush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.78"/>
+      <stop offset="65%" stop-color="#fda4af" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Cute Head Wings -->
+  <path d="M36 62 C14 46 2 50 -2 60 C10 60 16 64 18 70 C26 66 32 68 38 72 Z" transform="translate(8,0)" fill="#ffffff" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M144 62 C166 46 178 50 182 60 C170 60 164 64 162 70 C154 66 148 68 142 72 Z" transform="translate(-8,0)" fill="#ffffff" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Soft Rounded Chibi Face -->
+  <path d="M36 86 C34 40 146 40 144 86 C144 116 120 134 90 134 C60 134 36 116 36 86 Z" fill="url(#rhSkin)" stroke="#4a2414" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Rosy Anime Blush -->
+  <ellipse cx="56" cy="108" rx="15" ry="8" fill="url(#rhBlush)"/>
+  <ellipse cx="124" cy="108" rx="15" ry="8" fill="url(#rhBlush)"/>
+  <path d="M49 108 L52 105 M57 109 L60 106" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+  <path d="M120 106 L123 109 M128 105 L131 108" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+  <!-- Huge Sparkling Jewel-Like Anime Eyes -->
+  <g transform="translate(66, 92)">
+    <ellipse cx="0" cy="1" rx="14.5" ry="16" fill="#ffffff" stroke="#3b1b28" stroke-width="2.5"/>
+    <ellipse cx="1" cy="2" rx="11.6" ry="13.8" fill="url(#rhIris)"/>
+    <ellipse cx="1" cy="3" rx="5.5" ry="7" fill="#0f172a"/>
+    <path d="M-7.5 9 Q1 15 9.5 9 Q1 11.5 -7.5 9 Z" fill="#e0f2fe" fill-opacity="0.9"/>
+    <path d="M-16 -2 Q-4 -19 15 -11 Q4 -13 -13 0 Z" fill="#3b1b28"/>
+    <path d="M-15 -3 L-20 -8" stroke="#3b1b28" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="-4.5" cy="-3.5" rx="4.6" ry="5" fill="#ffffff"/>
+    <circle cx="5.6" cy="6" r="2.5" fill="#ffffff"/>
+    <circle cx="4.8" cy="-5.4" r="1.6" fill="#bae6fd"/>
+  </g>
+  <g transform="translate(114, 92)">
+    <ellipse cx="0" cy="1" rx="14.5" ry="16" fill="#ffffff" stroke="#3b1b28" stroke-width="2.5"/>
+    <ellipse cx="-1" cy="2" rx="11.6" ry="13.8" fill="url(#rhIris)"/>
+    <ellipse cx="-1" cy="3" rx="5.5" ry="7" fill="#0f172a"/>
+    <path d="M-9.5 9 Q-1 15 7.5 9 Q-1 11.5 -9.5 9 Z" fill="#e0f2fe" fill-opacity="0.9"/>
+    <path d="M16 -2 Q4 -19 -15 -11 Q-4 -13 13 0 Z" fill="#3b1b28"/>
+    <path d="M15 -3 L20 -8" stroke="#3b1b28" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="-5.2" cy="-3.5" rx="4.6" ry="5" fill="#ffffff"/>
+    <circle cx="4.8" cy="6" r="2.5" fill="#ffffff"/>
+    <circle cx="4.4" cy="-5.4" r="1.6" fill="#bae6fd"/>
+  </g>
+  <!-- Eyebrows, Tiny Nose & Happy Cat-Like Smile -->
+  <path d="M51 69 Q65 62 77 68" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M103 68 Q115 62 129 69" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="90" cy="105" r="1.6" fill="#e11d48" fill-opacity="0.35"/>
+  <path d="M80 114 Q90 125 100 114 Q90 119 80 114 Z" fill="#fda4af" stroke="#881337" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Main Rounded Hair Crown & Layered Sculpted Bangs -->
+  <path d="M29 86 C24 28 156 28 151 86 C144 60 122 46 90 46 C58 46 36 60 29 86 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M35 78 C37 56 56 46 68 50 C58 66 52 82 50 96 C42 88 35 84 35 78 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M60 48 C73 44 84 48 86 62 C84 76 78 88 73 91 C71 76 64 62 60 48 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M82 46 C96 44 106 50 104 64 C100 78 94 86 90 90 C88 76 86 62 82 46 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 48 C116 46 128 58 128 74 C126 86 120 92 115 94 C113 78 106 64 100 48 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M122 52 C138 54 148 72 146 94 C140 88 134 80 130 88 C128 72 126 62 122 52 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Cheek-Framing Side Locks -->
+  <path d="M35 86 C28 104 30 128 38 138 C44 124 46 106 46 94 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M145 86 C152 104 150 128 142 138 C136 124 134 106 134 94 Z" fill="url(#rhHair)" stroke="#4a2414" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Angel-Ring Glossy Hair Highlights -->
+  <path d="M48 54 Q66 46 79 52" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="5" stroke-linecap="round"/>
+  <path d="M98 51 Q114 46 128 54" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="5" stroke-linecap="round"/>
+  <!-- Mini Gold Paladin Crown -->
+  <path d="M64 42 L72 20 L90 34 L108 20 L116 42 Q90 48 64 42 Z" fill="url(#rhGold)" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="90" cy="36" r="5" fill="#38bdf8" stroke="#fef9c3" stroke-width="2"/>
+  <circle cx="72" cy="20" r="3" fill="#fef08a"/>
+  <circle cx="108" cy="20" r="3" fill="#fef08a"/>
+</svg>

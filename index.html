@@ -2603,6 +2603,28 @@
       const img = SPRITE_ASSETS[key];
       return !!(img && img.complete && img.naturalWidth > 0);
     }
+    // Articulated Multi-Part Hero Rig Assets (60fps Live2D-style skeletal animation)
+    const HERO_RIG = {};
+    const HERO_RIG_PATHS = {
+      cape: './assets/sprites/hero-rig/cape.svg',
+      twintail: './assets/sprites/hero-rig/twintail.svg',
+      leg: './assets/sprites/hero-rig/leg.svg',
+      torso: './assets/sprites/hero-rig/torso.svg',
+      head: './assets/sprites/hero-rig/head.svg',
+      ahoge: './assets/sprites/hero-rig/ahoge.svg',
+      shield: './assets/sprites/hero-rig/shield.svg'
+    };
+    if (typeof Image !== 'undefined') {
+      Object.entries(HERO_RIG_PATHS).forEach(([key, url]) => {
+        const img = new Image();
+        img.src = url;
+        HERO_RIG[key] = img;
+      });
+    }
+    function isHeroRigReady() {
+      return Object.keys(HERO_RIG_PATHS).every(k => HERO_RIG[k] && HERO_RIG[k].complete && HERO_RIG[k].naturalWidth > 0);
+    }
+
     function getHeroWeaponColor() {
       const t = (game.equipped && game.equipped.weapon) ? (game.equipped.weapon.tier || 1) : 1;
       const map = { 1: '#cbd5e1', 2: '#4ade80', 3: '#38bdf8', 4: '#c084fc', 5: '#facc15', 6: '#fb7185', 7: '#22d3ee' };
@@ -2651,8 +2673,21 @@
       ctx.ellipse(0, 3, 19 * shadowScale, 5.5 * shadowScale, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // External Asset Sprite Fast-Path (assets/sprites/hero-knight.svg)
-      if (isSpriteReady('hero')) {
+      // 60FPS Articulated Multi-Part Skeletal Rig Fast-Path (assets/sprites/hero-rig/*.svg)
+      if (isHeroRigReady()) {
+        const tSec = frame * 0.05;
+        const breathe = Math.sin(tSec * 2.8);
+        const hairLag = Math.sin(tSec * 2.8 - 0.85);
+        const capeWave = Math.sin(tSec * (isMoving ? 8.5 : 3.2) - 0.5);
+        const stride = Math.sin(runCycle);
+        const strideCos = Math.cos(runCycle);
+
+        // Smooth natural eye blink cycle (~every 3.4s)
+        const blinkPhase = (tSec % 3.4);
+        const blinkAmt = (blinkPhase > 3.12)
+          ? Math.sin(((blinkPhase - 3.12) / 0.28) * Math.PI)
+          : 0;
+
         if (isMoving) {
           for (let di = 0; di < 2; di++) {
             const dp = ((frame * 0.9 + di * 0.5) % 1);
@@ -2666,38 +2701,125 @@
         }
         if (isBerserk) {
           const bPulse = 0.28 + Math.sin(frame * 0.45) * 0.14;
-          const bGrad = ctx.createRadialGradient(0, -28 + bob, 6, 0, -28 + bob, 38);
+          const bGrad = ctx.createRadialGradient(0, -30 + bob, 6, 0, -30 + bob, 42);
           bGrad.addColorStop(0, `rgba(251, 146, 60, ${bPulse})`);
           bGrad.addColorStop(0.6, `rgba(239, 68, 68, ${bPulse * 0.55})`);
           bGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
           ctx.fillStyle = bGrad;
           ctx.beginPath();
-          ctx.arc(0, -28 + bob, 38, 0, Math.PI * 2);
+          ctx.arc(0, -30 + bob, 42, 0, Math.PI * 2);
           ctx.fill();
         }
+
         ctx.save();
         if (facing < 0) ctx.scale(-1, 1);
-        ctx.translate(0, bob);
-        ctx.scale(squashX, squashY);
         if (isHurt && Math.floor(frame) % 2 === 0) {
-          ctx.filter = 'brightness(1.75) saturate(0.7)';
+          ctx.filter = 'brightness(1.75) saturate(0.75)';
         }
-        // Subtle run/attack lean
-        const lean = isAttacking ? 0.11 : (isMoving ? 0.06 : 0);
-        ctx.rotate(lean);
-        ctx.drawImage(SPRITE_ASSETS.hero, -31, -60, 62, 62);
-        ctx.filter = 'none';
 
-        // Dynamic Tier-Colored Runic Sword + 4-Hit Combo Swing Arc
+        // Dynamic body lean (run/attack anticipation)
+        const lean = isAttacking
+          ? (slashProg < 0.2 ? -0.06 : 0.12 * Math.sin(Math.min(1, (slashProg - 0.2) / 0.55) * Math.PI))
+          : (isMoving ? 0.075 : breathe * 0.015);
+        ctx.translate(0, bob);
+        ctx.rotate(lean);
+
+        // --- 1. Flowing Silk Cape (delayed physics wave) ---
+        ctx.save();
+        ctx.translate(-8, -32);
+        ctx.rotate(0.06 + capeWave * (isMoving ? 0.22 : 0.08) + (isAttacking ? 0.24 : 0));
+        ctx.scale(isMoving ? 1.12 : 1.0, 1.0 + Math.abs(capeWave) * 0.06);
+        ctx.drawImage(HERO_RIG.cape, -28, -4, 38, 38);
+        ctx.restore();
+
+        // --- 2. Back Twintail (secondary spring swing) ---
+        ctx.save();
+        ctx.translate(-12, -37 + breathe * 1.1);
+        ctx.rotate(0.05 + hairLag * (isMoving ? 0.22 : 0.075) + (isAttacking ? 0.18 : 0));
+        ctx.drawImage(HERO_RIG.twintail, -22, -4, 30, 36);
+        ctx.restore();
+
+        // --- 3. Alternating Animated Legs ---
+        const backLegAng = isMoving ? -stride * 0.52 : -0.05;
+        const frontLegAng = isMoving ? stride * 0.52 : 0.05;
+        const backLegLift = isMoving ? Math.max(0, -strideCos) * 4.5 : 0;
+        const frontLegLift = isMoving ? Math.max(0, strideCos) * 4.5 : 0;
+        ctx.save();
+        ctx.translate(-5, -14 - backLegLift);
+        ctx.rotate(backLegAng);
+        ctx.drawImage(HERO_RIG.leg, -9, -2, 18, 18);
+        ctx.restore();
+        ctx.save();
+        ctx.translate(5, -14 - frontLegLift);
+        ctx.rotate(frontLegAng);
+        ctx.drawImage(HERO_RIG.leg, -9, -2, 18, 18);
+        ctx.restore();
+
+        // --- 4. Breathing Armored Torso & Pleated Skirt ---
+        ctx.save();
+        ctx.translate(0, -14);
+        ctx.scale(1.0 + breathe * 0.022, 1.0 - breathe * 0.025);
+        ctx.drawImage(HERO_RIG.torso, -22, -23, 44, 32);
+        ctx.restore();
+
+        // --- 5. Off-hand Mini Royal Shield (bobbing) ---
+        ctx.save();
+        ctx.translate(-16, -24 + breathe * 1.1 + (isAttacking ? -2 : 0));
+        ctx.rotate(isAttacking ? -0.22 : Math.sin(tSec * 2.2) * 0.05);
+        ctx.drawImage(HERO_RIG.shield, -9, -9, 18, 20);
+        ctx.restore();
+
+        // --- 6. Ultra-Moe Head + Blinking Eyelids + Bouncy Ahoge ---
+        ctx.save();
+        ctx.translate(0, -34 + breathe * 1.2);
+        ctx.rotate(isMoving ? Math.sin(runCycle * 0.5) * 0.04 : breathe * 0.025);
+        ctx.drawImage(HERO_RIG.head, -27, -41, 54, 45);
+
+        // Smooth Animated Blinking Eyelids directly over the jewel eyes
+        if (blinkAmt > 0.06) {
+          ctx.fillStyle = '#ffe4d6';
+          ctx.strokeStyle = '#3b1b28';
+          ctx.lineWidth = 1.6;
+          [-7.2, 7.2].forEach(ex => {
+            const lidH = 9.2 * blinkAmt;
+            ctx.beginPath();
+            ctx.ellipse(ex, -13.5 - (4.6 - lidH * 0.5), 4.6, lidH * 0.55 + 0.6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            if (blinkAmt > 0.72) {
+              ctx.beginPath();
+              ctx.moveTo(ex - 4.5, -13.2);
+              ctx.quadraticCurveTo(ex, -11.0, ex + 4.5, -13.2);
+              ctx.stroke();
+            }
+          });
+        }
+
+        // Bouncy Ahoge (Cowlick Strand) on top of head
+        ctx.save();
+        ctx.translate(0, -28);
+        ctx.rotate(Math.sin(tSec * 4.2 - 1.1) * (isMoving ? 0.28 : 0.12));
+        ctx.drawImage(HERO_RIG.ahoge, -6, -15, 16, 16);
+        ctx.restore();
+        ctx.restore();
+
+        // --- 7. Front Twintail (mirrored right side, independent bounce) ---
+        ctx.save();
+        ctx.translate(12, -37 + breathe * 1.1);
+        ctx.scale(-1, 1);
+        ctx.rotate(0.05 - hairLag * (isMoving ? 0.20 : 0.07) + (isAttacking ? 0.15 : 0));
+        ctx.drawImage(HERO_RIG.twintail, -22, -4, 30, 36);
+        ctx.restore();
+
+        // --- 8. Dynamic Tier-Colored Runic Greatsword + 4-Hit Combo Swing ---
         const wepCol = getHeroWeaponColor();
         ctx.save();
-        ctx.translate(14, -22);
-        let swAng = -0.35 + Math.sin(idleCycle) * 0.08;
+        ctx.translate(13, -22 + breathe * 0.8);
+        let swAng = -0.35 + Math.sin(idleCycle) * 0.09;
         if (isAttacking) {
-          if (comboStep === 0) swAng = -1.6 + easeOutCubic(slashProg) * 2.9;
-          else if (comboStep === 1) swAng = 1.4 - easeOutCubic(slashProg) * 2.8;
-          else if (comboStep === 2) { swAng = 0.08; ctx.translate(Math.sin(slashProg * Math.PI) * 16, 0); }
-          else swAng = -0.8 + slashProg * Math.PI * 2;
+          if (comboStep === 0) swAng = slashProg < 0.22 ? -1.85 : -1.85 + easeOutCubic((slashProg - 0.22) / 0.78) * 3.1;
+          else if (comboStep === 1) swAng = slashProg < 0.22 ? 1.55 : 1.55 - easeOutCubic((slashProg - 0.22) / 0.78) * 3.0;
+          else if (comboStep === 2) { swAng = 0.06; ctx.translate(Math.sin(slashProg * Math.PI) * 18, 0); }
+          else swAng = -0.9 + slashProg * Math.PI * 2;
         }
         ctx.rotate(swAng);
         // Hilt & Guard
@@ -2707,41 +2829,47 @@
         ctx.strokeStyle = '#451a03';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(-8, -4, 16, 4.5, 2);
+        ctx.roundRect(-8.5, -4, 17, 4.5, 2);
         ctx.fill();
         ctx.stroke();
-        // Glowing Blade
+        // Glowing Runic Blade
         ctx.fillStyle = wepCol;
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(-3.5, -4);
-        ctx.lineTo(-2.5, -34);
-        ctx.lineTo(0, -41);
-        ctx.lineTo(2.5, -34);
+        ctx.lineTo(-2.5, -36);
+        ctx.lineTo(0, -44);
+        ctx.lineTo(2.5, -36);
         ctx.lineTo(3.5, -4);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.fillRect(-0.8, -33, 1.6, 26);
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.fillRect(-0.8, -35, 1.6, 28);
         ctx.restore();
 
         // Combo Slash Ribbon VFX
-        if (isAttacking && slashProg > 0.14 && slashProg < 0.84) {
-          const arcAlpha = Math.sin(((slashProg - 0.14) / 0.70) * Math.PI) * 0.78;
+        if (isAttacking && slashProg > 0.16 && slashProg < 0.86) {
+          const arcAlpha = Math.sin(((slashProg - 0.16) / 0.70) * Math.PI) * 0.82;
           ctx.save();
           ctx.strokeStyle = wepCol;
           ctx.globalAlpha = arcAlpha;
-          ctx.lineWidth = 6.5;
+          ctx.lineWidth = 7;
           ctx.lineCap = 'round';
           ctx.beginPath();
-          if (comboStep === 1) ctx.arc(10, -24, 34, 0.9, -1.2, true);
-          else if (comboStep === 3) ctx.arc(4, -24, 36, 0, Math.PI * 1.85);
-          else ctx.arc(10, -24, 34, -1.3, 1.0, false);
+          if (comboStep === 1) ctx.arc(10, -24, 36, 0.9, -1.2, true);
+          else if (comboStep === 3) ctx.arc(4, -24, 38, 0, Math.PI * 1.85);
+          else ctx.arc(10, -24, 36, -1.35, 1.05, false);
+          ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.globalAlpha = arcAlpha * 0.7;
+          ctx.lineWidth = 2.6;
           ctx.stroke();
           ctx.restore();
         }
+
+        ctx.filter = 'none';
         ctx.restore();
 
         // Holy Shield Dome
@@ -2752,7 +2880,7 @@
           ctx.fillStyle = `rgba(56, 189, 248, ${sPulse * 0.18})`;
           ctx.lineWidth = 2.4;
           ctx.beginPath();
-          ctx.arc(0, -28 + bob, 32, 0, Math.PI * 2);
+          ctx.arc(0, -30 + bob, 34, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           ctx.restore();
@@ -3747,11 +3875,18 @@
       // External Asset Sprite Fast-Path (assets/sprites/enemy-*.svg)
       const spriteKey = SPRITE_ASSET_PATHS[m.type] ? m.type : 'overlord';
       if (isSpriteReady(spriteKey)) {
-        const baseSize = m.isBoss ? 86 : (m.type === 'slime' ? 44 : 52);
-        const wobble = 1 + Math.sin(m.frame * 0.26) * 0.04;
+        const baseSize = m.isBoss ? 90 : (m.type === 'slime' ? 48 : 56);
+        const isSlime = m.type === 'slime';
+        const isFlyer = (m.type === 'dragon' || m.type === 'wraith');
+        const mPhase = m.frame * (isSlime ? 0.34 : (isFlyer ? 0.20 : 0.26));
+        const hopY = isSlime ? -Math.abs(Math.sin(mPhase)) * 10 : (isFlyer ? Math.sin(mPhase) * 8 - 8 : bob * 1.15);
+        const stretchY = isSlime ? (1 + Math.abs(Math.sin(mPhase)) * 0.16 - 0.08) : (1 + Math.sin(mPhase) * 0.045);
+        const stretchX = (1 / stretchY) * (isHurt ? 1.12 : 1.0);
+        const tiltAng = isFlyer ? Math.sin(mPhase * 0.7) * 0.08 : (isSlime ? Math.sin(mPhase * 0.5) * 0.07 : Math.sin(mPhase * 0.8) * 0.045);
         ctx.save();
-        ctx.translate(0, bob);
-        ctx.scale(wobble, 1 / wobble);
+        ctx.translate(isFlyer ? Math.sin(mPhase * 0.5) * 4 : 0, hopY);
+        ctx.rotate(tiltAng);
+        ctx.scale(stretchX, stretchY);
         if (isHurt) {
           ctx.filter = 'brightness(2.4) contrast(0.9)';
         }

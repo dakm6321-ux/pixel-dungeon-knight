@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="rlArm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="rlGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Cute Thigh + White Knee-High Stocking -->
+  <rect x="20" y="6" width="22" height="24" rx="9" fill="#ffe4d6" stroke="#3b1b28" stroke-width="3.2"/>
+  <path d="M19 16 H43 V31 H19 Z" fill="#ffffff" stroke="#3b1b28" stroke-width="3"/>
+  <!-- Boot -->
+  <path d="M17 28 H45 L48 48 Q32 54 16 48 Z" fill="url(#rlArm)" stroke="#1e1b4b" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Gold Cuff & Tiny Wing -->
+  <rect x="16" y="27" width="31" height="7" rx="3.5" fill="url(#rlGold)" stroke="#78350f" stroke-width="2.2"/>
+  <path d="M17 32 L5 24 L11 38 Z" fill="#ffffff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

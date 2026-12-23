@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 56" width="60" height="56">
+  <defs>
+    <linearGradient id="raHair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="65%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 48 C10 16 46 6 52 28 C42 20 28 28 26 48 Z" fill="url(#raHair)" stroke="#4a2414" stroke-width="3.6" stroke-linejoin="round"/>
+</svg>
