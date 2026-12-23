@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" fill="none">
+  <defs>
+    <linearGradient id="logoGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="logoShield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f0a24"/>
+    </linearGradient>
+    <linearGradient id="logoWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="logoBlade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <!-- Crossed Hero Swords -->
+  <g opacity="0.95">
+    <path d="M52 24L188 112L180 120L46 30L52 24Z" fill="url(#logoBlade)" stroke="#1e293b" stroke-width="2"/>
+    <path d="M208 24L72 112L80 120L214 30L208 24Z" fill="url(#logoBlade)" stroke="#1e293b" stroke-width="2"/>
+    <rect x="64" y="102" width="22" height="6" rx="3" transform="rotate(-33 64 102)" fill="url(#logoGold)" stroke="#451a03" stroke-width="1.5"/>
+    <rect x="176" y="90" width="22" height="6" rx="3" transform="rotate(33 176 90)" fill="url(#logoGold)" stroke="#451a03" stroke-width="1.5"/>
+  </g>
+  <!-- Sweeping Guardian Wings -->
+  <path d="M98 66C70 46 36 42 18 52C34 58 42 66 44 74C28 70 18 76 12 84C32 82 48 86 58 96C46 96 38 102 34 110C58 108 82 98 102 82Z" fill="url(#logoWing)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M162 66C190 46 224 42 242 52C226 58 218 66 216 74C232 70 242 76 248 84C228 82 212 86 202 96C214 96 222 102 226 110C202 108 178 98 158 82Z" fill="url(#logoWing)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Royal Crown on Top -->
+  <path d="M108 26L115 10L130 22L145 10L152 26H108Z" fill="url(#logoGold)" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="130" cy="21" r="2.6" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+  <!-- Center Shield Frame -->
+  <path d="M130 28L166 42V72C166 98 148 115 130 124C112 115 94 98 94 72V42L130 28Z" fill="url(#logoShield)" stroke="url(#logoGold)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M130 35L159 46V71C159 93 145 107 130 116C115 107 101 93 101 71V46L130 35Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <!-- Cute Moe Knight Silhouette Portrait Inside Crest -->
+  <path d="M112 68C104 72 101 86 105 94C110 92 114 82 116 74Z" fill="#f59e0b" stroke="#2a1b2e" stroke-width="1.8"/>
+  <path d="M148 68C156 72 159 86 155 94C150 92 146 82 144 74Z" fill="#f59e0b" stroke="#2a1b2e" stroke-width="1.8"/>
+  <ellipse cx="111" cy="67" rx="5" ry="2.8" transform="rotate(-25 111 67)" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
+  <ellipse cx="149" cy="67" rx="5" ry="2.8" transform="rotate(25 149 67)" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
+  <ellipse cx="130" cy="76" rx="16" ry="15" fill="#ffece0" stroke="#2a1b2e" stroke-width="2"/>
+  <path d="M113 72C113 58 147 58 147 72L144 75C140 66 135 66 132 76C128 65 122 66 117 75Z" fill="#fde047" stroke="#2a1b2e" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="124" cy="64" rx="6" ry="2" transform="rotate(-14 124 64)" fill="rgba(255,255,255,0.65)"/>
+  <ellipse cx="123.5" cy="78" rx="3" ry="3.6" fill="#2563eb"/>
+  <ellipse cx="136.5" cy="78" rx="3" ry="3.6" fill="#2563eb"/>
+  <circle cx="122.4" cy="76.5" r="1.2" fill="#ffffff"/>
+  <circle cx="135.4" cy="76.5" r="1.2" fill="#ffffff"/>
+  <ellipse cx="119" cy="82.5" rx="2.8" ry="1.3" fill="rgba(251,113,133,0.55)"/>
+  <ellipse cx="141" cy="82.5" rx="2.8" ry="1.3" fill="rgba(251,113,133,0.55)"/>
+  <path d="M127.5 83.5Q130 86 132.5 83.5" stroke="#be123c" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Bottom Curved Gold Banner Ribbon -->
+  <path d="M44 124Q130 108 216 124L206 142Q130 128 54 142Z" fill="#1e1b4b" stroke="url(#logoGold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="130" y="132" text-anchor="middle" fill="#fde047" font-family="'Noto Sans KR', sans-serif" font-weight="900" font-size="11.5" letter-spacing="2.6">DUNGEON KNIGHT SD</text>
+  <path d="M46 42L48 48L54 50L48 52L46 58L44 52L38 50L44 48Z" fill="#fef08a"/>
+  <path d="M214 38L216 43L221 45L216 47L214 52L212 47L207 45L212 43Z" fill="#7dd3fc"/>
+</svg>

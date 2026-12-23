@@ -6,6 +6,27 @@ HTML5 Canvas & Web Audio API 기반으로 제작된 싱글 파일 브라우저 �
 
 ---
 
+## 📁 배포 폴더 구조 (에셋 분리 적용)
+GitHub Pages에 업로드할 때는 `index.html`과 `assets/` 폴더를 함께 올려야 UI 프레임과 타이틀 에셋이 정상적으로 표시됩니다.
+```
+pixel-dungeon-knight/
+├── index.html
+├── README.md
+└── assets/
+    ├── css/
+    │   └── theme.css
+    └── ui/
+        ├── panel-frame.svg
+        ├── tab-bar-bg.svg
+        ├── tab-active-glow.svg
+        ├── currency-pill.svg
+        ├── bg-backdrop.svg
+        ├── castle-silhouette.svg
+        └── title-crest.svg
+```
+
+---
+
 ## 🎮 주요 게임 시스템 및 최신 업데이트 내역 (2D SD Vector Edition)
 
    - **2D SD 벡터 파츠 애니메이션 & 커스텀 SVG UI (v4.0):** 픽셀 도트 그래픽을 부드러운 2.5등신 SD 벡터 캐릭터·몬스터(둥근 외곽선, 그라데이션, 표정, 관절 회전, 보스 왕관)와 컨셉 맞춤형 SVG 벡터 아이콘(이모지 전면 제거)으로 전면 개편. (Features & v3.0 Changelog)

@@ -8,167 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
-  <style>
-    @font-face {
-      font-family: 'DungGeunMo';
-      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-    }
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    html, body {
-      height: 100%;
-      height: 100dvh;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      overscroll-behavior: none;
-      -webkit-overflow-scrolling: touch;
-      background: radial-gradient(circle at 50% 0%, #1c1338 0%, #0a0714 55%, #05030a 100%);
-      color: #f1f5f9;
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-variant-numeric: tabular-nums;
-      -webkit-font-smoothing: antialiased;
-    }
-    /* Modern Glassmorphism Card (preserves .pixel-box class hook) */
-    .pixel-box {
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      background: linear-gradient(180deg, rgba(30, 24, 54, 0.88) 0%, rgba(17, 13, 33, 0.94) 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 8px 20px -8px rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    /* Sleek Tactile Gradient Button (preserves .pixel-btn class hook) */
-    .pixel-btn {
-      position: relative;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 4px 10px -2px rgba(0, 0, 0, 0.55);
-      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease, box-shadow 0.15s ease;
-    }
-    .pixel-btn:hover:not(:disabled) {
-      filter: brightness(1.1);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        0 6px 14px -2px rgba(0, 0, 0, 0.65);
-    }
-    .pixel-btn:active:not(:disabled) {
-      transform: scale(0.96) translateY(1px);
-      box-shadow:
-        inset 0 2px 4px rgba(0, 0, 0, 0.35),
-        0 1px 4px rgba(0, 0, 0, 0.5);
-    }
-    .pixel-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-      filter: grayscale(0.75);
-    }
-    /* Modern Tab Active State */
-    .pixel-tab-active {
-      background: linear-gradient(180deg, rgba(251, 191, 36, 0.16) 0%, rgba(251, 191, 36, 0.03) 100%) !important;
-      border-bottom-color: #fbbf24 !important;
-      color: #fde047 !important;
-      box-shadow: inset 0 -2px 0 #fbbf24, 0 -6px 18px -6px rgba(251, 191, 36, 0.4);
-    }
-    /* Sleek Rounded Scrollbars */
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(139, 92, 246, 0.35);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(167, 139, 250, 0.55);
-    }
-    /* Smooth Toast Animation */
-    @keyframes toastFade {
-      0% { opacity: 0; transform: translate(-50%, -10px) scale(0.94); }
-      14% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -8px) scale(0.95); }
-    }
-    .toast-anim {
-      animation: toastFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    /* Modern Tier Palette */
-    .tier-1 { color: #cbd5e1; border-color: rgba(148, 163, 184, 0.45); } /* 일반 */
-    .tier-2 { color: #4ade80; border-color: rgba(74, 222, 128, 0.55); } /* 고급 */
-    .tier-3 { color: #38bdf8; border-color: rgba(56, 189, 248, 0.6); } /* 희귀 */
-    .tier-4 { color: #c084fc; border-color: rgba(192, 132, 252, 0.65); } /* 영웅 */
-    .tier-5 { color: #facc15; border-color: rgba(250, 204, 21, 0.72); } /* 전설 */
-    .tier-6 { color: #fb7185; border-color: rgba(244, 63, 94, 0.75); } /* 신화 */
-    .tier-7 { color: #22d3ee; border-color: rgba(236, 72, 153, 0.85); animation: rainbowGlow 2s infinite alternate; } /* 초월 */
-
-    @keyframes rainbowGlow {
-      0% { text-shadow: 0 0 8px rgba(236, 72, 153, 0.85); }
-      50% { text-shadow: 0 0 12px rgba(56, 189, 248, 0.9); }
-      100% { text-shadow: 0 0 8px rgba(250, 204, 21, 0.85); }
-    }
-    #gameCanvas {
-      image-rendering: auto;
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-    .animate-float-slow {
-      animation: floatSlow 3s ease-in-out infinite;
-    }
-    @keyframes titleGlow {
-      0%, 100% { text-shadow: 0 2px 10px rgba(250, 204, 21, 0.35), 0 0 24px rgba(245, 158, 11, 0.25); }
-      50% { text-shadow: 0 2px 14px rgba(250, 204, 21, 0.65), 0 0 34px rgba(245, 158, 11, 0.45); }
-    }
-    .title-glow {
-      animation: titleGlow 3s ease-in-out infinite;
-    }
-    .hp-bar-shine {
-      position: relative;
-      overflow: hidden;
-    }
-    .hp-bar-shine::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 45%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0));
-      pointer-events: none;
-    }
-    @keyframes btnShimmer {
-      0% { transform: translateX(-120%) skewX(-18deg); }
-      55%, 100% { transform: translateX(220%) skewX(-18deg); }
-    }
-    .btn-shimmer::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 100%);
-      animation: btnShimmer 3.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes moteDrift {
-      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
-      50% { transform: translateY(-16px) translateX(6px); opacity: 0.85; }
-    }
-    .title-mote {
-      animation: moteDrift var(--dur, 4s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/css/theme.css">
 </head>
 <body class="h-full h-[100dvh] flex justify-center bg-[#07050d] text-slate-100 overflow-hidden">
 
@@ -194,13 +34,7 @@
         <span class="title-mote absolute top-[62%] left-[20%] w-1 h-1 rounded-full bg-purple-300" style="--dur:4.6s;--delay:1.2s"></span>
         <span class="title-mote absolute top-[58%] right-[22%] w-1 h-1 rounded-full bg-cyan-300" style="--dur:4.1s;--delay:2.0s"></span>
         <!-- Distant Fantasy Castle Silhouette -->
-        <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-44 opacity-35" viewBox="0 0 480 160" preserveAspectRatio="xMidYMax slice" fill="none">
-          <path d="M0 160V118L42 104L74 114L108 82L126 82L134 52L144 82L164 82L192 108L220 96L240 44L260 96L288 108L318 80L338 80L346 56L354 80L372 80L406 112L442 100L480 116V160H0Z" fill="#0d081d"/>
-          <path d="M0 160V132Q120 116 240 128T480 126V160H0Z" fill="#090514"/>
-          <rect x="236" y="72" width="8" height="14" rx="4" fill="#fbbf24" fill-opacity="0.45"/>
-          <rect x="131" y="92" width="6" height="10" rx="3" fill="#38bdf8" fill-opacity="0.4"/>
-          <rect x="343" y="90" width="6" height="10" rx="3" fill="#38bdf8" fill-opacity="0.4"/>
-        </svg>
+        <img src="./assets/ui/castle-silhouette.svg" alt="" aria-hidden="true" class="absolute bottom-0 left-0 w-full h-36 sm:h-44 opacity-40 pointer-events-none select-none">
       </div>
 
       <!-- Top Title Utility Bar -->
@@ -224,80 +58,7 @@
 
         <!-- Custom Winged Crest & Moe Knight Emblem Logo -->
         <div class="relative animate-float-slow mb-1">
-          <svg class="w-56 h-32 sm:w-64 sm:h-36 drop-shadow-[0_12px_24px_rgba(0,0,0,0.75)]" viewBox="0 0 260 150" fill="none">
-            <defs>
-              <linearGradient id="logoGold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fef9c3"/>
-                <stop offset="45%" stop-color="#facc15"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="logoShield" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2563eb"/>
-                <stop offset="55%" stop-color="#1e1b4b"/>
-                <stop offset="100%" stop-color="#0f0a24"/>
-              </linearGradient>
-              <linearGradient id="logoWing" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f8fafc"/>
-                <stop offset="65%" stop-color="#cbd5e1"/>
-                <stop offset="100%" stop-color="#94a3b8"/>
-              </linearGradient>
-              <linearGradient id="logoBlade" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#7dd3fc"/>
-                <stop offset="50%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#38bdf8"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Crossed Hero Swords -->
-            <g opacity="0.95">
-              <path d="M52 24L188 112L180 120L46 30L52 24Z" fill="url(#logoBlade)" stroke="#1e293b" stroke-width="2"/>
-              <path d="M208 24L72 112L80 120L214 30L208 24Z" fill="url(#logoBlade)" stroke="#1e293b" stroke-width="2"/>
-              <!-- Guards -->
-              <rect x="64" y="102" width="22" height="6" rx="3" transform="rotate(-33 64 102)" fill="url(#logoGold)" stroke="#451a03" stroke-width="1.5"/>
-              <rect x="176" y="90" width="22" height="6" rx="3" transform="rotate(33 176 90)" fill="url(#logoGold)" stroke="#451a03" stroke-width="1.5"/>
-            </g>
-
-            <!-- Sweeping Guardian Wings -->
-            <path d="M98 66C70 46 36 42 18 52C34 58 42 66 44 74C28 70 18 76 12 84C32 82 48 86 58 96C46 96 38 102 34 110C58 108 82 98 102 82Z" fill="url(#logoWing)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M162 66C190 46 224 42 242 52C226 58 218 66 216 74C232 70 242 76 248 84C228 82 212 86 202 96C214 96 222 102 226 110C202 108 178 98 158 82Z" fill="url(#logoWing)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
-
-            <!-- Royal Crown on Top -->
-            <path d="M108 26L115 10L130 22L145 10L152 26H108Z" fill="url(#logoGold)" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="130" cy="21" r="2.6" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
-
-            <!-- Center Shield Frame -->
-            <path d="M130 28L166 42V72C166 98 148 115 130 124C112 115 94 98 94 72V42L130 28Z" fill="url(#logoShield)" stroke="url(#logoGold)" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M130 35L159 46V71C159 93 145 107 130 116C115 107 101 93 101 71V46L130 35Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-
-            <!-- Cute Moe Knight Silhouette Portrait Inside Crest -->
-            <!-- Twintails -->
-            <path d="M112 68C104 72 101 86 105 94C110 92 114 82 116 74Z" fill="#f59e0b" stroke="#2a1b2e" stroke-width="1.8"/>
-            <path d="M148 68C156 72 159 86 155 94C150 92 146 82 144 74Z" fill="#f59e0b" stroke="#2a1b2e" stroke-width="1.8"/>
-            <!-- Blue Ribbons -->
-            <ellipse cx="111" cy="67" rx="5" ry="2.8" transform="rotate(-25 111 67)" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
-            <ellipse cx="149" cy="67" rx="5" ry="2.8" transform="rotate(25 149 67)" fill="#38bdf8" stroke="#0f172a" stroke-width="1.4"/>
-            <!-- Face -->
-            <ellipse cx="130" cy="76" rx="16" ry="15" fill="#ffece0" stroke="#2a1b2e" stroke-width="2"/>
-            <!-- Hair Bangs -->
-            <path d="M113 72C113 58 147 58 147 72L144 75C140 66 135 66 132 76C128 65 122 66 117 75Z" fill="#fde047" stroke="#2a1b2e" stroke-width="1.8" stroke-linejoin="round"/>
-            <ellipse cx="124" cy="64" rx="6" ry="2" transform="rotate(-14 124 64)" fill="rgba(255,255,255,0.65)"/>
-            <!-- Cute Eyes & Blush -->
-            <ellipse cx="123.5" cy="78" rx="3" ry="3.6" fill="#2563eb"/>
-            <ellipse cx="136.5" cy="78" rx="3" ry="3.6" fill="#2563eb"/>
-            <circle cx="122.4" cy="76.5" r="1.2" fill="#ffffff"/>
-            <circle cx="135.4" cy="76.5" r="1.2" fill="#ffffff"/>
-            <ellipse cx="119" cy="82.5" rx="2.8" ry="1.3" fill="rgba(251,113,133,0.55)"/>
-            <ellipse cx="141" cy="82.5" rx="2.8" ry="1.3" fill="rgba(251,113,133,0.55)"/>
-            <path d="M127.5 83.5Q130 86 132.5 83.5" stroke="#be123c" stroke-width="1.6" stroke-linecap="round"/>
-
-            <!-- Bottom Curved Gold Banner Ribbon -->
-            <path d="M44 124Q130 108 216 124L206 142Q130 128 54 142Z" fill="#1e1b4b" stroke="url(#logoGold)" stroke-width="2.4" stroke-linejoin="round"/>
-            <text x="130" y="132" text-anchor="middle" fill="#fde047" font-family="'Noto Sans KR', sans-serif" font-weight="900" font-size="11.5" letter-spacing="2.6">DUNGEON KNIGHT SD</text>
-
-            <!-- Sparkle Stars -->
-            <path d="M46 42L48 48L54 50L48 52L46 58L44 52L38 50L44 48Z" fill="#fef08a"/>
-            <path d="M214 38L216 43L221 45L216 47L214 52L212 47L207 45L212 43Z" fill="#7dd3fc"/>
-          </svg>
+          <img src="./assets/ui/title-crest.svg" alt="Dungeon Knight SD" class="w-56 h-32 sm:w-64 sm:h-36 drop-shadow-[0_12px_24px_rgba(0,0,0,0.75)] pointer-events-none select-none">
         </div>
 
         <!-- Metallic Gold Game Title -->
@@ -387,17 +148,17 @@
       <!-- Second Row: Currencies Display -->
       <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-xs">
         <!-- Gold -->
-        <div class="pixel-box px-2.5 py-1.5 flex items-center justify-between border-amber-400/20 bg-gradient-to-r from-amber-500/10 to-[#18132b]/90">
+        <div class="rpg-currency-pill px-3 py-1.5 flex items-center justify-between shadow-lg">
           <span class="text-amber-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#f59e0b" fill-opacity="0.25"/><path d="M12 7v10M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.5-2.5.5-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.8 2.5-1.7"/></svg> 골드</span>
           <span id="txtGold" class="font-extrabold text-amber-300 text-xs sm:text-sm">0</span>
         </div>
         <!-- Gems -->
-        <div class="pixel-box px-2.5 py-1.5 flex items-center justify-between border-cyan-400/20 bg-gradient-to-r from-cyan-500/10 to-[#18132b]/90">
+        <div class="rpg-currency-pill px-3 py-1.5 flex items-center justify-between shadow-lg">
           <span class="text-cyan-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="#38bdf8" fill-opacity="0.25"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg> 보석</span>
           <span id="txtGems" class="font-extrabold text-cyan-300 text-xs sm:text-sm">0</span>
         </div>
         <!-- Combat Power (CP) -->
-        <div class="pixel-box px-2.5 py-1.5 flex items-center justify-between border-rose-400/20 bg-gradient-to-r from-rose-500/10 to-[#18132b]/90">
+        <div class="rpg-currency-pill px-3 py-1.5 flex items-center justify-between shadow-lg">
           <span class="text-rose-400 font-bold flex items-center gap-1"><svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg> 전투력</span>
           <span id="txtCombatPower" class="font-extrabold text-rose-300 text-xs sm:text-sm">100</span>
         </div>
@@ -506,7 +267,7 @@
     <section class="flex-1 min-h-0 flex flex-col bg-gradient-to-b from-[#120d24] to-[#0b0816] border-t border-white/10 z-10 overflow-hidden">
       
       <!-- Tab Navigation Buttons (7 Columns with Relics & Pets) -->
-      <nav class="grid grid-cols-7 bg-[#0b0818]/95 backdrop-blur-md border-b border-white/10 text-xs font-bold shrink-0">
+      <nav class="grid grid-cols-7 rpg-tab-bar text-xs font-bold shrink-0">
         <button data-tab="stats" class="tab-btn py-1.5 sm:py-2 flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent hover:bg-[#201838] transition-colors pixel-tab-active">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" fill="currentColor"/><rect x="11" y="8" width="3" height="9" fill="currentColor"/><rect x="16" y="5" width="3" height="12" fill="currentColor"/></svg>
           <span class="text-[9px] sm:text-[10px]">스텟</span>
@@ -1375,8 +1136,8 @@
             <span class="text-purple-200">누적 환생 <b id="modalPrestigeCount" class="text-amber-200 font-mono">0회</b></span>
           </div>
           <div class="text-[10px] text-slate-300/90 bg-black/30 rounded-lg p-2 border border-white/10 leading-relaxed">
-            <div class="text-rose-300 font-bold">초기화: 현재 스테이지(1층), 골드, 기본 스탯 레벨</div>
-            <div class="text-emerald-300 font-bold">유지: 장비, 각성, 유물, 펫, 스킬, 보석, 업적, 최고 기록</div>
+            <div class="text-rose-300 font-bold">초기화: 스테이지 진행 단계(1층부터 재도전), 골드, 기본 스탯 레벨</div>
+            <div class="text-emerald-300 font-bold">유지: 장비, 각성, 유물, 펫, 스킬, 보석, 업적(역대 최고 기록)</div>
           </div>
           <button id="btnConfirmPrestige" class="pixel-btn w-full py-2.5 bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-slate-950 font-black text-xs">
             환생하기 (+0 별의 정수 획득)
@@ -1810,6 +1571,7 @@
       gems: 300,
       stage: 1,
       highestStage: 1,
+      allTimeHighestStage: 1,
       pendingStage: null,
       subStage: 1, // 1~10 (10 is boss)
       killCount: 0,
@@ -1992,6 +1754,7 @@
           game.equippedPet = (parsed.equippedPet && game.pets[parsed.equippedPet] && game.pets[parsed.equippedPet].level > 0) ? parsed.equippedPet : null;
           game.petGachaLevel = Math.max(1, Math.min(10, Number(parsed.petGachaLevel) || 1));
           game.petGachaExp = Math.max(0, Number(parsed.petGachaExp) || 0);
+          game.allTimeHighestStage = Math.max(1, Number(parsed.allTimeHighestStage) || 0, Number(parsed.highestStage) || 0, Number(game.highestStage) || 1);
         }
       } catch (err) {
         console.warn('LocalStorage load failed:', err);
@@ -2241,7 +2004,9 @@
       game.prestige.essence = (game.prestige.essence || 0) + reward;
       game.prestige.totalEssence = (game.prestige.totalEssence || 0) + reward;
 
+      game.allTimeHighestStage = Math.max(game.allTimeHighestStage || 1, game.highestStage || 1, game.stage || 1);
       game.stage = 1;
+      game.highestStage = 1;
       game.killCount = 0;
       game.pendingStage = null;
       game.gold = 500 + (Math.max(0, Number(u.startGold) || 0) * 50000);
@@ -4600,6 +4365,7 @@
           game.gems += firstClearGems;
           if (game.highestStage < MAX_GAME_STAGE) {
             game.highestStage++;
+            game.allTimeHighestStage = Math.max(game.allTimeHighestStage || 1, game.highestStage);
           }
           if (game.stage >= MAX_GAME_STAGE) {
             displayToast(` STAGE 5000 최종 정점 정복! [COMING SOON: 차기 대규모 차원 업데이트 준비 중]`);
@@ -5249,148 +5015,275 @@
       const stgInfo = getStageInfo(game.stage);
       const biome = getBiomeTheme(stgInfo.regionId);
       const t = hero.frame * 0.15;
-
-      // 1. Atmospheric Sky / Backdrop Gradient
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, 160);
-      skyGrad.addColorStop(0, biome.skyTop);
-      skyGrad.addColorStop(1, biome.skyBot);
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, canvas.width, 160);
-
+      const w = canvas.width;
+      const horizonY = 160;
       const wrapMod = (v, m) => ((v % m) + m) % m;
 
-      // 2. Biome-Specific Midground Silhouettes & Architecture (Parallax Scrolling)
+      // 1. Rich Multi-Stop Atmospheric Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, biome.skyTop);
+      skyGrad.addColorStop(0.62, biome.skyBot);
+      skyGrad.addColorStop(1, biome.wall || biome.skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, horizonY);
+
+      // Distant Celestial Halo (Moon / Sun / Mana Core)
+      const orbX = w * 0.72 - wrapMod(bgScrollX * 0.04, 180) * 0.25;
+      const orbY = 48;
+      const halo = ctx.createRadialGradient(orbX, orbY, 4, orbX, orbY, 72);
+      halo.addColorStop(0, (biome.accent || '#fde68a') + '66');
+      halo.addColorStop(0.35, (biome.accent || '#fde68a') + '22');
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(orbX, orbY, 72, 0, Math.PI * 2); ctx.fill();
+
+      // Subtle Diagonal God Rays
+      ctx.save();
+      ctx.globalAlpha = 0.06;
+      ctx.fillStyle = biome.accent || '#fef08a';
+      for (let i = 0; i < 3; i++) {
+        const rx = wrapMod(i * 190 + 40 - bgScrollX * 0.06, w + 220) - 110;
+        ctx.beginPath();
+        ctx.moveTo(rx, 0); ctx.lineTo(rx + 42, 0);
+        ctx.lineTo(rx - 30, horizonY); ctx.lineTo(rx - 86, horizonY);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 2. Far & Mid Parallax Architecture / Scenery
       if (biome.kind === 'cosmic' || biome.kind === 'holy') {
-        const starOff = bgScrollX * 0.12;
-        for (let i = 0; i < 24; i++) {
-          const sx = wrapMod(i * 73 + 19 - starOff, canvas.width);
-          const sy = ((i * 41 + 11) % 135);
-          const tw = 0.35 + Math.abs(Math.sin(t * 0.8 + i)) * 0.65;
-          ctx.fillStyle = `rgba(255, 255, 255, ${tw})`;
-          ctx.fillRect(sx, sy, (i % 4 === 0) ? 2 : 1, (i % 4 === 0) ? 2 : 1);
+        const starOff = bgScrollX * 0.10;
+        for (let i = 0; i < 28; i++) {
+          const sx = wrapMod(i * 71 + 23 - starOff, w);
+          const sy = (i * 37 + 13) % 128;
+          const tw = 0.28 + Math.abs(Math.sin(t * 0.9 + i * 1.3)) * 0.72;
+          ctx.fillStyle = `rgba(255,255,255,${tw})`;
+          const sz = (i % 5 === 0) ? 2.4 : 1.2;
+          ctx.fillRect(sx - sz * 0.5, sy - 0.5, sz, 1);
+          if (i % 5 === 0) ctx.fillRect(sx - 0.5, sy - sz * 0.5, 1, sz);
         }
-        const pillarOff = bgScrollX * 0.35;
-        ctx.fillStyle = biome.wall;
-        [55, 165, 315, 425].forEach((basePx, idx) => {
-          const px = wrapMod(basePx - pillarOff, canvas.width + 40) - 20;
-          const h = 70 + (idx % 2) * 25;
-          ctx.fillRect(px - 10, 160 - h, 20, h);
-          ctx.fillStyle = biome.accent;
-          ctx.fillRect(px - 8, 160 - h, 16, 2);
-          ctx.fillStyle = biome.wall;
-        });
+        const colPeriod = 140;
+        const colOff = wrapMod(bgScrollX * 0.36, colPeriod);
+        for (let slot = -1; slot < Math.ceil(w / colPeriod) + 2; slot++) {
+          const px = slot * colPeriod - colOff + 50;
+          const h = (slot % 2 === 0) ? 112 : 86;
+          const topY = horizonY - h;
+          const colGrad = ctx.createLinearGradient(px - 14, 0, px + 14, 0);
+          colGrad.addColorStop(0, '#0f172a');
+          colGrad.addColorStop(0.35, biome.wall || '#334155');
+          colGrad.addColorStop(0.7, (biome.accent || '#facc15') + '55');
+          colGrad.addColorStop(1, '#090612');
+          ctx.fillStyle = colGrad;
+          ctx.fillRect(px - 13, topY, 26, h);
+          ctx.fillStyle = biome.accent || '#fde047';
+          ctx.globalAlpha = 0.65;
+          ctx.fillRect(px - 17, topY - 4, 34, 5);
+          ctx.fillRect(px - 16, horizonY - 5, 32, 5);
+          ctx.globalAlpha = 1;
+        }
       } else if (biome.kind === 'forest') {
-        const hillOff = wrapMod(bgScrollX * 0.30, 60);
-        ctx.fillStyle = biome.wall;
-        for (let hx = -60 - hillOff; hx < canvas.width + 60; hx += 60) {
+        const mtOff = wrapMod(bgScrollX * 0.14, 240);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        for (let x = -240 - mtOff; x <= w + 240; x += 120) {
+          ctx.lineTo(x + 60, 74);
+          ctx.lineTo(x + 120, 128);
+        }
+        ctx.lineTo(w, horizonY);
+        ctx.closePath();
+        ctx.fill();
+
+        const hillOff = wrapMod(bgScrollX * 0.28, 120);
+        const hGrad = ctx.createLinearGradient(0, 108, 0, horizonY);
+        hGrad.addColorStop(0, biome.wall || '#163a2e');
+        hGrad.addColorStop(1, '#0a1914');
+        ctx.fillStyle = hGrad;
+        for (let hx = -120 - hillOff; hx < w + 120; hx += 120) {
           ctx.beginPath();
-          ctx.arc(hx + 30, 160, 42, Math.PI, 0);
+          ctx.arc(hx + 60, horizonY + 12, 68, Math.PI, 0);
           ctx.fill();
         }
-        const treeOff = wrapMod(bgScrollX * 0.55, 160);
-        for (let px = 80 - treeOff; px < canvas.width + 80; px += 160) {
-          ctx.fillStyle = '#1b3d32';
-          ctx.fillRect(px - 12, 85, 24, 75);
-          ctx.fillStyle = '#22c55e';
-          ctx.fillRect(px - 12, 85, 24, 4);
+
+        const treePeriod = 150;
+        const treeOff = wrapMod(bgScrollX * 0.52, treePeriod);
+        for (let slot = -1; slot < Math.ceil(w / treePeriod) + 2; slot++) {
+          const px = slot * treePeriod - treeOff + 70;
+          const trGrad = ctx.createLinearGradient(px - 9, 0, px + 9, 0);
+          trGrad.addColorStop(0, '#1f1612');
+          trGrad.addColorStop(0.5, '#3b2820');
+          trGrad.addColorStop(1, '#18100d');
+          ctx.fillStyle = trGrad;
+          ctx.beginPath();
+          ctx.moveTo(px - 10, horizonY);
+          ctx.quadraticCurveTo(px - 6, 122, px - 5, 92);
+          ctx.lineTo(px + 5, 92);
+          ctx.quadraticCurveTo(px + 6, 122, px + 10, horizonY);
+          ctx.closePath();
+          ctx.fill();
+          const puffs = [[-16, 86, 18], [16, 84, 17], [0, 74, 24], [-8, 66, 16], [10, 68, 15]];
+          puffs.forEach(([ox, oy, r], idx) => {
+            ctx.fillStyle = idx < 2 ? '#113026' : (idx === 2 ? '#1b4d3c' : '#2d7a5c');
+            ctx.beginPath(); ctx.arc(px + ox, oy, r, 0, Math.PI * 2); ctx.fill();
+          });
         }
       } else {
-        ctx.fillStyle = biome.wall;
-        ctx.fillRect(0, 0, canvas.width, 160);
-        ctx.fillStyle = biome.brick;
-        const brickOff = wrapMod(bgScrollX * 0.50, 50);
-        for (let y = 10; y < 150; y += 20) {
-          const rowShift = (y % 40 === 0) ? 0 : 25;
-          for (let x = -75 + rowShift - brickOff; x < canvas.width + 50; x += 50) {
-            ctx.fillRect(x, y, 46, 16);
+        const archPeriod = 128;
+        const archOff = wrapMod(bgScrollX * 0.34, archPeriod);
+        const wallGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+        wallGrad.addColorStop(0, '#0c0816');
+        wallGrad.addColorStop(0.55, biome.wall || '#1e1633');
+        wallGrad.addColorStop(1, '#120c20');
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 0, w, horizonY);
+
+        for (let slot = -1; slot < Math.ceil(w / archPeriod) + 2; slot++) {
+          const ax = slot * archPeriod - archOff + 64;
+          const alcGrad = ctx.createLinearGradient(0, 32, 0, horizonY);
+          alcGrad.addColorStop(0, 'rgba(0,0,0,0.62)');
+          alcGrad.addColorStop(1, 'rgba(0,0,0,0.18)');
+          ctx.fillStyle = alcGrad;
+          ctx.beginPath();
+          ctx.moveTo(ax - 34, horizonY);
+          ctx.lineTo(ax - 34, 72);
+          ctx.quadraticCurveTo(ax - 34, 34, ax, 24);
+          ctx.quadraticCurveTo(ax + 34, 34, ax + 34, 72);
+          ctx.lineTo(ax + 34, horizonY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          const pGrad = ctx.createLinearGradient(ax + 52, 0, ax + 76, 0);
+          pGrad.addColorStop(0, 'rgba(0,0,0,0.55)');
+          pGrad.addColorStop(0.4, biome.brick || '#2f244d');
+          pGrad.addColorStop(1, 'rgba(0,0,0,0.65)');
+          ctx.fillStyle = pGrad;
+          ctx.fillRect(ax + 52, 0, 24, horizonY);
+          ctx.fillStyle = 'rgba(255,255,255,0.09)';
+          ctx.fillRect(ax + 50, 42, 28, 3);
+        }
+
+        const brickOff = wrapMod(bgScrollX * 0.48, 56);
+        ctx.fillStyle = 'rgba(255,255,255,0.025)';
+        for (let y = 18; y < horizonY - 10; y += 22) {
+          const shift = ((y / 22) % 2 === 0) ? 0 : 28;
+          for (let x = -56 + shift - brickOff; x < w + 56; x += 56) {
+            ctx.fillRect(x, y, 50, 1);
           }
         }
       }
 
-      // 3. Torches / Glowing Crystals (Mid-Near Parallax)
+      // 3. Flickering Iron Wall Sconces / Floating Crystals with Volumetric Glow
       const torchPeriod = 160;
       const torchOff = wrapMod(bgScrollX * 0.70, torchPeriod);
-      for (let slot = 0; slot < 4; slot++) {
+      for (let slot = 0; slot < Math.ceil(w / torchPeriod) + 2; slot++) {
         const tx = 80 + slot * torchPeriod - torchOff;
-        if (tx < -50 || tx > canvas.width + 50) continue;
+        if (tx < -70 || tx > w + 70) continue;
         if (biome.kind === 'ice' || biome.kind === 'cosmic') {
-          const hover = Math.sin(t + slot * 1.7) * 3;
-          ctx.fillStyle = biome.accent;
-          ctx.fillRect(tx - 3, 56 + hover, 6, 14);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(tx - 1, 59 + hover, 2, 8);
-          ctx.fillStyle = biome.kind === 'ice' ? 'rgba(56, 189, 248, 0.08)' : 'rgba(192, 132, 252, 0.09)';
+          const hover = Math.sin(t * 1.4 + slot * 1.7) * 4;
+          const cy = 66 + hover;
+          const glow = ctx.createRadialGradient(tx, cy, 2, tx, cy, 42);
+          glow.addColorStop(0, (biome.accent || '#38bdf8') + '66');
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(tx, cy, 42, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = biome.accent || '#38bdf8';
           ctx.beginPath();
-          ctx.arc(tx, 63 + hover, 36, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(tx, cy - 11); ctx.lineTo(tx + 6, cy); ctx.lineTo(tx, cy + 12); ctx.lineTo(tx - 6, cy);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.beginPath();
+          ctx.moveTo(tx, cy - 11); ctx.lineTo(tx - 2, cy); ctx.lineTo(tx, cy + 12); ctx.lineTo(tx - 6, cy);
+          ctx.closePath(); ctx.fill();
         } else {
-          ctx.fillStyle = '#78350f';
-          ctx.fillRect(tx - 2, 70, 4, 12);
-          const flameOffset = Math.sin(hero.frame * 0.4 + slot * 2.1) * 2;
-          ctx.fillStyle = biome.accent;
-          ctx.fillRect(tx - 4, 60 + flameOffset, 8, 10);
-          ctx.fillStyle = '#fef08a';
-          ctx.fillRect(tx - 2, 62 + flameOffset, 4, 6);
-          ctx.fillStyle = 'rgba(251, 191, 36, 0.06)';
+          const flick = 0.88 + Math.sin(t * 9 + slot * 3.1) * 0.12;
+          const glow = ctx.createRadialGradient(tx, 68, 3, tx, 68, 56 * flick);
+          glow.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
+          glow.addColorStop(0.45, 'rgba(249, 115, 22, 0.14)');
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(tx, 68, 56 * flick, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = '#1f2937';
+          ctx.fillRect(tx - 2, 76, 4, 18);
           ctx.beginPath();
-          ctx.arc(tx, 65, 38, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(tx - 7, 72); ctx.lineTo(tx + 7, 72); ctx.lineTo(tx + 4, 78); ctx.lineTo(tx - 4, 78);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.moveTo(tx - 5, 72);
+          ctx.quadraticCurveTo(tx - 4, 62, tx + Math.sin(t * 14 + slot) * 2, 54);
+          ctx.quadraticCurveTo(tx + 4, 62, tx + 5, 72);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(tx - 2.5, 72);
+          ctx.quadraticCurveTo(tx, 62, tx + Math.sin(t * 16 + slot) * 1.2, 60);
+          ctx.quadraticCurveTo(tx + 2.5, 62, tx + 2.5, 72);
+          ctx.closePath(); ctx.fill();
         }
       }
 
-      // 4. Perspective Floor & Biome Ground Details (1:1 Ground Scroll Speed)
-      ctx.fillStyle = biome.floorTop;
-      ctx.fillRect(0, 160, canvas.width, canvas.height - 160);
-      ctx.fillStyle = biome.floorLine;
-      ctx.fillRect(0, 160, canvas.width, 3);
+      // 4. Layered Horizon Mist / Fog Transition
+      const mist = ctx.createLinearGradient(0, horizonY - 26, 0, horizonY + 8);
+      mist.addColorStop(0, 'rgba(0,0,0,0)');
+      mist.addColorStop(1, 'rgba(15, 11, 28, 0.72)');
+      ctx.fillStyle = mist;
+      ctx.fillRect(0, horizonY - 26, w, 34);
 
-      const floorOff = wrapMod(bgScrollX, 40);
-      for (let fx = -floorOff; fx < canvas.width + 40; fx += 40) {
-        if (fx >= 0 && fx <= canvas.width) {
-          ctx.fillRect(fx, 163, 1, canvas.height - 163);
+      // 5. Perspective Flagstone Ground Floor
+      const gGrad = ctx.createLinearGradient(0, horizonY, 0, canvas.height);
+      gGrad.addColorStop(0, biome.ground || '#211938');
+      gGrad.addColorStop(0.55, biome.groundDark || '#140f24');
+      gGrad.addColorStop(1, '#080610');
+      ctx.fillStyle = gGrad;
+      ctx.fillRect(0, horizonY, w, canvas.height - horizonY);
+
+      const rimGrad = ctx.createLinearGradient(0, horizonY, 0, horizonY + 6);
+      rimGrad.addColorStop(0, (biome.accent || '#fbbf24') + '44');
+      rimGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rimGrad;
+      ctx.fillRect(0, horizonY, w, 6);
+
+      const tileW = 48;
+      const gOff = wrapMod(bgScrollX, tileW);
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.38)';
+      ctx.lineWidth = 1.2;
+      for (let row = 0; row < 3; row++) {
+        const y0 = horizonY + row * 22;
+        const rowShift = (row % 2) * (tileW * 0.5);
+        ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(w, y0); ctx.stroke();
+        for (let x = -tileW - gOff + rowShift; x < w + tileW; x += tileW) {
+          ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x - 6, y0 + 22); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.035)';
+          ctx.fillRect(x + 3, y0 + 2, tileW - 10, 2);
         }
       }
-      for (let fy = 185; fy < canvas.height; fy += 25) {
-        ctx.fillRect(0, fy, canvas.width, 1);
-      }
-      // Subtle horizon glow for atmospheric depth
-      const horizonGrad = ctx.createLinearGradient(0, 146, 0, 178);
-      horizonGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      horizonGrad.addColorStop(0.5, 'rgba(139, 92, 246, 0.14)');
-      horizonGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = horizonGrad;
-      ctx.fillRect(0, 146, canvas.width, 32);
 
-      // 5. Drifting Ambient Atmospheric Motes
-      if (ambientParticles.length < 18) {
-        ambientParticles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * 175,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: biome.kind === 'volcano' ? -0.45 : (biome.kind === 'ice' ? 0.45 : -0.15),
-          size: Math.random() < 0.3 ? 2 : 1,
-          phase: Math.random() * Math.PI * 2,
-        });
+      // 6. Floating Atmospheric Embers / Dust Motes
+      ctx.save();
+      for (let i = 0; i < 16; i++) {
+        const mx = wrapMod(i * 97 - bgScrollX * 0.25 - t * 10, w);
+        const my = wrapMod(i * 53 - t * (10 + (i % 3) * 5), horizonY + 30);
+        const alpha = 0.2 + Math.abs(Math.sin(t * 2 + i)) * 0.45;
+        ctx.fillStyle = biome.accent || '#fde68a';
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(mx, my, (i % 3 === 0) ? 1.8 : 1.0, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ambientParticles.forEach(ap => {
-        ap.x += ap.vx;
-        ap.y += ap.vy;
-        ap.phase += 0.06;
-        if (ap.y < 0) ap.y = 175;
-        if (ap.y > 175) ap.y = 0;
-        if (ap.x < 0) ap.x = canvas.width;
-        if (ap.x > canvas.width) ap.x = 0;
-        ctx.save();
-        ctx.globalAlpha = 0.35 + Math.abs(Math.sin(ap.phase)) * 0.45;
-        ctx.fillStyle = biome.mote;
-        ctx.fillRect(Math.floor(ap.x), Math.floor(ap.y), ap.size, ap.size);
-        ctx.restore();
-      });
+      ctx.restore();
+
+      // 7. Subtle Edge Vignette for Cinematic Depth
+      const vig = ctx.createRadialGradient(w * 0.5, canvas.height * 0.48, w * 0.22, w * 0.5, canvas.height * 0.5, w * 0.68);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(5,3,12,0.52)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, canvas.height);
     }
-
-    /* ============================================================
-     * UI RENDERING & TAB HANDLERS
-     * ============================================================ */
     let currentBulk = 1;
 
     function updateUI() {
@@ -7073,7 +6966,7 @@
       const gachaCurrent = totalGacha % 10;
 
       // 3. 스테이지 진입 및 돌파 (5 -> 10 -> 15... 1000 무한 진보, 미수령 누적)
-      const highestStage = game.highestStage || 1;
+      const highestStage = Math.max(game.highestStage || 1, game.allTimeHighestStage || 1);
       const claimedStageMilestone = qp.stageMilestoneClaimed || 0;
       const stageUnclaimed = Math.max(0, Math.floor((highestStage - claimedStageMilestone) / 5));
       const nextTargetStage = Math.min(MAX_GAME_STAGE, claimedStageMilestone + 5);
