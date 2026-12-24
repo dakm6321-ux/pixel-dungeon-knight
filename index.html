@@ -34,7 +34,8 @@
         <span class="title-mote absolute top-[62%] left-[20%] w-1 h-1 rounded-full bg-purple-300" style="--dur:4.6s;--delay:1.2s"></span>
         <span class="title-mote absolute top-[58%] right-[22%] w-1 h-1 rounded-full bg-cyan-300" style="--dur:4.1s;--delay:2.0s"></span>
         <!-- Distant Fantasy Castle Silhouette -->
-        <img src="./assets/ui/castle-silhouette.svg" alt="" aria-hidden="true" class="absolute bottom-0 left-0 w-full h-36 sm:h-44 opacity-40 pointer-events-none select-none">
+        <img src="./assets/bg/title-keyvisual.webp" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#070510]/65 via-transparent to-[#070510]/85 pointer-events-none"></div>
       </div>
 
       <!-- Top Title Utility Bar -->
@@ -58,7 +59,7 @@
 
         <!-- Custom Winged Crest & Moe Knight Emblem Logo -->
         <div class="relative animate-float-slow mb-1">
-          <img src="./assets/ui/title-crest.svg" alt="Dungeon Knight SD" class="w-56 h-32 sm:w-64 sm:h-36 drop-shadow-[0_12px_24px_rgba(0,0,0,0.75)] pointer-events-none select-none">
+          <img src="./assets/ui/title-logo.webp" alt="Pixel Dungeon Knight" class="w-64 sm:w-72 h-auto drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] pointer-events-none select-none">
         </div>
 
         <!-- Metallic Gold Game Title -->
@@ -101,7 +102,7 @@
 
       <!-- Bottom Shimmer Play CTA -->
       <div class="relative z-10 flex flex-col items-center gap-2.5 w-full max-w-xs mx-auto pb-2">
-        <button id="btnStartGame" class="pixel-btn btn-shimmer overflow-hidden w-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-black text-sm sm:text-base py-3.5 rounded-xl shadow-[0_10px_28px_-6px_rgba(250,204,21,0.55)]">
+        <button id="btnStartGame" class="rpg-btn-gold w-full max-w-[270px] h-[74px] flex items-center justify-center text-[#fef9c3] font-black text-base sm:text-lg tracking-wide cursor-pointer">
           <span class="relative z-10 inline-flex items-center justify-center gap-1.5 tracking-wide"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> 모험 시작하기</span>
         </button>
         <button id="btnResetFromMain" class="text-[11px] text-slate-400 hover:text-rose-400 transition-colors underline underline-offset-2 pt-0.5">
@@ -2581,16 +2582,20 @@
     // External Character & Enemy Sprite Asset Loader (assets/sprites/*.svg)
     const SPRITE_ASSETS = {};
     const SPRITE_ASSET_PATHS = {
-      hero: './assets/sprites/hero-knight.svg',
-      slime: './assets/sprites/enemy-slime.svg',
-      goblin: './assets/sprites/enemy-goblin.svg',
-      skeleton: './assets/sprites/enemy-skeleton.svg',
-      orc: './assets/sprites/enemy-orc.svg',
-      wraith: './assets/sprites/enemy-wraith.svg',
-      golem: './assets/sprites/enemy-golem.svg',
-      knight: './assets/sprites/enemy-knight.svg',
-      dragon: './assets/sprites/enemy-dragon.svg',
-      overlord: './assets/sprites/enemy-overlord.svg'
+      hero: './assets/sprites/hero-idle.webp',
+      heroIdle: './assets/sprites/hero-idle.webp',
+      heroRun: './assets/sprites/hero-run.webp',
+      heroAttack: './assets/sprites/hero-attack.webp',
+      slime: './assets/sprites/enemy-slime.webp',
+      goblin: './assets/sprites/enemy-goblin.webp',
+      skeleton: './assets/sprites/enemy-skeleton.webp',
+      orc: './assets/sprites/enemy-orc.webp',
+      wraith: './assets/sprites/enemy-wraith.webp',
+      golem: './assets/sprites/enemy-golem.webp',
+      knight: './assets/sprites/enemy-knight.webp',
+      dragon: './assets/sprites/enemy-dragon.webp',
+      overlord: './assets/sprites/enemy-overlord.webp',
+      bgDungeon: './assets/bg/dungeon-hall.webp'
     };
     if (typeof Image !== 'undefined') {
       Object.entries(SPRITE_ASSET_PATHS).forEach(([key, url]) => {
@@ -2674,6 +2679,89 @@
       ctx.fill();
 
       // 60FPS Articulated Multi-Part Skeletal Rig Fast-Path (assets/sprites/hero-rig/*.svg)
+      // Commercial-Grade HD Anime WebP Hero Fast-Path (Idle / Run / Attack)
+      if (isSpriteReady('heroIdle')) {
+        const tSec = frame * 0.05;
+        const breathe = Math.sin(tSec * 2.8);
+        let activeKey = 'heroIdle';
+        if (isAttacking && isSpriteReady('heroAttack')) activeKey = 'heroAttack';
+        else if (isMoving && isSpriteReady('heroRun')) activeKey = 'heroRun';
+        const heroImg = SPRITE_ASSETS[activeKey];
+
+        if (isMoving) {
+          for (let di = 0; di < 2; di++) {
+            const dp = ((frame * 0.9 + di * 0.5) % 1);
+            const dx = -14 - dp * 20;
+            const dy = 1 - Math.sin(dp * Math.PI) * 5;
+            ctx.fillStyle = `rgba(226, 232, 240, ${(1 - dp) * 0.4})`;
+            ctx.beginPath();
+            ctx.arc(dx, dy, 2.5 + (1 - dp) * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        if (isBerserk) {
+          const bPulse = 0.28 + Math.sin(frame * 0.45) * 0.14;
+          const bGrad = ctx.createRadialGradient(0, -34 + bob, 8, 0, -34 + bob, 48);
+          bGrad.addColorStop(0, `rgba(251, 146, 60, ${bPulse})`);
+          bGrad.addColorStop(0.6, `rgba(239, 68, 68, ${bPulse * 0.55})`);
+          bGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(0, -34 + bob, 48, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.save();
+        if (facing < 0) ctx.scale(-1, 1);
+        const drawH = 82;
+        const aspect = (heroImg.naturalWidth && heroImg.naturalHeight) ? (heroImg.naturalWidth / heroImg.naturalHeight) : 1;
+        const drawW = drawH * aspect;
+        const lungeX = isAttacking ? Math.sin(slashProg * Math.PI) * 14 : 0;
+        const atkTilt = isAttacking ? Math.sin(slashProg * Math.PI) * 0.06 : (isMoving ? 0.04 : 0);
+        const sX = 1 + (isMoving ? Math.cos(runCycle * 2) * 0.04 : breathe * 0.018);
+        const sY = 1 / sX;
+
+        ctx.translate(lungeX, bob);
+        ctx.rotate(atkTilt);
+        ctx.scale(sX, sY);
+        if (isHurt && Math.floor(frame) % 2 === 0) {
+          ctx.filter = 'brightness(1.75) saturate(0.75)';
+        }
+        ctx.drawImage(heroImg, -drawW * 0.46, -drawH + 6, drawW, drawH);
+        ctx.filter = 'none';
+        ctx.restore();
+
+        // Subtle Tier-Colored Energy Arc on Attack
+        if (isAttacking && slashProg > 0.16 && slashProg < 0.84) {
+          const wepCol = getHeroWeaponColor();
+          const arcAlpha = Math.sin(((slashProg - 0.16) / 0.68) * Math.PI) * 0.65;
+          ctx.save();
+          ctx.strokeStyle = wepCol;
+          ctx.globalAlpha = arcAlpha;
+          ctx.lineWidth = 5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(24, -36 + bob, 42, -1.25, 0.95);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (hasShield) {
+          const sPulse = 0.48 + Math.sin(frame * 0.28) * 0.16;
+          ctx.save();
+          ctx.strokeStyle = `rgba(56, 189, 248, ${sPulse})`;
+          ctx.fillStyle = `rgba(56, 189, 248, ${sPulse * 0.16})`;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(0, -34 + bob, 42, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        return;
+      }
+
       if (isHeroRigReady()) {
         const tSec = frame * 0.05;
         const breathe = Math.sin(tSec * 2.8);
@@ -3895,7 +3983,12 @@
           ctx.shadowColor = 'rgba(239, 68, 68, 0.72)';
           ctx.shadowBlur = 14;
         }
-        ctx.drawImage(SPRITE_ASSETS[spriteKey], -baseSize / 2, -baseSize + 6, baseSize, baseSize);
+        if (m.facing < 0) ctx.scale(-1, 1); // Undo outer flip so left-facing HD sprites face hero properly
+        const eImg = SPRITE_ASSETS[spriteKey];
+        const eAsp = (eImg.naturalWidth && eImg.naturalHeight) ? (eImg.naturalWidth / eImg.naturalHeight) : 1;
+        const eH = m.isBoss ? 104 : (m.type === 'slime' ? 54 : 74);
+        const eW = eH * eAsp;
+        ctx.drawImage(eImg, -eW / 2, -eH + 6, eW, eH);
         ctx.filter = 'none';
         ctx.shadowBlur = 0;
         ctx.restore();
@@ -5361,6 +5454,42 @@
       const w = canvas.width;
       const horizonY = 160;
       const wrapMod = (v, m) => ((v % m) + m) % m;
+      // Commercial-Grade Painted Royal Gothic Dungeon Background (assets/bg/dungeon-hall.webp)
+      if (isSpriteReady('bgDungeon')) {
+        const bgImg = SPRITE_ASSETS.bgDungeon;
+        const h = canvas.height || 300;
+        const aspect = (bgImg.naturalWidth && bgImg.naturalHeight) ? (bgImg.naturalWidth / bgImg.naturalHeight) : (16 / 9);
+        const tileW = Math.ceil(h * aspect);
+        const scrollX = wrapMod(bgScrollX * 0.25, tileW);
+        for (let x = -scrollX; x < w + tileW; x += tileW) {
+          ctx.drawImage(bgImg, Math.floor(x), 0, tileW + 1, h);
+        }
+        // Subtle region biome tint so all 50 regions keep distinct mood
+        if (biome && biome.skyTop) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.globalCompositeOperation = 'color';
+          ctx.fillStyle = biome.skyTop;
+          ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        }
+        // Floating golden dust motes
+        for (let i = 0; i < 16; i++) {
+          const mx = wrapMod(i * 79 + t * 10, w);
+          const my = wrapMod(i * 41 - t * 6, h - 40);
+          ctx.fillStyle = `rgba(254, 240, 138, ${0.28 + Math.sin(t * 2 + i) * 0.22})`;
+          ctx.beginPath();
+          ctx.arc(mx, my, 1.1 + (i % 2) * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Subtle atmospheric depth vignette
+        const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, h * 0.35, w * 0.5, h * 0.5, w * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(6,4,14,0.48)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
 
       // 1. Rich Multi-Stop Atmospheric Sky
       const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);

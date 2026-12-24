@@ -192,3 +192,35 @@ html, body {
   animation: moteDrift var(--dur, 4s) ease-in-out infinite;
   animation-delay: var(--delay, 0s);
 }
+
+/* Ornate Commercial RPG Jewel Button Assets (External WebP Frames) */
+.rpg-btn-gold,
+.rpg-btn-emerald,
+.rpg-btn-sapphire,
+.rpg-btn-amethyst {
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.88), 0 0 8px rgba(0, 0, 0, 0.55) !important;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
+}
+.rpg-btn-gold { background-image: url('../ui/btn-gold.webp') !important; }
+.rpg-btn-emerald { background-image: url('../ui/btn-emerald.webp') !important; }
+.rpg-btn-sapphire { background-image: url('../ui/btn-sapphire.webp') !important; }
+.rpg-btn-amethyst { background-image: url('../ui/btn-amethyst.webp') !important; }
+.rpg-btn-gold:hover:not(:disabled),
+.rpg-btn-emerald:hover:not(:disabled),
+.rpg-btn-sapphire:hover:not(:disabled),
+.rpg-btn-amethyst:hover:not(:disabled) {
+  filter: brightness(1.12) drop-shadow(0 0 12px rgba(250, 204, 21, 0.45));
+  transform: translateY(-1px);
+}
+.rpg-btn-gold:active:not(:disabled),
+.rpg-btn-emerald:active:not(:disabled),
+.rpg-btn-sapphire:active:not(:disabled),
+.rpg-btn-amethyst:active:not(:disabled) {
+  transform: scale(0.96) translateY(1px);
+}
