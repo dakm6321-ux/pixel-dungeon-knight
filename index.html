@@ -2584,8 +2584,16 @@
     const SPRITE_ASSET_PATHS = {
       hero: './assets/sprites/hero-idle.webp',
       heroIdle: './assets/sprites/hero-idle.webp',
-      heroRun: './assets/sprites/hero-run.webp',
-      heroAttack: './assets/sprites/hero-attack.webp',
+      heroRun: './assets/sprites/hero-run-0.webp',
+      heroRun0: './assets/sprites/hero-run-0.webp',
+      heroRun1: './assets/sprites/hero-run-1.webp',
+      heroRun2: './assets/sprites/hero-run-2.webp',
+      heroRun3: './assets/sprites/hero-run-3.webp',
+      heroAttack: './assets/sprites/hero-atk-2.webp',
+      heroAtk0: './assets/sprites/hero-atk-0.webp',
+      heroAtk1: './assets/sprites/hero-atk-1.webp',
+      heroAtk2: './assets/sprites/hero-atk-2.webp',
+      heroAtk3: './assets/sprites/hero-atk-3.webp',
       slime: './assets/sprites/enemy-slime.webp',
       goblin: './assets/sprites/enemy-goblin.webp',
       skeleton: './assets/sprites/enemy-skeleton.webp',
@@ -2684,8 +2692,17 @@
         const tSec = frame * 0.05;
         const breathe = Math.sin(tSec * 2.8);
         let activeKey = 'heroIdle';
-        if (isAttacking && isSpriteReady('heroAttack')) activeKey = 'heroAttack';
-        else if (isMoving && isSpriteReady('heroRun')) activeKey = 'heroRun';
+        if (isAttacking) {
+          const atkIdx = Math.min(3, Math.floor(slashProg * 4));
+          const atkKey = 'heroAtk' + atkIdx;
+          if (isSpriteReady(atkKey)) activeKey = atkKey;
+          else if (isSpriteReady('heroAttack')) activeKey = 'heroAttack';
+        } else if (isMoving) {
+          const runIdx = Math.floor(frame * 0.28) % 4;
+          const runKey = 'heroRun' + runIdx;
+          if (isSpriteReady(runKey)) activeKey = runKey;
+          else if (isSpriteReady('heroRun')) activeKey = 'heroRun';
+        }
         const heroImg = SPRITE_ASSETS[activeKey];
 
         if (isMoving) {
@@ -2731,8 +2748,8 @@
         ctx.filter = 'none';
         ctx.restore();
 
-        // Subtle Tier-Colored Energy Arc on Attack
-        if (isAttacking && slashProg > 0.16 && slashProg < 0.84) {
+        // Extra Tier-Colored Energy Arc only if multi-frame slash art is still loading
+        if (isAttacking && !isSpriteReady('heroAtk2') && slashProg > 0.16 && slashProg < 0.84) {
           const wepCol = getHeroWeaponColor();
           const arcAlpha = Math.sin(((slashProg - 0.16) / 0.68) * Math.PI) * 0.65;
           ctx.save();
@@ -5460,9 +5477,21 @@
         const h = canvas.height || 300;
         const aspect = (bgImg.naturalWidth && bgImg.naturalHeight) ? (bgImg.naturalWidth / bgImg.naturalHeight) : (16 / 9);
         const tileW = Math.ceil(h * aspect);
-        const scrollX = wrapMod(bgScrollX * 0.25, tileW);
-        for (let x = -scrollX; x < w + tileW; x += tileW) {
-          ctx.drawImage(bgImg, Math.floor(x), 0, tileW + 1, h);
+        const periodW = tileW * 2;
+        const scrollX = wrapMod(bgScrollX * 0.25, periodW);
+        const startIdx = Math.floor((bgScrollX * 0.25) / tileW);
+        for (let i = -1; i * tileW - wrapMod(bgScrollX * 0.25, tileW) < w + tileW; i++) {
+          const drawX = Math.floor(i * tileW - wrapMod(bgScrollX * 0.25, tileW));
+          const mirror = ((startIdx + i) % 2 + 2) % 2 === 1;
+          ctx.save();
+          if (mirror) {
+            ctx.translate(drawX + tileW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(bgImg, 0, 0, tileW + 1, h);
+          } else {
+            ctx.drawImage(bgImg, drawX, 0, tileW + 1, h);
+          }
+          ctx.restore();
         }
         // Subtle region biome tint so all 50 regions keep distinct mood
         if (biome && biome.skyTop) {
